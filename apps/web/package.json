@@ -1,0 +1,30 @@
+{
+  "name": "@rig/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test --grep-invert @visual",
+    "e2e:visual": "playwright test e2e/visual"
+  },
+  "dependencies": {
+    "@rig/db": "workspace:*",
+    "@rig/schema": "workspace:*",
+    "lucide-react": "1.83.0",
+    "next": "16.4.6",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RigCraft IN — Milestone M0 Completion Report</title>
+<style>
+  :root{--bg:#0b0d12;--surface:#121620;--surface-2:#181e2c;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 24px 64px;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+  .container{max-width:1000px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px} h2{font-size:19px;margin:30px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  p,li{color:#cfd7e6}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+  table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13.5px;background:var(--surface);border:1px solid var(--border)}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--surface-2);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase}
+  .ok{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+  .warn{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Milestone M0 — Completion Report</h1>
+  <p><span class="badge ok">PASS · tag m0-done</span> · Verified by Test Thread on 29 Nov 2026.</p>
+
+  <h2>1. What Shipped</h2>
+  <ul>
+    <li><strong>Monorepo &amp; Toolchain:</strong> <code>pnpm@10.34.9</code> workspace (<code>apps/*</code>, <code>packages/*</code>), strict <code>tsconfig.base.json</code> (TS <code>5.9.3</code>), Biome <code>2.6.9</code> (<code>noFocusedTests</code>, <code>noSkippedTests</code>, <code>noExplicitAny</code>), <code>scripts/calm-check.mjs</code> (0 gradient/blur/emoji gate), <code>scripts/test-ratchet.mjs</code> + <code>.test-ratchet.json</code>, <code>.nvmrc</code> (24), <code>.env.example</code>.</li>
+    <li><strong>Database Layer (<code>@rig/db</code>):</strong> Local PostgreSQL 18 cluster script (<code>scripts/db-local.sh</code> on port <code>54329</code>), exact §7 SQL migration (<code>packages/db/migrations/0000_initial.sql</code>) + Drizzle mirror (<code>packages/db/src/schema.ts</code>), driver-selecting client (<code>neon-http</code> / <code>pg</code> / <code>pglite</code>), idempotent retailer seed, <code>pnpm db:size</code> (50 MB cap), and PGlite unit tests.</li>
+    <li><strong>Core Schema (<code>@rig/schema</code>):</strong> Categories, <code>APP_NAME</code>, strict Indian <code>formatINR</code> / <code>formatINRCompact</code>, <code>BuildV1Schema</code>, and deterministic base36 URL codec with fast-check round-trip property tests.</li>
+    <li><strong>Web Shell (<code>apps/web</code>):</strong> Next.js <code>16.4.6</code> + React <code>19.1.10</code> + Tailwind <code>4.3.5</code>, Inter + JetBrains Mono, dark-first + no-flash light toggle, calm hardware-studio tokens, <code>/</code>, <code>/build</code> (Core 8 + collapsed Power backup &amp; display drawer + sticky summary), <code>/status</code> (DB-backed), <code>/api/health</code>, and clean M0 nav stubs.</li>
+    <li><strong>Verification &amp; CI:</strong> Playwright E2E + <code>assertCalmLayout</code> + <code>@axe-core/playwright</code> + frozen clock (<code>APP_NOW</code> + <code>page.clock</code>), 12 visual regression baselines across <code>/</code>, <code>/build</code>, <code>/status</code> × <code>{1440×900, 390×844}</code> × <code>{dark, light}</code>, <code>scripts/recon.ts</code>, <code>docs/store-recon.html</code>, <code>.github/workflows/ci.yml</code>, and <code>.github/workflows/recon.yml</code>.</li>
+  </ul>
+
+  <h2>2. Verification Summary (Test Thread Verdict: PASS)</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><code>pnpm db:reset</code> + idempotency</td><td><span class="badge ok">PASS</span></td><td>PG18 on <code>127.0.0.1:54329/rigcraft</code>; <code>0000_initial.sql</code> + 6 retailers seeded; second run applied 0 new migrations.</td></tr>
+      <tr><td><code>pnpm lint</code></td><td><span class="badge ok">PASS</span></td><td>Biome checked 57 files (0 errors) + <code>calm-check.mjs</code> (0 gradient/blur/emoji violations).</td></tr>
+      <tr><td><code>pnpm typecheck</code></td><td><span class="badge ok">PASS</span></td><td><code>@rig/schema</code>, <code>@rig/db</code>, <code>@rig/web</code> clean.</td></tr>
+      <tr><td><code>pnpm test</code> &amp; <code>pnpm ratchet</code></td><td><span class="badge ok">PASS</span></td><td>12/12 passed (<code>@rig/schema</code>: 9, 100% lines on <code>format.ts</code>/<code>constants.ts</code>/<code>build.ts</code>; <code>@rig/db</code>: 3 incl. PGlite migrations, partial unique index, view). 0 skipped.</td></tr>
+      <tr><td><code>pnpm data:validate</code> &amp; <code>pnpm db:size</code></td><td><span class="badge ok">PASS</span></td><td>6 retailers validated (2 enabled); DB total size <code>8350 kB</code> (&lt; 50 MB cap).</td></tr>
+      <tr><td><code>pnpm build</code></td><td><span class="badge ok">PASS</span></td><td>Next.js 16.4.6 production build clean.</td></tr>
+      <tr><td><code>pnpm e2e</code></td><td><span class="badge ok">PASS</span></td><td>15/15 passed (23.4s): <code>/api/health</code>, full route × viewport × theme matrix, <code>assertCalmLayout</code>, 0 axe serious/critical, <code>source: db</code> on <code>/status</code>, desktop + mobile theme toggle persistence.</td></tr>
+      <tr><td><code>pnpm e2e:visual</code></td><td><span class="badge ok">PASS</span></td><td>12/12 passed (11.5s); all 12/12 baselines visually inspected and approved by Test Thread.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Deviations &amp; Decisions Logged</h2>
+  <ul>
+    <li><strong>ADR-001:</strong> Pinned TypeScript <code>5.9.3</code> instead of <code>7.0.2</code> (see <code>docs/decisions.html</code>).</li>
+    <li><strong>ADR-002:</strong> Project-local PostgreSQL 18 cluster via <code>scripts/db-local.sh</code> (no Docker on Arch host).</li>
+    <li><strong>ADR-003:</strong> Mobile builder summary strip uses <code>sticky top-0</code> instead of fixed/sticky bottom to avoid occluding rows.</li>
+  </ul>
+
+  <h2>4. Pending Human Gates (Non-Blocking for M1)</h2>
+  <p><span class="badge warn">Pending</span> <code>H1</code> (public GitHub repo + secrets) · <code>H2</code> (Neon project) · <code>H3</code> (Vercel project) · <code>H4</code> (20-part spec spot-check) · <code>H5</code> (store ToS review).</p>
+</div>
+</body>
+</html>

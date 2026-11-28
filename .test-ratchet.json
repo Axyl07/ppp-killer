@@ -1,0 +1,6 @@
+{
+  "minTests": {
+    "@rig/schema": 9,
+    "@rig/db": 3
+  }
+}

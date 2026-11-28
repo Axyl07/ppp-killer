@@ -1,0 +1,44 @@
+{
+  "name": "rigcraft-in",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check . && node scripts/calm-check.mjs",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "TZ=Asia/Kolkata vitest run --coverage",
+    "test:unit": "TZ=Asia/Kolkata vitest run",
+    "data:validate": "tsx scripts/data-validate.ts",
+    "ratchet": "node scripts/test-ratchet.mjs",
+    "build": "pnpm --filter @rig/web build",
+    "dev": "pnpm --filter @rig/web dev",
+    "db:local": "bash scripts/db-local.sh start",
+    "db:local:stop": "bash scripts/db-local.sh stop",
+    "db:local:status": "bash scripts/db-local.sh status",
+    "db:migrate": "pnpm --filter @rig/db migrate",
+    "db:seed": "pnpm --filter @rig/db seed",
+    "db:reset": "bash scripts/db-local.sh reset && pnpm db:migrate && pnpm db:seed",
+    "db:size": "pnpm --filter @rig/db size",
+    "e2e": "TZ=Asia/Kolkata APP_NOW=2026-11-01T12:00:00+05:30 DEMO_MODE=1 pnpm --filter @rig/web e2e",
+    "e2e:visual": "TZ=Asia/Kolkata APP_NOW=2026-11-01T12:00:00+05:30 DEMO_MODE=1 pnpm --filter @rig/web e2e:visual",
+    "recon": "tsx scripts/recon.ts",
+    "verify:fast": "pnpm lint && pnpm typecheck && pnpm test:unit",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate && pnpm ratchet && pnpm build && pnpm db:size && pnpm e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.0",
+    "robots-parser": "3.1.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "undici": "8.14.0",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RigCraft IN — Architecture Decision Log</title>
+<style>
+  :root{--bg:#0b0d12;--surface:#121620;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;--accent:#38bdf8;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 24px 64px;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+  .container{max-width:960px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px}
+  .adr{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .adr h2{margin:0 0 8px;font-size:16px}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px}
+  p{margin:0 0 8px;color:#cfd7e6}
+  code{font-family:var(--mono);font-size:.86em;background:#181e2c;border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>RigCraft IN — Architecture Decision Log</h1>
+  <p style="color:var(--muted)">Every deliberate pin, environment choice, or deviation from <code>docs/execution-plan.html</code> is recorded here with date, context, decision, and consequence.</p>
+
+  <div class="adr">
+    <div class="meta">ADR-001 · 2026-11-29 · M0</div>
+    <h2>Pin TypeScript 5.9.3 instead of TypeScript 7.0.2</h2>
+    <p><strong>Context:</strong> npm latest for <code>typescript</code> resolved to <code>7.0.2</code> (native compiler transition), while Next.js 16.4.6, Drizzle 0.45.4, and Vitest 5.1.2 ecosystems have mature compatibility on TypeScript 5.9.x.</p>
+    <p><strong>Decision:</strong> Pin exact <code>typescript@5.9.3</code> across the workspace alongside exact pins for Next.js <code>16.4.6</code>, React <code>19.1.10</code>, Tailwind <code>4.3.5</code>, Drizzle ORM <code>0.45.4</code>, Zod <code>4.6.7</code>, Biome <code>2.6.9</code>, Vitest <code>5.1.2</code>, and Playwright <code>1.65.1</code>.</p>
+    <p><strong>Consequence:</strong> Zero TypeScript plugin surprises in Next.js builds; upgrading to TS 6/7 requires an explicit future ADR.</p>
+  </div>
+
+  <div class="adr">
+    <div class="meta">ADR-002 · 2026-11-29 · M0</div>
+    <h2>Project-local PostgreSQL 18 cluster on port 54329 (no Docker)</h2>
+    <p><strong>Context:</strong> The Arch Linux development host has PostgreSQL 18.7 binaries installed locally and no Docker/Podman runtime; CI uses Postgres 16 and Neon runs Postgres 16/17.</p>
+    <p><strong>Decision:</strong> Manage a self-contained cluster under <code>.data/pg</code> via <code>scripts/db-local.sh</code> (port <code>54329</code>, Unix socket <code>/tmp</code>, trust auth, IST timezone) and restrict DDL/SQL to features supported by PostgreSQL 16+ and PGlite.</p>
+    <p><strong>Consequence:</strong> Zero-sudo, reproducible local Postgres for dev and E2E while keeping migrations 100% portable to Neon and CI Postgres 16.</p>
+  </div>
+
+  <div class="adr">
+    <div class="meta">ADR-003 · 2026-11-29 · M0</div>
+    <h2>Mobile builder summary strip uses <code>sticky top-0</code> instead of fixed/sticky bottom</h2>
+    <p><strong>Context:</strong> Section 14 notes a sticky mobile total bar on <code>/build</code>. Both <code>fixed bottom-0</code> and <code>sticky bottom-0</code> occlude component rows mid-page during Playwright <code>fullPage: true</code> captures and reduce vertical scannability on small screens.</p>
+    <p><strong>Decision:</strong> Place <code>[data-testid="mobile-total-bar"]</code> directly beneath the builder header with <code>sticky top-0</code> and <code>data-layout-check</code>.</p>
+    <p><strong>Consequence:</strong> Total price and wattage stay pinned while scrolling down mobile slots, while zero component rows are ever occluded in normal view or full-page visual regression captures.</p>
+  </div>
+</div>
+</body>
+</html>

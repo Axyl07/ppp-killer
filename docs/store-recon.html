@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RigCraft IN — Store Reconnaissance Report (M0)</title>
+<style>
+  :root{--bg:#0b0d12;--surface:#121620;--surface-2:#181e2c;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--red:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 24px 64px;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+  .container{max-width:1040px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px} h2{font-size:19px;margin:32px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  p{color:#cfd7e6;margin:0 0 12px}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+  table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13.5px;background:var(--surface);border:1px solid var(--border)}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--surface-2);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase}
+  .ok{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+  .warn{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+  .unk{background:rgba(148,160,184,.14);color:var(--muted);border:1px solid rgba(148,160,184,.3)}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>RigCraft IN — Store Reconnaissance Report</h1>
+  <p><strong>Local Probe Date:</strong> 29 Nov 2026 (Indian residential IP via Delhi Cloudflare edge, honest User-Agent, ≥ 2 s spacing, zero bypasses).<br />
+  <strong>GitHub Actions Runner Probe:</strong> Pending Human Gate <code>H1</code> (trigger <code>.github/workflows/recon.yml</code> once repository is pushed).</p>
+
+  <h2>Per-Store Evidence &amp; v1 Eligibility</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Store</th>
+        <th>Platform</th>
+        <th>Local Probe (29 Nov 2026)</th>
+        <th>robots.txt &amp; Structured Source</th>
+        <th>GitHub Runner Probe</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>PrimeABGB</strong><br /><code>www.primeabgb.com</code></td>
+        <td>WooCommerce (PHP 8.5)</td>
+        <td>HTTP/2 200 (after 301), Cloudflare, 387 KB; <code>/wp-json/wc/store/v1/products?per_page=1</code> returned JSON with MPN <code>sku</code> (<code>920-011014</code>)</td>
+        <td>Disallows named AI crawlers; <code>*</code> allowed. Public WooCommerce Store API JSON + JSON-LD.</td>
+        <td>Pending H1</td>
+        <td><span class="badge ok">v1 Adapter #1</span></td>
+      </tr>
+      <tr>
+        <td><strong>MDComputers</strong><br /><code>mdcomputers.in</code></td>
+        <td>OpenCart</td>
+        <td>HTTP/2 200, Cloudflare (<code>cf-cache-status: HIT</code>, <code>challenge-platform</code> script present), 175 KB, 2× JSON-LD</td>
+        <td>Disallows search route &amp; <code>build_your_pc</code> ajax; category pages allowed. HTML + JSON-LD.</td>
+        <td>Pending H1</td>
+        <td><span class="badge ok">v1 Adapter #2</span></td>
+      </tr>
+      <tr>
+        <td><strong>Vedant Computers</strong><br /><code>www.vedantcomputers.com</code></td>
+        <td>OpenCart</td>
+        <td>HTTP/2 200 (after 301), Cloudflare (<code>__cf_bm</code>), 2.3 MB, 3× JSON-LD</td>
+        <td>Disallows <code>?page=$</code>, <code>?sort=</code>, <code>?order=</code>, <code>?limit=</code>, <code>?filter_*</code>.</td>
+        <td>Pending H1</td>
+        <td><span class="badge warn">M8 Candidate</span></td>
+      </tr>
+      <tr>
+        <td><strong>EliteHubs</strong><br /><code>elitehubs.com</code></td>
+        <td>Shopify</td>
+        <td>Homepage HTTP/2 200 (464 KB); <code>/products.json?limit=1</code> returned <strong>HTTP 429 <code>local_rate_limited</code></strong> on first request</td>
+        <td>Standard Shopify <code>robots.txt</code>; JSON feed throttled immediately.</td>
+        <td>Pending H1</td>
+        <td><span class="badge warn">M8 If Unthrottled</span></td>
+      </tr>
+      <tr>
+        <td><strong>Vishal Peripherals</strong><br /><code>vishalperipherals.com</code></td>
+        <td>Shopify</td>
+        <td>Homepage HTTP/2 200 (720 KB); <code>/products.json?limit=1</code> returned <strong>HTTP 429 <code>local_rate_limited</code></strong> on first request</td>
+        <td>Standard Shopify <code>robots.txt</code>; JSON feed throttled immediately.</td>
+        <td>Pending H1</td>
+        <td><span class="badge warn">M8 If Unthrottled</span></td>
+      </tr>
+      <tr>
+        <td><strong>Clarion Computers</strong><br /><code>clarioncomputers.in</code></td>
+        <td>LiteSpeed / PHP 8.3 (custom/shell)</td>
+        <td>HTTP/2 200, 9,054 bytes, no e-commerce platform markers detected</td>
+        <td>Empty <code>robots.txt</code>.</td>
+        <td>Pending H1</td>
+        <td><span class="badge unk">Deferred v1.1</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Scraping Policy</h2>
+  <p>All adapters use <code>PoliteHttp</code>: strict <code>robots.txt</code> enforcement, honest User-Agent identifying RigCraft IN, 1 concurrent request per store, ≥ 3 s jittered delay, and immediate stop with status <code>blocked</code> on HTTP 403, challenge pages, or persistent 429s. No bypasses, stealth browsers, or proxy rotation.</p>
+</div>
+</body>
+</html>

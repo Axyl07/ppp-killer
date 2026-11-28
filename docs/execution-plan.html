@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RigCraft IN — Critique, Recommendations &amp; Final Execution Plan (v1.0)</title>
+<style>
+  :root{
+    --bg:#0b0d12;--surface:#121620;--surface-2:#181e2c;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;
+    --accent:#38bdf8;--accent-soft:rgba(56,189,248,.12);--green:#34d399;--green-soft:rgba(52,211,153,.12);
+    --amber:#fbbf24;--amber-soft:rgba(251,191,36,.12);--red:#f87171;--red-soft:rgba(248,113,113,.12);
+    --purple:#a78bfa;--purple-soft:rgba(167,139,250,.12);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:40px 24px 80px;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .container{max-width:1080px;margin:0 auto}
+  header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:28px}
+  .eyebrow{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(56,189,248,.25);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:32px;line-height:1.18;margin:0 0 10px;letter-spacing:-.02em}
+  h2{font-size:22px;margin:48px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border);letter-spacing:-.01em}
+  h3{font-size:16px;margin:26px 0 8px}
+  h4{font-size:14px;margin:18px 0 6px;color:var(--accent);font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em}
+  p{margin:0 0 12px;color:#cfd7e6}
+  ul,ol{margin:0 0 16px;padding-left:22px;color:#cfd7e6}
+  li{margin-bottom:5px}
+  li strong,td strong{color:var(--text)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+  pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.3px;line-height:1.55;color:#cbd5e1;margin:12px 0 18px}
+  pre code{background:none;border:none;padding:0;color:inherit}
+  table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13.5px;background:var(--surface);border:1px solid var(--border)}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--surface-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-family:var(--mono)}
+  tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+  .err{background:var(--red-soft);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+  .warn{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+  .info{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(56,189,248,.3)}
+  .ok{background:var(--green-soft);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+  .ph{background:var(--purple-soft);color:var(--purple);border:1px solid rgba(167,139,250,.3)}
+  .unk{background:rgba(148,160,184,.12);color:var(--muted);border:1px solid rgba(148,160,184,.3)}
+  .callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;margin:14px 0 18px}
+  .callout.warn-c{border-left-color:var(--amber)} .callout.good{border-left-color:var(--green)} .callout.bad{border-left-color:var(--red)}
+  .ct{font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;color:var(--accent)}
+  .warn-c .ct{color:var(--amber)} .good .ct{color:var(--green)} .bad .ct{color:var(--red)}
+  .ms{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+  .ms-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+  .ms-title{font-size:16px;font-weight:650}
+  .dod{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:13.3px}
+  .dod-label{font-family:var(--mono);font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px}
+  .toc{columns:2;column-gap:28px;font-size:14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px 6px 34px}
+  .toc a{color:var(--text);text-decoration:none} .toc a:hover{color:var(--accent)}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .num{font-variant-numeric:tabular-nums}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">Critique · Recommendations · Execution Plan · v1.0 · 29 Nov 2026</div>
+  <h1>RigCraft IN: Critique, Recommendations &amp; Final Execution Plan</h1>
+  <p class="muted">The input is <em>indian-pcpartpicker-plan.html</em>. This file is the plan the autonomous build-and-verify loop follows. Where this document and the original blueprint disagree, this document wins. Repo: <code>ppp-killer</code>.</p>
+</header>
+
+<ul class="toc">
+  <li><a href="#verdict">Verdict &amp; the 12 changes that matter</a></li>
+  <li><a href="#recon">Live store recon (evidence)</a></li>
+  <li><a href="#critique">Critique, area by area</a></li>
+  <li><a href="#recs">Concrete recommendations</a></li>
+  <li><a href="#decisions">Locked decisions &amp; open questions</a></li>
+  <li><a href="#arch">Architecture &amp; data flow</a></li>
+  <li><a href="#repo">Monorepo structure</a></li>
+  <li><a href="#schema">Database schema (exact DDL)</a></li>
+  <li><a href="#specs">Spec schemas per category</a></li>
+  <li><a href="#engine">Compatibility engine rule catalog</a></li>
+  <li><a href="#power">Power &amp; UPS model</a></li>
+  <li><a href="#solver">Recommender algorithm</a></li>
+  <li><a href="#scrape">Scraper, matcher &amp; ingest pipeline</a></li>
+  <li><a href="#routes">Route &amp; API map</a></li>
+  <li><a href="#ux">UX guardrails as testable rules</a></li>
+  <li><a href="#testing">Testing strategy &amp; global gates</a></li>
+  <li><a href="#milestones">Milestones M0–M9 with DoD gates</a></li>
+  <li><a href="#loop">Autonomous loop protocol</a></li>
+  <li><a href="#risks">Risk register &amp; v1.1 backlog</a></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="verdict">0. Verdict</h2>
+<p>The product thesis, the calm UX guardrail and the two-layer catalog are right. The blueprint is <strong>optimistic about data</strong>: data acquisition, data correctness and data volume. Those are exactly the areas where an autonomous agent fails silently. As written, three problems would stall or discredit v1:</p>
+<div class="callout bad">
+  <div class="ct">Three plan-killers</div>
+  <ol style="margin-bottom:0">
+    <li><strong>The riskiest assumption is validated last.</strong> Scrapers are M6. If stores block datacenter IPs (all six sit behind Cloudflare and two Shopify stores rate-limited us on the first JSON request), the product's core premise, live INR prices, fails after 80% of the build is done.</li>
+    <li><strong>An agent "curating 200–300 parts with manufacturer dimensions" will invent numbers.</strong> GPU lengths, case clearances and PSU lengths written from model memory look plausible and are often wrong. A compatibility engine fed fabricated specs is <em>confidently wrong</em>, which is worse than having no engine. You need a provenance model and a tri-state engine (pass / fail / <em>unverified</em>).</li>
+    <li><strong>The storage model and store count don't fit the free tier or the matching effort.</strong> Daily per-retailer snapshots for 6 stores come to roughly 6–7M rows a year, which blows Neon's 0.5–1 GB cap within 12 months. Six adapters plus six sets of SKU-matching quirks is also the biggest scope sink in the plan.</li>
+  </ol>
+</div>
+<h3>The 12 changes that matter most</h3>
+<table>
+  <thead><tr><th style="width:4%">#</th><th style="width:36%">Change</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Move <strong>store recon into M0</strong> (local plus a GitHub-runner probe) and the first real scraper to <strong>M4</strong>, right after the builder.</td><td>Validates the premise early, and real data shapes the pricing UI.</td></tr>
+    <tr><td>2</td><td>v1 ships <strong>2 stores</strong> (PrimeABGB via the WooCommerce Store API, MDComputers via HTML + JSON-LD). Further stores come in M8 only if they pass recon.</td><td>Recon shows sharply different difficulty per store; see §1.</td></tr>
+    <tr><td>3</td><td><strong>Spec provenance</strong>: <code>verified | sourced | community | unverified</code> per part, plus <code>spec_sources[]</code>. Missing data stays <code>null</code> and is never guessed.</td><td>Stops fabricated specs from passing as truth.</td></tr>
+    <tr><td>4</td><td><strong>Tri-state engine</strong>: primary checks with missing data return <span class="badge unk">unverified</span>, not pass.</td><td>Honest compatibility, and a portfolio talking point.</td></tr>
+    <tr><td>5</td><td><strong>Change-point price log</strong> plus a daily per-part rollup in IST, instead of daily snapshots.</td><td>About 10× less storage; fits under 100 MB a year.</td></tr>
+    <tr><td>6</td><td><strong>Precision-first matcher</strong>: MPN, then git-reviewed overrides, then category fingerprint with hard gates. A golden-set gate requires ≥99% precision.</td><td>A wrong price on the wrong part destroys trust; a missing price doesn't.</td></tr>
+    <tr><td>7</td><td><strong>Recalibrate severities</strong>: the 12V-2x6 adapter case, 20% PSU headroom and stepped-sine plus APFC become warnings, not errors.</td><td>The blueprint's rules raise false errors on many perfectly valid builds.</td></tr>
+    <tr><td>8</td><td>The recommender may return <strong>honest infeasibility</strong> ("₹45k can't do 4K; minimum ≈ ₹1,38,000"), verified by a brute-force oracle.</td><td>The original DoD ("every bracket yields a valid build") is impossible.</td></tr>
+    <tr><td>9</td><td><strong>Catalog served as one CDN-cached snapshot</strong>; the database is touched only on cache misses, revalidation and shares.</td><td>Neon compute hours: steady trickle traffic would keep the DB awake 24/7 and exceed 100 CU-h a month.</td></tr>
+    <tr><td>10</td><td><strong>No product photos in v1</strong> (category glyphs only); no affiliate links.</td><td>Hotlinking and copyright, Vercel's 5k image-transformation cap, Hobby's non-commercial ToS, and a calmer UI.</td></tr>
+    <tr><td>11</td><td>Exports: a Reddit Markdown table <strong>plus</strong> a plain-text block for Discord and WhatsApp. The OG/PNG card uses a TTF font with a verified <code>₹</code> glyph.</td><td>Discord and WhatsApp don't render Markdown tables; Satori renders a missing glyph as an empty box.</td></tr>
+    <tr><td>12</td><td>Hard <strong>anti-cheat rules</strong> for the loop: a test-count ratchet, no <code>.skip</code>/<code>.only</code>, frozen clock and seeded RNG, baseline changes only with Test Thread sign-off, and escalation after 3 failed fixes.</td><td>Autonomous agents "pass" gates by weakening them.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="recon">1. Live store recon (evidence, 29 Nov 2026)</h2>
+<p class="small muted">Method: one homepage GET, one <code>robots.txt</code> GET and at most one public-JSON probe per store, from an Indian residential IP (Delhi Cloudflare edge), with an honest UA and ≥2 s spacing. Nothing was bypassed. <strong>GitHub Actions runners are US/EU Azure IPs and may be treated very differently.</strong> That is why M0 includes a runner probe.</p>
+<table>
+  <thead><tr><th>Store</th><th>Platform</th><th>Edge / bot layer</th><th>robots.txt highlights</th><th>Best structured source</th><th>v1 verdict</th></tr></thead>
+  <tbody>
+    <tr><td><strong>PrimeABGB</strong></td><td>WooCommerce (PHP 8.5)</td><td>Cloudflare; challenge script injected, but 200 OK</td><td>Explicitly blocks AI crawlers (ClaudeBot, CCBot, Google-Extended…); <code>*</code> allowed</td><td><code>/wp-json/wc/store/v1/products</code> returned JSON with <code>sku</code> = manufacturer part number (e.g. <code>920-011014</code>)</td><td><span class="badge ok">Adapter #1</span> structured JSON plus MPN gives the easiest high-precision matching</td></tr>
+    <tr><td><strong>MDComputers</strong></td><td>OpenCart</td><td>Cloudflare; <code>challenge-platform</code> script present, 200 OK</td><td>Disallows search route, <code>build_your_pc</code> ajax; category pages allowed</td><td>Category HTML + JSON-LD</td><td><span class="badge ok">Adapter #2</span> biggest catalog; HTML parser plus fixtures</td></tr>
+    <tr><td><strong>Vedant</strong></td><td>OpenCart</td><td>Cloudflare (<code>__cf_bm</code>)</td><td>Disallows <code>?limit=</code>, sort and filter params (no page-size bumping)</td><td>HTML + JSON-LD (homepage is 2.3 MB)</td><td><span class="badge warn">M8 candidate</span> shares an OpenCart base parser with MD</td></tr>
+    <tr><td><strong>EliteHubs</strong></td><td>Shopify</td><td>Cloudflare + Shopify</td><td>Standard Shopify</td><td><code>/products.json</code> → <strong>429 <code>local_rate_limited</code> on the first request</strong></td><td><span class="badge warn">M8, if runner probe passes</span> never rotate UA/IP to evade</td></tr>
+    <tr><td><strong>Vishal Peripherals</strong></td><td>Shopify</td><td>Cloudflare + Shopify</td><td>Standard Shopify</td><td>Same 429 on <code>/products.json</code></td><td><span class="badge warn">M8, if runner probe passes</span></td></tr>
+    <tr><td><strong>Clarion</strong></td><td>Unknown (LiteSpeed, PHP 8.3)</td><td>None observed</td><td>Empty or absent</td><td>9 KB homepage with no platform markers (JS shell or interstitial)</td><td><span class="badge unk">v1.1</span> unless recon finds a feed</td></tr>
+  </tbody>
+</table>
+<div class="callout warn-c">
+  <div class="ct">Policy (non-negotiable for the loop)</div>
+  <p style="margin:0">Honor <code>robots.txt</code>, send an honest UA with a contact URL, keep one concurrent request per store with 3–5 s jittered delay, and run once a day. On 403, a challenge page or repeated 429: mark the store <code>blocked</code> and stop. No stealth plugins, residential proxies, UA rotation or challenge solving. If a store stays blocked, it is dropped or moved to a manual CSV price import for the demo. Link back to every store and show "price as last seen · verify on store".</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="critique">2. Critique, area by area</h2>
+
+<h3>A. Scraper reliability &amp; anti-bot</h3>
+<table>
+  <thead><tr><th style="width:26%">Trap</th><th style="width:37%">Why it bites</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Datacenter-IP blocking</td><td>Cloudflare bot scores for Azure runner IPs are far worse than for Indian residential IPs. "Works on my laptop" tells you nothing about the cron job.</td><td>M0 <code>recon.yml</code> (workflow_dispatch) fetches 1 category page per store from the runner and records status, size and challenge markers.</td></tr>
+    <tr><td>HTML-first adapters</td><td>HTML selectors break on every theme tweak.</td><td>Source ladder per store: <strong>platform JSON API → JSON-LD <code>Product/Offer</code> → HTML selectors</strong>. Adapters declare which rung they use.</td></tr>
+    <tr><td>Silent partial failure</td><td>A layout change parses 3 products instead of 300, and the ingest then marks 297 listings out of stock.</td><td>Health gate: parsed count ≥ 50% of the trailing median <em>and</em> ≥ 90% of rows have a price. Otherwise the run is <code>degraded</code> and <strong>writes nothing</strong> except the run record.</td></tr>
+    <tr><td>Indian price semantics</td><td>MRP strike-through vs selling price; "₹1,234/month" EMI text; "Call for price"; "special/cash price" vs card price; "+GST" B2B pricing; combos and open-box items.</td><td>Parser extracts <code>price_inr</code> (GST-inclusive selling price) and <code>mrp_inr</code> separately. An exclusion list covers combo, bundle, refurbished, open box and used. Fixture tests cover each oddity.</td></tr>
+    <tr><td>Parse glitches poisoning history</td><td>A ₹1 placeholder or a 10× error creates a fake "All-Time Low".</td><td>Bounds of ₹100–₹10,00,000. Any change over 60% versus the last observation is flagged <code>suspect</code> and excluded from totals until the next run confirms it.</td></tr>
+    <tr><td>Crawl volume</td><td>Scraping product pages for 6 stores means thousands of requests a day.</td><td>Listing pages only (24–48 items per request), relevant category URLs only, so about 150–400 requests per store per day. Detail pages are fetched only for <em>new unmatched</em> listings, once.</td></tr>
+  </tbody>
+</table>
+
+<h3>B. SKU → canonical matching</h3>
+<table>
+  <thead><tr><th style="width:26%">Trap</th><th style="width:37%">Why it bites</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Near-identical variants</td><td>RTX 5060 Ti <strong>8 GB vs 16 GB</strong>; OC vs non-OC; RAM <strong>2×8 vs 1×16</strong>; CL30 vs CL36; ATX 3.0 vs 3.1 PSU refresh with the same name; box vs tray CPU.</td><td><strong>Hard gates</strong> per category (chip, VRAM, capacity, module count, wattage, model number must equal) before any similarity score. A gate mismatch means no match, ever.</td></tr>
+    <tr><td>Fuzzy matching by default</td><td>Fuzzy matching gives high recall and catastrophic precision.</td><td>Order: <strong>MPN exact → git overrides → fingerprint ≥ 0.90 auto / 0.70–0.90 pending / &lt; 0.70 unmatched</strong>. Pending listings never feed prices.</td></tr>
+    <tr><td>Auto-creating parts from listings</td><td>The catalog fills with junk that has no specs.</td><td>The canonical catalog is <strong>curated only</strong>. Unmatched listings feed a daily "top unmatched" report, which is the catalog growth queue.</td></tr>
+    <tr><td>No accuracy measurement</td><td>"It seems to match" isn't a gate.</td><td>A golden set of ≥ 300 labeled titles, including adversarial negatives. CI requires auto-match precision ≥ 0.99 and auto recall ≥ 0.75.</td></tr>
+    <tr><td>Color variants</td><td>The catalog doubles in size for no compatibility value.</td><td>Same canonical part when specs are identical. The listing carries <code>variant_label</code> (e.g. "White").</td></tr>
+  </tbody>
+</table>
+
+<h3>C. Free-tier limits (verify at setup time; numbers drift)</h3>
+<table>
+  <thead><tr><th style="width:18%">Service</th><th style="width:34%">Limit that matters</th><th>Consequence &amp; fix</th></tr></thead>
+  <tbody>
+    <tr><td>Vercel Hobby</td><td><strong>Non-commercial use only</strong>; ~300 s max function duration (Fluid); 4 active-CPU-h; 1M invocations; <strong>5,000 image transformations a month</strong>; crons once a day.</td><td>No affiliate links or ads in v1. No <code>next/image</code> remote product photos. Crons live in GitHub Actions, not Vercel. Long jobs never run in Vercel functions.</td></tr>
+    <tr><td>Neon Free</td><td>~0.5–1 GB storage per project; <strong>100 CU-hours a month</strong>; scale-to-zero after 5 min idle; cold start of a few hundred ms.</td><td>One request every &lt;5 min keeps the compute awake: 0.25 CU × 730 h ≈ 182 CU-h, <strong>over budget</strong>. So the CDN serves the catalog snapshot and ISR pages, and the DB is hit only on revalidation and shares. Storage uses the change-point log (≈ 50–100 MB a year).</td></tr>
+    <tr><td>Supabase Free</td><td>500 MB; <strong>pauses after 7 days of DB inactivity</strong>.</td><td>Not chosen. Neon has no pause-and-restore dance, has branching for tests and previews, and works natively with Drizzle over HTTP.</td></tr>
+    <tr><td>GitHub Actions</td><td>Unlimited minutes for public repos (2,000 a month private). <strong>Scheduled workflows auto-disable after 60 days without repo activity</strong>, silently. Cron start can lag at :00.</td><td>Public repo. Cron at an odd minute (<code>17 21 * * *</code> UTC = 02:47 IST). A monthly <code>heartbeat.yml</code> commits <code>data/status/heartbeat.json</code>. <code>concurrency</code> group plus a 45-min timeout.</td></tr>
+    <tr><td>OG / PNG (Satori)</td><td>Flexbox only (no grid); fonts must be TTF/OTF/WOFF (not woff2); missing glyphs render as empty boxes; edge bundle size limits.</td><td>Node runtime, a bundled Inter TTF subset, and a unit test asserting the font has glyph <code>U+20B9</code>. One 1200×630 card serves both OG and download.</td></tr>
+    <tr><td>Region latency</td><td>Vercel functions default to US East; the DB may sit in Singapore.</td><td>Pin the Vercel function region next to the Neon region (nearest to India). Users get CDN-cached content anyway.</td></tr>
+  </tbody>
+</table>
+
+<h3>D. Compatibility engine blind spots</h3>
+<table>
+  <thead><tr><th style="width:26%">Blind spot</th><th style="width:37%">Reality</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Missing spec = silent pass</td><td>Indian-market SKUs often lack published clearances.</td><td>Tri-state. Primary rules (form factor, GPU length, cooler height, PSU length/form factor, socket, RAM type, wattage) emit <span class="badge unk">unverified</span> when data is missing. Secondary rules stay quiet.</td></tr>
+    <tr><td>GPU clearance is configuration-dependent</td><td>Cases publish "max GPU length" with and without a front radiator or fans, and sometimes with the drive cage removed.</td><td>Case spec has <code>max_gpu_length_mm</code> plus a nullable <code>max_gpu_length_front_rad_mm</code>. The engine runs a <strong>radiator placement solver</strong> (top → front → side → rear) and reports the assumed placement.</td></tr>
+    <tr><td>GPU thickness and height</td><td>3.5-slot cards in mATX cases; tall cards vs side panels.</td><td>Rule on <code>expansion_slots</code> / <code>max_gpu_slots</code>; height rule only when both values are known.</td></tr>
+    <tr><td>PSU form factor</td><td>ITX cases need SFX/SFX-L. SFX fits ATX cases with a bracket. PSU length limits may depend on the HDD cage.</td><td>Case <code>psu_form_factors[]</code>, <code>max_psu_length_mm</code>, nullable <code>max_psu_length_with_cage_mm</code>.</td></tr>
+    <tr><td>CPU without iGPU and no GPU</td><td>F-SKUs and many Ryzen parts give no display output.</td><td>Rule <code>C03</code>.</td></tr>
+    <tr><td>BIOS support</td><td>Ryzen 5000 on B450, Ryzen 9000 on early B650, 14th gen on B660: works only after a flash.</td><td>Board <code>cpu_support[]</code> with <code>out_of_box</code> and <code>bios_flashback</code>. Warning severity, stronger wording without flashback.</td></tr>
+    <tr><td>Storage plumbing</td><td>M.2 count, 2280 vs 22110, SATA ports disabled by M.2 lane sharing, drive bays.</td><td>Rules S01–S05.</td></tr>
+    <tr><td>Power connectors over-strict</td><td>Every 12V-2x6 GPU ships with an adapter; most boards boot on a single EPS 8-pin.</td><td>Native connector OK; adapter-capable means <span class="badge info">info</span>; not enough 8-pins means <span class="badge err">error</span>. Missing second EPS means <span class="badge warn">warning</span>.</td></tr>
+    <tr><td>"TDP + 20%" wattage model</td><td>TDP isn't power draw (a 105 W Ryzen pulls 142 W PPT; Intel PL2 can reach 253 W). "+20% headroom" as an <em>error</em> rejects valid builds.</td><td>Per-part <code>peak_w</code>; <span class="badge err">error</span> only when the peak exceeds PSU rating; <span class="badge warn">warning</span> under 20% headroom. See §10.</td></tr>
+    <tr><td>UPS sizing</td><td>A UPS powers AC draw (DC ÷ PSU efficiency), not DC load. VA→W power factor ranges 0.5–0.9. Almost every 80 PLUS PSU has active PFC, so a naive APFC flag fires on every build.</td><td>Use the UPS real-watt rating. <code>VA = W/0.6</code> is a fallback only. The APFC/stepped-sine warning fires only above 50% load or for PSUs ≥ 750 W; otherwise info. Runtime is shown as a range and labelled "for safe shutdown".</td></tr>
+    <tr><td>Depth vs data cost</td><td>ARGB headers, top-radiator RAM clearance, VRM quality: the data is rarely available.</td><td>Deferred to v1.1 (§19).</td></tr>
+  </tbody>
+</table>
+
+<h3>E. Deterministic recommender feasibility</h3>
+<ul>
+  <li><strong>Fixed allocation percentages fail against sparse stock.</strong> "42% to GPU" hits a ₹6k gap between SKUs and leaves money stranded. Replace them with a <strong>search</strong> over top-K CPU×GPU pairs, a cheapest-satisfying platform fill, and a marginal-value upgrade pass (§11). Percentages survive only as explanation text.</li>
+  <li><strong>The solver needs performance data that the blueprint never sources.</strong> Perf indices (1080p/1440p/4K raster, CPU ST/MT/gaming) must be curated with a cited source, or the recommender is arbitrary. This is the same provenance rule as specs.</li>
+  <li><strong>Stock churn breaks reproducibility.</strong> Determinism means <em>same input + same catalog snapshot → same output</em>. The output embeds <code>snapshotAt</code>. Shared builds store the chosen parts and never re-solve.</li>
+  <li><strong>Honest infeasibility</strong> beats a forced bad build: the solver returns <code>minimumBudget</code> for the requested profile.</li>
+</ul>
+
+<h3>F. Data curation &amp; credibility</h3>
+<ul>
+  <li><strong>Synthetic 90-day history must never masquerade as real.</strong> Every seeded row carries <code>source='seed'</code>. Production (<code>DEMO_MODE=0</code>) excludes it, and demo mode shows a persistent "Demo prices" ribbon. Showing fake price history as real in a portfolio piece is a credibility landmine.</li>
+  <li><strong>Badges need history depth.</strong> "Lowest in 90d" requires ≥ 30 days of real data for the part, and "All-time low" requires ≥ 60. Otherwise every part gets a badge in week one.</li>
+  <li><strong>Day boundaries are IST</strong> (<code>TZ=Asia/Kolkata</code> everywhere). A UTC day would split Indian evenings across two days.</li>
+  <li><strong>Seed size:</strong> about 150 well-sourced parts beat 300 half-invented ones. Breadth comes later through the unmatched-listings queue.</li>
+</ul>
+
+<h3>G. Scope-creep risks</h3>
+<table>
+  <thead><tr><th style="width:30%">Item</th><th>Decision</th></tr></thead>
+  <tbody>
+    <tr><td>6 stores in v1</td><td><span class="badge warn">cut to 2</span> More in M8 only if each passes recon.</td></tr>
+    <tr><td>Keyboards, mice, RGB strips, thermal paste, Wi-Fi cards, case fans + ARGB header logic</td><td><span class="badge warn">v1.1</span> Zero or low compatibility value, high catalog cost. v1 accessory drawer = <strong>UPS + Monitor</strong>, which feed UPS load and the workload profile.</td></tr>
+    <tr><td>2-store combination optimizer</td><td><span class="badge ok">keep</span> 15 pairs brute-forced; trivial. Shipping is excluded and disclosed.</td></tr>
+    <tr><td>Separate PNG card design</td><td><span class="badge ok">merge</span> One card route for both OG and download.</td></tr>
+    <tr><td>Product images</td><td><span class="badge warn">cut</span> Category glyphs instead.</td></tr>
+    <tr><td>Separate picker modal and catalog browse pages</td><td><span class="badge warn">merge</span> One <code>/parts/[category]</code> page that becomes a picker when a build exists.</td></tr>
+    <tr><td>Charting library</td><td><span class="badge warn">cut</span> Hand-rolled SVG <strong>step</strong> chart (prices are step functions). Deterministic for screenshots, around 0 KB of dependencies.</td></tr>
+    <tr><td>Home inverter integration, price alerts, accounts, comments</td><td><span class="badge ph">v1.1+</span></td></tr>
+  </tbody>
+</table>
+
+<h3>H. Autonomous-loop traps</h3>
+<ul>
+  <li><strong>Self-generated screenshot baselines prove nothing about quality.</strong> They catch regressions, not ugliness. Add programmatic layout assertions (§14) plus a Test Thread review against the written UX checklist.</li>
+  <li><strong>Gate-weakening</strong> through skips, lowered thresholds or deleted tests. The ratchet and lint rules block it (§18).</li>
+  <li><strong>Cloud setup can't be done by the agent</strong> (accounts, secrets). These are explicit <em>human gates</em>. The loop never blocks on them; everything is verifiable locally.</li>
+  <li><strong>Local environment facts</strong> (checked on this machine): Node 26, npm 12, <strong>no pnpm, no Docker</strong>, PostgreSQL 18 binaries present, <code>gh</code> 2.98. Corepack isn't bundled with recent Node, so the plan installs pnpm via npm and runs a project-local Postgres cluster with <code>initdb</code>/<code>pg_ctl</code>, no sudo.</li>
+  <li><strong>Framework churn</strong>: Next.js caching APIs changed across 14→15→16. Pin exact versions and cover revalidation with a test.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="recs">3. Concrete recommendations</h2>
+<table>
+  <thead><tr><th style="width:5%">ID</th><th style="width:33%">Change</th><th style="width:40%">Why</th><th>Lands in</th></tr></thead>
+  <tbody>
+    <tr><td>R1</td><td>Reorder milestones: data contracts → engine → builder → <strong>scrapers (2 stores)</strong> → pricing UX → sharing → recommender → store expansion → hardening.</td><td>Front-loads the two biggest unknowns: data truth and store access.</td><td>§17</td></tr>
+    <tr><td>R2</td><td>Recon spike in M0, local plus GitHub runner, producing <code>docs/store-recon.html</code>.</td><td>Evidence-based store selection.</td><td>M0</td></tr>
+    <tr><td>R3</td><td>Spec provenance plus <code>null</code>-not-guess policy; human spot-check gate H4.</td><td>Prevents fabricated dimensions.</td><td>§8, M1</td></tr>
+    <tr><td>R4</td><td>Tri-state engine with primary vs secondary rule classes.</td><td>Honest results without noise.</td><td>§9</td></tr>
+    <tr><td>R5</td><td>Change-point <code>price_observations</code> + <code>part_price_daily</code> (IST).</td><td>Fits free-tier storage; fast charts.</td><td>§7</td></tr>
+    <tr><td>R6</td><td>Precision-first matcher with a golden-set CI gate; overrides in git.</td><td>Reproducible and reviewable matches.</td><td>§12</td></tr>
+    <tr><td>R7</td><td>Ingest health gate, suspect-price quarantine, staleness windows (live ≤ 36 h, stale ≤ 96 h, hidden beyond).</td><td>A broken store can't corrupt prices.</td><td>§12</td></tr>
+    <tr><td>R8</td><td>Single CDN-cached catalog snapshot (<code>/api/catalog</code>, ≤ 250 KB gz) consumed by the client engine.</td><td>Instant pickers; protects Neon CU-hours.</td><td>§13</td></tr>
+    <tr><td>R9</td><td>Immutable <code>short_id</code> per part plus append-only <code>ids.lock.json</code>; compact URL codec.</td><td>Share URLs never break, even with the DB down.</td><td>§7, §13</td></tr>
+    <tr><td>R10</td><td>Content-addressed share slugs (<code>base62(sha256(canonical build))[:10]</code>), insert-on-conflict-do-nothing.</td><td>Idempotent; bounded spam; no auth or KV needed.</td><td>§13</td></tr>
+    <tr><td>R11</td><td>Recommender = top-K pair search + platform fill + upgrade pass + infeasibility; brute-force oracle test.</td><td>Robust to sparse stock; provably correct on small catalogs.</td><td>§11</td></tr>
+    <tr><td>R12</td><td>Featured builds as typed JSON in git (no table); totals computed from live offers.</td><td>Curated content goes through code review; one less table.</td><td>§7</td></tr>
+    <tr><td>R13</td><td>v1 slots: Core 8 + UPS + Monitor. Everything else goes to v1.1.</td><td>Scope.</td><td>§19</td></tr>
+    <tr><td>R14</td><td>Biome (lint + format), Vitest, fast-check, Playwright, axe-core; a programmatic "calm layout" assertion helper.</td><td>Fast, unambiguous gates for an agent.</td><td>§16</td></tr>
+    <tr><td>R15</td><td>Frozen clock (<code>APP_NOW</code>), seeded RNG (seed <code>2026</code>), <code>TZ=Asia/Kolkata</code> in all scripts and tests.</td><td>Deterministic badges, freshness and screenshots.</td><td>§16</td></tr>
+    <tr><td>R16</td><td>Deploy a skeleton early (human gate H2/H3), not only at the end.</td><td>Free-tier surprises surface in week 1.</td><td>M0</td></tr>
+    <tr><td>R17</td><td>GitHub Actions: odd-minute cron, concurrency group, monthly heartbeat commit, job summary with top-20 unmatched listings.</td><td>Keeps the cron alive; drives catalog growth.</td><td>M4</td></tr>
+    <tr><td>R18</td><td>A <code>/about/methodology</code> page explaining sources, confidence levels and rule logic.</td><td>Credibility, and a strong portfolio narrative.</td><td>M5</td></tr>
+    <tr><td>R19</td><td>Plain-text export for Discord and WhatsApp next to the Reddit table.</td><td>Discord and WhatsApp don't render Markdown tables.</td><td>M6</td></tr>
+    <tr><td>R20</td><td>No product photos, no affiliate links in v1.</td><td>Licensing, Hobby ToS, image quota, calmer UI.</td><td>Global</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="decisions">4. Locked decisions &amp; open questions</h2>
+<table>
+  <thead><tr><th style="width:24%">Decision</th><th style="width:34%">Choice</th><th>Rationale</th></tr></thead>
+  <tbody>
+    <tr><td>Package manager / monorepo</td><td>pnpm 10 workspaces (no Turborepo)</td><td>Fewer moving parts for an agent; Vercel supports it natively.</td></tr>
+    <tr><td>Runtime</td><td>Node 24 LTS on CI and Vercel (<code>engines: "&gt;=22"</code>); local Node 26 is fine</td><td>LTS for deploys.</td></tr>
+    <tr><td>Framework</td><td>Next.js 16.x App Router, React 19, TypeScript strict, Tailwind v4, Radix primitives (via shadcn copy-in) restyled to our tokens</td><td>Accessible primitives without the generic SaaS look. Pin exact versions in M0.</td></tr>
+    <tr><td>Database</td><td>Neon Postgres (prod); project-local Postgres 18 cluster (dev/E2E); PGlite (DB unit tests); Drizzle ORM + drizzle-kit migrations</td><td>No Docker on this machine; Neon runs PG16/17, so avoid PG18-only features.</td></tr>
+    <tr><td>Client state</td><td>Zustand + <code>persist</code> (key <code>rig:build:v1</code>, versioned migrate)</td><td>Small and testable.</td></tr>
+    <tr><td>Validation</td><td>Zod 4 at every boundary (seed, ingest, API, URL codec)</td><td>One source of truth for types.</td></tr>
+    <tr><td>Scraping libs</td><td><code>undici</code> fetch + <code>cheerio</code> + <code>robots-parser</code>; Playwright only if a store is JS-rendered (none in v1)</td><td>Light and fast in Actions.</td></tr>
+    <tr><td>Charts</td><td>Hand-rolled SVG step/sparkline components</td><td>Deterministic, tiny, calm.</td></tr>
+    <tr><td>Fonts</td><td>Inter (UI and OG TTF subset incl. <code>₹</code>), JetBrains Mono for specs; <code>tabular-nums</code> everywhere numeric</td><td>Glyph coverage verified by test.</td></tr>
+    <tr><td>v1 stores</td><td>PrimeABGB + MDComputers (subject to runner probe)</td><td>See §1.</td></tr>
+    <tr><td>Repo visibility</td><td>Public</td><td>Portfolio; unlimited Actions minutes.</td></tr>
+    <tr><td>Working title</td><td>RigCraft IN (one constant: <code>APP_NAME</code>)</td><td>Rename is one change.</td></tr>
+  </tbody>
+</table>
+<div class="callout">
+  <div class="ct">Open questions (non-blocking; defaults apply if unanswered)</div>
+  <ol style="margin-bottom:0">
+    <li><strong>Human spec spot-check (H4):</strong> will you spend about 1 hour verifying 20 sampled parts against manufacturer pages? Default: yes. Until then, nothing is labelled <code>verified</code>; the agent can only reach <code>sourced</code>.</li>
+    <li><strong>Public repo:</strong> are you OK with scraper code being public? Default: yes. Alternative: private repo, about 600 of 2,000 free minutes a month.</li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="arch">5. Architecture &amp; data flow</h2>
+<pre>
+GitHub Actions (public repo)
+  scrape.yml   cron 17 21 * * * UTC (02:47 IST) + workflow_dispatch{store,dryRun}
+     │  per store: polite fetch → parse (JSON API → JSON-LD → HTML) → Zod RawListing
+     │  → health gate → match (MPN → overrides → fingerprint) → txn upsert
+     │  → change-point price_observations → part_price_daily(IST today)
+     │  → POST /api/revalidate {tags:[catalog,prices,status]}  → job summary (top-20 unmatched)
+  recon.yml    workflow_dispatch: one category page per store from the runner IP
+  heartbeat.yml monthly commit of data/status/heartbeat.json (keeps schedules alive)
+  ci.yml       PR/push: lint · typecheck · unit · data:validate · build · e2e (Postgres service)
+                 │
+                 ▼
+Neon Postgres (free; scale-to-zero)
+  brands · parts · retailers · listings · price_observations · part_price_daily
+  scrape_runs · shared_builds · view part_offers_current
+                 │   (touched only on cache miss / revalidate / share)
+                 ▼
+Vercel (Hobby) — Next.js 16, function region pinned next to Neon
+  /api/catalog        one CDN-cached JSON snapshot (parts + compat specs + best live offer)
+  pages (ISR, tagged) /parts/[cat], /parts/[cat]/[id], /builds, /status, /b/[slug]
+  client              @rig/engine + @rig/recommender + @rig/pricing run in the browser
+  /b/[slug]/card.png  Satori ImageResponse (Node runtime), 1200×630
+</pre>
+
+<!-- ============================================================ -->
+<h2 id="repo">6. Monorepo structure</h2>
+<pre>
+ppp-killer/
+├─ package.json                 # root scripts: verify, lint, typecheck, test, e2e, db:*, data:*, scrape
+├─ pnpm-workspace.yaml          # apps/*, packages/*
+├─ biome.json · tsconfig.base.json · .nvmrc (24) · .env.example
+├─ .test-ratchet.json           # min test counts per package (only ever increases)
+├─ .loop/state.json             # autonomous loop: current milestone/task, attempts, blockers
+├─ apps/web/                    # Next.js app (Vercel root directory)
+│  ├─ app/
+│  │  ├─ layout.tsx · page.tsx (home) · globals.css (tokens)
+│  │  ├─ build/page.tsx                     # builder
+│  │  ├─ parts/[category]/page.tsx          # browse + picker (pick mode when build exists)
+│  │  ├─ parts/[category]/[partId]/page.tsx # detail: specs, offers, history
+│  │  ├─ recommend/page.tsx                 # wizard
+│  │  ├─ builds/page.tsx · builds/[id]/page.tsx   # featured
+│  │  ├─ b/[slug]/page.tsx · b/[slug]/opengraph-image.tsx · b/[slug]/card.png/route.tsx
+│  │  ├─ status/page.tsx · about/methodology/page.tsx
+│  │  └─ api/{catalog, parts/[id]/history, share, share/[slug], revalidate, health}/route.ts
+│  ├─ components/{ui, builder, picker, compat, pricing, charts, recommend, share, layout}/
+│  ├─ lib/{store.ts, codec.ts, catalog-client.ts, theme.ts, now.ts, fonts/}
+│  ├─ e2e/{*.spec.ts, visual/, helpers/calm-layout.ts, fixtures/scenarios.ts}
+│  └─ playwright.config.ts · next.config.ts
+├─ packages/
+│  ├─ schema/       # @rig/schema: categories, Zod spec schemas, BuildV1, URL codec, formatINR
+│  ├─ engine/       # @rig/engine: rules, evaluateBuild, checkCandidate, power, ups (pure)
+│  ├─ pricing/      # @rig/pricing: freshness, badges, price stats, cart optimizer (pure)
+│  ├─ recommender/  # @rig/recommender: profiles, solver, explanations (pure; uses engine)
+│  ├─ db/           # @rig/db: drizzle schema, migrations/, client (neon-http | pg | pglite), queries, seed/
+│  └─ scrapers/     # @rig/scrapers: http (polite), adapters/{primeabgb,mdcomputers,...}, matcher/, ingest/, cli.ts
+│     └─ test/{fixtures/&lt;store&gt;/*.html|json, golden/matches.jsonl, expected/*.json}
+├─ data/
+│  ├─ catalog/{cpu,cpu_cooler,motherboard,memory,storage,gpu,case,psu,ups,monitor}.json
+│  ├─ catalog/ids.lock.json     # slug → short_id, append-only
+│  ├─ brands.json · retailers.json · featured/*.json · match-overrides.json
+│  ├─ seed-prices.json          # base INR price per part for synthetic history (demo only)
+│  └─ status/heartbeat.json
+├─ scripts/{db-local.sh, test-ratchet.mjs, recon.ts, purge-seed.ts}
+├─ docs/{execution-plan.html, store-recon.html, decisions.html, reports/m*.html}
+└─ .github/workflows/{ci.yml, scrape.yml, recon.yml, heartbeat.yml}
+</pre>
+<p class="small muted">Dependency direction (enforced by a test that parses imports): <code>schema ← engine ← recommender</code>; <code>schema ← pricing</code>; <code>db</code> and <code>scrapers</code> may import schema/pricing; <strong>pure packages never import db, next or the DOM</strong>.</p>
+
+<!-- ============================================================ -->
+<h2 id="schema">7. Database schema (exact DDL; Drizzle mirrors it 1:1)</h2>
+<pre><code>CREATE TYPE part_category   AS ENUM ('cpu','cpu_cooler','motherboard','memory','storage','gpu','case','psu','ups','monitor');
+CREATE TYPE spec_confidence AS ENUM ('verified','sourced','community','unverified');
+CREATE TYPE part_status     AS ENUM ('active','eol','hidden');
+CREATE TYPE stock_status    AS ENUM ('in_stock','out_of_stock','preorder','unknown');
+CREATE TYPE match_method    AS ENUM ('mpn','override','fingerprint','none');
+CREATE TYPE match_status    AS ENUM ('auto','confirmed','pending','rejected','unmatched','excluded');
+CREATE TYPE data_source     AS ENUM ('scrape','seed');
+CREATE TYPE run_status      AS ENUM ('running','ok','degraded','failed','blocked','skipped');
+CREATE TYPE store_platform  AS ENUM ('woocommerce','opencart','shopify','custom');
+
+CREATE TABLE brands (
+  id   text PRIMARY KEY,                    -- 'msi'
+  name text NOT NULL
+);
+
+CREATE TABLE parts (
+  id              text PRIMARY KEY,          -- stable slug, never reused: 'gpu-msi-rtx-5070-ventus-2x-oc-12g'
+  short_id        integer NOT NULL UNIQUE,   -- immutable (ids.lock.json); used by URL codec
+  category        part_category NOT NULL,
+  brand_id        text NOT NULL REFERENCES brands(id),
+  name            text NOT NULL,
+  series          text,
+  mpns            text[] NOT NULL DEFAULT '{}',   -- normalized: upper, no spaces/dashes
+  release_year    smallint,
+  specs           jsonb NOT NULL,            -- validated by @rig/schema per category
+  spec_version    smallint NOT NULL DEFAULT 1,
+  spec_confidence spec_confidence NOT NULL DEFAULT 'unverified',
+  spec_sources    jsonb NOT NULL DEFAULT '[]',    -- [{url, kind:'manufacturer'|'review'|'retailer', retrievedAt, fields?}]
+  perf            jsonb,                     -- cpu/gpu only: {indices:{...}, sources:[...]}
+  status          part_status NOT NULL DEFAULT 'active',
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX parts_category_status_idx ON parts (category, status);
+CREATE INDEX parts_mpns_gin            ON parts USING gin (mpns);
+
+CREATE TABLE retailers (
+  id           text PRIMARY KEY,             -- 'primeabgb'
+  name         text NOT NULL,
+  base_url     text NOT NULL,
+  platform     store_platform NOT NULL,
+  enabled      boolean NOT NULL DEFAULT false,
+  min_delay_ms integer NOT NULL DEFAULT 3000,
+  notes        text
+);
+
+CREATE TABLE listings (
+  id             bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  retailer_id    text NOT NULL REFERENCES retailers(id),
+  retailer_sku   text NOT NULL,              -- store product id / handle
+  url            text NOT NULL,
+  title_raw      text NOT NULL,
+  variant_label  text,                       -- e.g. 'White'
+  mpn_raw        text,
+  category_hint  part_category,
+  part_id        text REFERENCES parts(id),
+  match_method   match_method NOT NULL DEFAULT 'none',
+  match_status   match_status NOT NULL DEFAULT 'unmatched',
+  match_score    real,
+  price_inr      integer,                    -- GST-inclusive selling price, whole rupees
+  mrp_inr        integer,
+  stock          stock_status NOT NULL DEFAULT 'unknown',
+  price_flag     text,                       -- NULL | 'suspect'
+  source         data_source NOT NULL DEFAULT 'scrape',
+  first_seen_at  timestamptz NOT NULL,
+  last_seen_at   timestamptz NOT NULL,
+  miss_count     smallint NOT NULL DEFAULT 0,   -- consecutive healthy runs not seen; inactive at 3
+  is_active      boolean NOT NULL DEFAULT true,
+  UNIQUE (retailer_id, retailer_sku)
+);
+CREATE INDEX listings_part_idx  ON listings (part_id) WHERE part_id IS NOT NULL AND is_active;
+CREATE INDEX listings_match_idx ON listings (retailer_id, match_status);
+
+-- Change-point log: a new row ONLY when (price, stock) changes for a matched listing.
+CREATE TABLE price_observations (
+  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  listing_id bigint NOT NULL REFERENCES listings(id) ON DELETE CASCADE,
+  price_inr  integer NOT NULL,
+  stock      stock_status NOT NULL,
+  valid_from timestamptz NOT NULL,
+  valid_to   timestamptz,                    -- NULL = current state
+  source     data_source NOT NULL
+);
+CREATE INDEX        price_obs_listing_idx ON price_observations (listing_id, valid_from DESC);
+CREATE UNIQUE INDEX price_obs_one_open    ON price_observations (listing_id) WHERE valid_to IS NULL;
+
+-- Per-part daily rollup (IST day) for charts/badges; ~365 rows/part/year.
+CREATE TABLE part_price_daily (
+  part_id            text NOT NULL REFERENCES parts(id),
+  day                date NOT NULL,
+  min_price_inr      integer,                -- min over live, in-stock, non-suspect offers
+  min_any_price_inr  integer,                -- incl. out-of-stock (muted line)
+  in_stock_retailers smallint NOT NULL,
+  source             data_source NOT NULL,
+  PRIMARY KEY (part_id, day)
+);
+
+CREATE TABLE scrape_runs (
+  id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  retailer_id      text NOT NULL REFERENCES retailers(id),
+  started_at       timestamptz NOT NULL,
+  finished_at      timestamptz,
+  status           run_status NOT NULL DEFAULT 'running',
+  pages_fetched    integer NOT NULL DEFAULT 0,
+  listings_parsed  integer NOT NULL DEFAULT 0,
+  listings_matched integer NOT NULL DEFAULT 0,
+  listings_new     integer NOT NULL DEFAULT 0,
+  price_changes    integer NOT NULL DEFAULT 0,
+  suspect_count    integer NOT NULL DEFAULT 0,
+  parser_version   text NOT NULL,
+  git_sha          text,
+  error            text
+);
+CREATE INDEX scrape_runs_retailer_idx ON scrape_runs (retailer_id, started_at DESC);
+
+CREATE TABLE shared_builds (
+  slug             text PRIMARY KEY,         -- base62(sha256(canonicalJSON(build)))[0:10]
+  build            jsonb NOT NULL,           -- BuildV1 (validated)
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  last_accessed_at timestamptz NOT NULL DEFAULT now(),
+  hits             integer NOT NULL DEFAULT 0
+);
+
+-- Offers usable for prices (freshness is applied in app code with APP_NOW, not now(), for determinism).
+CREATE VIEW part_offers_current AS
+SELECT l.part_id, l.retailer_id, l.price_inr, l.mrp_inr, l.stock, l.url, l.variant_label, l.last_seen_at, l.source
+FROM listings l
+WHERE l.part_id IS NOT NULL AND l.is_active AND l.price_flag IS NULL
+  AND l.match_status IN ('auto','confirmed') AND l.price_inr IS NOT NULL;</code></pre>
+<p class="small muted">Storage budget, estimated for year 1: parts ≈ 3 MB, listings (incl. unmatched) ≈ 15 MB, price_observations ≈ 20–40 MB, part_price_daily ≈ 30 MB. Total well under 100 MB. The <code>pnpm db:size</code> script prints table sizes and the CI job fails if the seeded DB exceeds 50 MB.</p>
+
+<h3>BuildV1 (shared contract, in <code>@rig/schema</code>)</h3>
+<pre><code>type BuildV1 = {
+  v: 1;
+  name?: string;                                   // ≤ 60 chars
+  items: {
+    cpu?: PartId; cpu_cooler?: PartId; motherboard?: PartId; gpu?: PartId;
+    case?: PartId; psu?: PartId; ups?: PartId;
+    memory:  { id: PartId; qty: 1 | 2 }[];         // kits; ≤ 2 entries
+    storage: { id: PartId; qty: number }[];        // ≤ 6 total
+    monitor: { id: PartId; qty: number }[];        // ≤ 3 total
+  };
+};
+// URL codec (/build?l=…):  "1.c-1a.k-2f.b-3k.m-4cx2.s-7,8.g-9z.x-b2.p-c4.u-d1.d-e7"
+// slot codes c cpu · k cooler · b board · m memory · s storage · g gpu · x case · p psu · u ups · d display
+// part refs = base36(short_id); "x2" = qty. Unknown short_id → dropped with a toast, never a crash.</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="specs">8. Spec schemas per category (Zod; all dimensions in mm, power in W)</h2>
+<p>Every field is <code>T | null</code> unless marked <strong>required</strong>. <code>null</code> means "unknown", never "zero". <code>pnpm data:validate</code> enforces the schemas, the uniqueness of <code>short_id</code>/<code>mpns</code>, the append-only id lock, and a <em>primary-field coverage report</em>.</p>
+<table>
+  <thead><tr><th style="width:13%">Category</th><th>Fields (<strong>bold</strong> = primary for compatibility; must be non-null for <code>sourced</code>+ confidence)</th></tr></thead>
+  <tbody>
+    <tr><td>cpu</td><td><strong>socket</strong> (AM4|AM5|LGA1700|LGA1851) · family (e.g. "Ryzen 9000") · cores · threads · boost_ghz · tdp_w · <strong>peak_w</strong> (PPT/PL2) · <strong>igpu</strong> (bool) · <strong>memory_types</strong>[] · max_memory_mt_s{DDR4?,DDR5?} · pcie_gen · <strong>bundled_cooler</strong> (bool) · bundled_cooler_class_w</td></tr>
+    <tr><td>cpu_cooler</td><td><strong>type</strong> (air|aio) · <strong>sockets</strong>[] · <strong>height_mm</strong> (air) · <strong>radiator_mm</strong> (120|240|280|360, aio) · radiator_thickness_mm · fan_thickness_mm · max_ram_height_mm (air) · rated_tdp_w (vendor claim) · fans</td></tr>
+    <tr><td>motherboard</td><td><strong>socket</strong> · chipset · <strong>form_factor</strong> (E-ATX|ATX|mATX|Mini-ITX) · <strong>memory_type</strong> · <strong>dimm_slots</strong> · <strong>max_memory_gb</strong> · max_memory_mt_s · <strong>m2_slots</strong>[{lengths[], pcie_gen, disables_sata?[]}] · <strong>sata_ports</strong> · eps_required ("8"|"8+4"|"8+8") · wifi · bt · cpu_support[{family, out_of_box, min_bios?}] · bios_flashback</td></tr>
+    <tr><td>memory</td><td><strong>type</strong> · <strong>modules</strong> · <strong>module_gb</strong> · speed_mt_s · cas_latency · height_mm · profile (XMP|EXPO|both|none)</td></tr>
+    <tr><td>storage</td><td><strong>interface</strong> (nvme|sata) · <strong>form_factor</strong> (m2_2230|m2_2280|m2_22110|2_5|3_5) · pcie_gen · capacity_gb · dram_cache · tbw</td></tr>
+    <tr><td>gpu</td><td>chip ("RTX 5070") · vram_gb · <strong>length_mm</strong> · height_mm · <strong>slots</strong> (e.g. 2.5) · <strong>tbp_w</strong> · <strong>power_connectors</strong>[{type: "12V-2x6"|"8pin"|"6pin", count}] · adapter_8pin_count · vendor (nvidia|amd|intel) · nvenc · cuda · outputs{hdmi,dp}</td></tr>
+    <tr><td>case</td><td><strong>mobo_form_factors</strong>[] · <strong>psu_form_factors</strong>[] · <strong>max_gpu_length_mm</strong> · max_gpu_length_front_rad_mm · max_gpu_slots · max_gpu_height_mm · <strong>max_cooler_height_mm</strong> · <strong>max_psu_length_mm</strong> · max_psu_length_with_cage_mm · <strong>radiator_support</strong>{front[],top[],side[],rear[]} · bays_2_5 · bays_3_5 · included_fans</td></tr>
+    <tr><td>psu</td><td><strong>wattage_w</strong> · <strong>form_factor</strong> (ATX|SFX|SFX-L) · <strong>length_mm</strong> · efficiency (bronze|gold|platinum|titanium|white|none) · modular (full|semi|non) · atx_version ("2.x"|"3.0"|"3.1") · <strong>connectors</strong>{eps_8pin, pcie_8pin, v12_2x6, sata} · active_pfc (default true)</td></tr>
+    <tr><td>ups</td><td><strong>va</strong> · <strong>watts</strong> · topology (offline|line_interactive|online) · <strong>waveform</strong> (pure_sine|stepped_sine) · battery{voltage_v, ah, count} · outlets{indian_5a, iec} · avr</td></tr>
+    <tr><td>monitor</td><td>size_in · resolution (1080p|1440p|4k|uw1440p) · refresh_hz · panel (ips|va|tn|oled) · <strong>max_w</strong> · typical_w · adaptive_sync</td></tr>
+  </tbody>
+</table>
+<p><strong>Perf indices</strong> (cpu/gpu <code>perf</code> column, required for recommender eligibility): GPU <code>raster_1080</code>, <code>raster_1440</code>, <code>raster_4k</code> (RTX 4060 = 100), CPU <code>gaming</code>, <code>st</code>, <code>mt</code> (Ryzen 5 7600 = 100). Each needs ≥ 1 cited source (a review-aggregate relative chart). Parts without perf stay in the builder but are excluded from the recommender.</p>
+<p><strong>Seed catalog target (M1):</strong> CPU 20 · board 20 · RAM 14 · storage 12 · GPU 22 · case 16 · PSU 14 · cooler 14 (9 air / 5 AIO) · UPS 8 (incl. stepped-sine 600/1100 VA and pure-sine 1500/2000 VA) · monitor 10, about 150 total. It must include the named <strong>E2E scenario parts</strong>: a compact ATX case with a short PSU limit, a long ATX 3.1 PSU, a front-radiator-only case, a 3.5-slot GPU, an SFX-only ITX case, an F-SKU CPU, a B-series board needing a BIOS update, a 4-DIMM DDR5 board, and a stepped-sine 600 VA UPS.</p>
+
+<!-- ============================================================ -->
+<h2 id="engine">9. Compatibility engine rule catalog (<code>@rig/engine</code>)</h2>
+<pre><code>evaluateBuild(build: ResolvedBuild, opts?: { now?: Date }): Evaluation
+  → { status: 'empty'|'ok'|'warnings'|'errors', issues: Issue[], power: PowerSummary, ups?: UpsSummary,
+      radiatorPlacement?: 'top'|'front'|'side'|'rear', unverifiedCount: number }
+checkCandidate(build, slot, candidate): { verdict: 'compatible'|'incompatible'|'unverified', issues: Issue[] }
+filterCompatibleParts(build, category, candidates): CandidateVerdict[]   // stable input order, &lt; 10 ms for 500 parts
+Issue = { ruleId, severity: 'error'|'warning'|'info'|'unverified', slots: Slot[], title, detail,
+          values?: { required: number; available: number; unit: 'mm'|'W'|'slots'|'GB'|'count' },
+          fixes: Fix[] }
+Fix   = { kind:'filter', category, label, constraint: Constraint }   // serializes into picker URL query
+      | { kind:'swap', slot, partIds: string[] } | { kind:'remove', slot }
+Constraint = { field: string; op: 'eq'|'lte'|'gte'|'in'|'includes'; value: unknown }</code></pre>
+<p><strong>Rule classes:</strong> <em>Primary</em> rules emit <span class="badge unk">unverified</span> when a needed field is null. <em>Secondary</em> rules emit nothing when data is missing.</p>
+<table>
+  <thead><tr><th style="width:7%">ID</th><th style="width:9%">Class</th><th style="width:12%">Severity</th><th>Logic</th></tr></thead>
+  <tbody>
+    <tr><td>C01</td><td>primary</td><td><span class="badge err">error</span></td><td><code>cpu.socket ≠ board.socket</code>. Fix: filter boards <code>socket=eq</code>.</td></tr>
+    <tr><td>C02</td><td>secondary</td><td><span class="badge warn">warning</span></td><td>Board <code>cpu_support</code> entry for <code>cpu.family</code> has <code>out_of_box=false</code>. Copy depends on <code>bios_flashback</code>. Family absent from the list → unverified.</td></tr>
+    <tr><td>C03</td><td>primary</td><td><span class="badge warn">warning</span></td><td><code>!cpu.igpu &amp;&amp; !gpu</code>: "No display output without a graphics card." (The recommender treats this as hard.)</td></tr>
+    <tr><td>M01</td><td>primary</td><td><span class="badge err">error</span></td><td>Memory type ≠ board type, or ∉ <code>cpu.memory_types</code>.</td></tr>
+    <tr><td>M02</td><td>primary</td><td><span class="badge err">error</span></td><td>Σ modules &gt; <code>dimm_slots</code>.</td></tr>
+    <tr><td>M03</td><td>primary</td><td><span class="badge err">error</span></td><td>Σ GB &gt; <code>board.max_memory_gb</code>.</td></tr>
+    <tr><td>M04</td><td>secondary</td><td><span class="badge info">info</span></td><td>Kit speed &gt; min(board max, CPU official): runs slower unless XMP/EXPO is enabled.</td></tr>
+    <tr><td>M05</td><td>secondary</td><td><span class="badge warn">warning</span></td><td>DDR5, 4 modules and &gt; 5600 MT/s: expect reduced speed.</td></tr>
+    <tr><td>M06</td><td>secondary</td><td><span class="badge warn">warning</span></td><td>More than one memory kit entry: mixing kits isn't guaranteed.</td></tr>
+    <tr><td>F01</td><td>primary</td><td><span class="badge err">error</span></td><td><code>board.form_factor ∉ case.mobo_form_factors</code>.</td></tr>
+    <tr><td>F02</td><td>primary</td><td><span class="badge err">error</span> / <span class="badge info">info</span></td><td>PSU form factor not in case list → error. SFX/SFX-L in an ATX-only case → info ("needs SFX→ATX bracket").</td></tr>
+    <tr><td>F03</td><td>primary</td><td><span class="badge err">error</span> / <span class="badge warn">warning</span> / <span class="badge info">info</span></td><td><code>psu.length_mm &gt; case.max_psu_length_mm</code> → error quoting exact values (<code>"Max PSU length X mm · selected Y mm"</code>), with Fix actions to filter PSUs (<code>length_mm &lt;= max_psu_length_mm</code>) or cases (<code>max_psu_length_mm &gt;= psu.length_mm</code>). If <code>case.max_psu_length_with_cage_mm</code> is known and <code>psu.length_mm &gt; case.max_psu_length_with_cage_mm</code> (while <code>&lt;= max_psu_length_mm</code>), emit warning if any 3.5″ storage drive is present ("PSU requires removing/relocating HDD cage, which conflicts with 3.5″ drive"), else info ("Requires removing or shifting the HDD cage").</td></tr>
+    <tr><td>F04</td><td>secondary</td><td><span class="badge info">info</span></td><td>PSU length clearance margin <code>&lt; 10 mm</code> (tight cable-management clearance).</td></tr>
+    <tr><td>G01</td><td>primary</td><td><span class="badge err">error</span></td><td><code>gpu.length_mm &gt; effectiveGpuClearance</code>, where clearance comes from the radiator placement (front rad: <code>max_gpu_length_front_rad_mm ?? max_gpu_length_mm − rad_thickness − fan_thickness</code>). Values quote both numbers in mm.</td></tr>
+    <tr><td>G02</td><td>secondary</td><td><span class="badge info">info</span></td><td>GPU clearance margin &lt; 10 mm (tight fit).</td></tr>
+    <tr><td>G03</td><td>secondary</td><td><span class="badge err">error</span></td><td><code>gpu.slots &gt; case.max_gpu_slots</code> (when known).</td></tr>
+    <tr><td>G04</td><td>secondary</td><td><span class="badge warn">warning</span></td><td><code>gpu.height_mm &gt; case.max_gpu_height_mm</code> (when both known).</td></tr>
+    <tr><td>K01</td><td>primary</td><td><span class="badge err">error</span></td><td><code>cpu.socket ∉ cooler.sockets</code>.</td></tr>
+    <tr><td>K02</td><td>primary</td><td><span class="badge err">error</span></td><td>Air cooler <code>height_mm &gt; case.max_cooler_height_mm</code>. K03 <span class="badge info">info</span>: margin &lt; 5 mm.</td></tr>
+    <tr><td>K04</td><td>secondary</td><td><span class="badge warn">warning</span></td><td><code>memory.height_mm &gt; cooler.max_ram_height_mm</code>.</td></tr>
+    <tr><td>K05</td><td>primary</td><td><span class="badge err">error</span></td><td>No case position supports the AIO <code>radiator_mm</code>. Otherwise the placement solver picks the first of top → front → side → rear where G01 also passes, and reports it.</td></tr>
+    <tr><td>K08</td><td>secondary</td><td><span class="badge warn">warning</span></td><td>Cooler <code>rated_tdp_w &lt; 0.9 × cpu.peak_w</code>, or bundled cooler with <code>peak_w &gt; 120</code> ("vendor TDP ratings aren't standardized").</td></tr>
+    <tr><td>K09</td><td>primary</td><td><span class="badge warn">warning</span></td><td>CPU without a bundled cooler and no cooler selected.</td></tr>
+    <tr><td>P01</td><td>primary</td><td><span class="badge err">error</span></td><td><code>power.dcPeakW &gt; psu.wattage_w</code>.</td></tr>
+    <tr><td>P02</td><td>primary</td><td><span class="badge warn">warning</span></td><td><code>dcPeakW &gt; 0.8 × wattage_w</code> (headroom &lt; 20%).</td></tr>
+    <tr><td>P03</td><td>primary</td><td><span class="badge err">error</span> / <span class="badge info">info</span></td><td>GPU needs 12V-2x6: PSU native ≥ 1 → ok; else <code>psu.pcie_8pin ≥ gpu.adapter_8pin_count</code> → info "use bundled adapter"; else error. 8-pin GPUs: <code>pcie_8pin ≥ need</code>, else error.</td></tr>
+    <tr><td>P04</td><td>secondary</td><td><span class="badge warn">warning</span></td><td>Board <code>eps_required</code> needs more EPS connectors than the PSU has.</td></tr>
+    <tr><td>P05</td><td>secondary</td><td><span class="badge info">info</span></td><td><code>gpu.tbp_w ≥ 300 &amp;&amp; psu.atx_version = "2.x"</code>: transient-spike note.</td></tr>
+    <tr><td>S01</td><td>primary</td><td><span class="badge err">error</span></td><td>NVMe drives &gt; usable M.2 slots (length match).</td></tr>
+    <tr><td>S02</td><td>primary</td><td><span class="badge err">error</span></td><td>SATA devices &gt; <code>sata_ports − disabled_by_used_m2</code>.</td></tr>
+    <tr><td>S03</td><td>secondary</td><td><span class="badge info">info</span></td><td>Used M.2 slot disables specific SATA ports.</td></tr>
+    <tr><td>S04</td><td>secondary</td><td><span class="badge err">error</span></td><td>2.5″/3.5″ drives exceed case bays (3.5″ bays accept 2.5″).</td></tr>
+    <tr><td>S05</td><td>secondary</td><td><span class="badge info">info</span></td><td>Gen5 SSD in Gen4 slot: runs at Gen4 speed.</td></tr>
+    <tr><td>U01</td><td>primary</td><td><span class="badge err">error</span></td><td><code>ups.acPeakW &gt; ups.watts</code>: the UPS will overload on battery.</td></tr>
+    <tr><td>U02</td><td>primary</td><td><span class="badge warn">warning</span></td><td><code>acPeakW &gt; 0.8 × ups.watts</code>.</td></tr>
+    <tr><td>U03</td><td>secondary</td><td><span class="badge warn">warning</span> / <span class="badge info">info</span></td><td><code>waveform = stepped_sine &amp;&amp; psu.active_pfc ≠ false</code>: warning if <code>acPeakW &gt; 0.5 × ups.watts</code> or <code>psu.wattage_w ≥ 750</code> ("may shut down on transfer; pure sine recommended"), else info.</td></tr>
+    <tr><td>U04</td><td>secondary</td><td><span class="badge info">info</span></td><td>Runtime estimate range (§10).</td></tr>
+    <tr><td>U05</td><td>secondary</td><td><span class="badge info">info</span></td><td>Devices (PC + monitors) &gt; <code>outlets.indian_5a + outlets.iec</code>.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="power">10. Power &amp; UPS model (constants live in <code>@rig/engine/power.ts</code>)</h2>
+<pre><code>dcPeakW = cpu.peak_w + gpu.tbp_w
+        + board (ATX/E-ATX 50 · mATX 40 · ITX 30)
+        + memory modules × 5  + nvme × 8  + sata ssd × 5  + hdd × 10
+        + (aio ? 8 : 0) + 3 × max(case.included_fans, 2)      // round up to whole W
+recommendedPsuW = ceilTo50(dcPeakW × 1.3)
+eff = { titanium .92, platinum .90, gold .88, silver .86, bronze .85, white .80, none .75, null .82 }
+acPeakW   = ceil(dcPeakW / eff) + Σ monitor.max_w (default 35 W when a monitor is unknown/absent but UPS selected)
+upsRecommendation = smallest catalog UPS with watts ≥ acPeakW × 1.25 (pure sine preferred when psu ≥ 750 W)
+fallbackVA        = ceil(acPeakW / 0.6)   // only when a UPS lacks a watt rating
+batteryWh = voltage_v × ah × count
+runtimeMin ≈ (batteryWh × 0.7 / acTypicalW) × 60, where acTypicalW = 0.6 × acPeakW
+display "≈ ⌊0.7 × runtimeMin⌋–⌈1.1 × runtimeMin⌉ min · for safe shutdown"</code></pre>
+<p class="small muted">Unit tests pin these formulas with hand-computed fixtures. Changing a constant requires updating the fixture and adding a <code>docs/decisions.html</code> entry.</p>
+
+<!-- ============================================================ -->
+<h2 id="solver">11. Deterministic recommender (<code>@rig/recommender</code>)</h2>
+<h3>Input / output</h3>
+<pre><code>solve(input: { budgetInr: number; workload: Workload; options: { monitor: boolean; ups: boolean; compact: boolean;
+               wifi: boolean; cpuVendor: 'any'|'amd'|'intel' } }, snapshot: CatalogSnapshot): SolveResult
+Workload = 'gaming_1080p'|'gaming_1440p'|'gaming_4k'|'video_editing'|'motion_3d'|'dev_ai'|'office'
+SolveResult = { status: 'ok', build: BuildV1, totalInr, score, explanations: Explanation[], snapshotAt }
+            | { status: 'infeasible', minimumBudgetInr: number, closestBuild?: BuildV1, reason: string, snapshotAt }</code></pre>
+<h3>Profiles (data, not code: <code>profiles.ts</code>)</h3>
+<table>
+  <thead><tr><th>Workload</th><th>Score weights (normalized indices)</th><th>Hard constraints</th><th>RAM target / cap</th><th>Storage min</th></tr></thead>
+  <tbody>
+    <tr><td>gaming_1080p</td><td>gpu.raster_1080 .65 · cpu.gaming .30 · ram .05</td><td>VRAM ≥ 8</td><td>16 (&lt; ₹65k) · 32 cap</td><td>1 TB NVMe</td></tr>
+    <tr><td>gaming_1440p</td><td>gpu.raster_1440 .70 · cpu.gaming .25 · ram .05</td><td>VRAM ≥ 12</td><td>32 · cap 32</td><td>1 TB</td></tr>
+    <tr><td>gaming_4k</td><td>gpu.raster_4k .75 · cpu.gaming .20 · ram .05</td><td>VRAM ≥ 16</td><td>32 · cap 32</td><td>2 TB</td></tr>
+    <tr><td>video_editing</td><td>cpu.mt .40 · gpu.raster_1440 .25 · ram .20 · storage .15</td><td>NVIDIA preferred (×0.85 score otherwise); RAM ≥ 32</td><td>64</td><td>1 TB + 1 TB scratch when budget ≥ ₹1L</td></tr>
+    <tr><td>motion_3d</td><td>gpu.raster_1440 .45 · cpu.mt .30 · ram .15 · vram .10</td><td>NVIDIA required; VRAM ≥ 12</td><td>64</td><td>2 TB</td></tr>
+    <tr><td>dev_ai</td><td>vram .45 · gpu.raster_1440 .15 · cpu.mt .20 · ram .20</td><td>NVIDIA required; VRAM ≥ 12</td><td>64</td><td>2 TB</td></tr>
+    <tr><td>office</td><td>cpu.st .50 · price efficiency .50</td><td>iGPU allowed; no dGPU below ₹60k</td><td>16</td><td>512 GB</td></tr>
+  </tbody>
+</table>
+<h3>Algorithm (fully deterministic)</h3>
+<ol>
+  <li><strong>Eligible parts:</strong> <code>effectivePrice</code> = lowest <em>live, in-stock, non-suspect</em> offer. No offer → ineligible. CPU/GPU without perf → ineligible.</li>
+  <li><strong>Reserve accessories:</strong> if <code>monitor</code>, pick the cheapest monitor matching the workload class (1080p/144 Hz, 1440p/165 Hz, 4K/60+, creator: IPS 1440p+) and subtract its price.</li>
+  <li><strong>Candidate sets:</strong> CPUs = top 12 by <code>cpuScore/price</code>, GPUs = top 15 by <code>gpuScore/price</code>, plus "no dGPU" when office/iGPU is allowed. Filters for profile constraints and <code>cpuVendor</code> apply first.</li>
+  <li><strong>For each CPU×GPU pair, fill the platform at the cheapest valid cost:</strong> board (socket, memory type, compact → mATX/ITX, wifi), RAM (target GB, 2 modules, DDR5-6000 sweet spot for AM5), storage (min capacity, NVMe), cooler (bundled if <code>peak_w ≤ 90</code>, else cheapest with <code>rated_tdp_w ≥ peak_w</code> that fits), case (fits everything), PSU (≥ <code>recommendedPsuW</code>, ≥ bronze, ATX 3.x when <code>tbp ≥ 300</code>, connectors OK), UPS if enabled (§10). Every fill step calls <code>checkCandidate</code>; the pair is rejected if any primary rule is <code>error</code> or <code>unverified</code>.</li>
+  <li><strong>Select:</strong> among pairs whose total ≤ budget, take the top 10 by core score. Run the <strong>upgrade pass</strong> on each (moves ordered by Δscore/Δ₹: RAM to target, storage tier, PSU efficiency, cooler, case), then pick the highest final score. Tie-break: lower total → lexicographic part ids.</li>
+  <li><strong>Infeasible:</strong> if no pair fits, return the cheapest valid build for the profile as <code>closestBuild</code> and its total as <code>minimumBudgetInr</code>.</li>
+  <li><strong>Explanations</strong> from templates with real numbers: "GPU takes 41% (₹48,999): highest 1440p index per ₹ among in-stock cards", "RAM capped at 32 GB: gaming sees no benefit beyond".</li>
+</ol>
+<p><strong>Tests:</strong> (a) a 7 workloads × 8 budgets matrix (₹45k, 60k, 80k, 1L, 1.2L, 1.5L, 2L, 3L) on the fixture snapshot: every result is either <em>ok</em> (0 errors, 0 primary unverified, total ≤ budget, constraints met) or <em>infeasible</em> with <code>minimumBudgetInr &gt; budget</code>. (b) <strong>Brute-force oracle</strong> on a 40-part micro-catalog proves the selected core pair is optimal. (c) Determinism: two runs produce byte-identical JSON. (d) Property: core score is non-decreasing in budget. (e) Performance: &lt; 150 ms per solve on the 150-part catalog.</p>
+
+<!-- ============================================================ -->
+<h2 id="scrape">12. Scraper, matcher &amp; ingest pipeline (<code>@rig/scrapers</code>)</h2>
+<pre><code>interface StoreAdapter {
+  id: RetailerId; platform: StorePlatform; parserVersion: string;      // bump on any parser change
+  source: 'json-api' | 'json-ld' | 'html';
+  categories: { category: PartCategory; url: string }[];                // curated, robots-allowed URLs
+  listPages(category, http: PoliteHttp): AsyncIterable&lt;RawPage&gt;;     // handles pagination
+  parse(page: RawPage): RawListing[];                                   // PURE → fixture-testable
+}
+RawListing = { retailerSku, url, title, mpn?, priceInr?, mrpInr?, stock, variantLabel?, categoryHint }</code></pre>
+<h4>PoliteHttp</h4>
+<ul>
+  <li><code>robots-parser</code> check before every URL (cached per run). UA: <code>RigCraftIN-PriceBot/1.0 (+https://&lt;app&gt;/about/methodology)</code>.</li>
+  <li>1 concurrent request per store, <code>min_delay_ms</code> + 0–2 s jitter, 20 s timeout. Retry 5xx/429 at most twice with exponential backoff honoring <code>Retry-After</code>.</li>
+  <li>Challenge detection (403, <code>cf-chl</code>/"Just a moment" markers, a 429 after retries) → <code>BlockedError</code> → run status <code>blocked</code>, stop the store.</li>
+  <li><code>--fixtures</code> mode reads from <code>test/fixtures/&lt;store&gt;/</code>; <code>--record</code> saves responses for new fixtures (developer only, never in CI).</li>
+</ul>
+<h4>Matcher (in order; first decisive stage wins)</h4>
+<ol>
+  <li><strong>Exclude</strong>: title matches <code>/combo|bundle|refurb|open box|used|renewed|kit with/i</code> or the category is out of scope → <code>excluded</code>.</li>
+  <li><strong>Override</strong>: <code>data/match-overrides.json</code> <code>{retailer, retailerSku} → partId | "reject"</code> → <code>confirmed</code>/<code>rejected</code>.</li>
+  <li><strong>MPN</strong>: normalized <code>mpn_raw</code> or an MPN token extracted from the title ∈ <code>parts.mpns</code> (same category) → <code>auto</code>, score 1.0.</li>
+  <li><strong>Fingerprint</strong>: category extractor → attributes. <em>Hard gates</em>: GPU chip + VRAM + brand · CPU model number · RAM capacity + modules + speed + type · PSU brand + wattage + model token · SSD model line + capacity · case/board brand + model tokens. Gate fail → no candidate. Score = Jaccard(series tokens) + 0.1 bonuses (OC flag, color agree). ≥ 0.90 → <code>auto</code>, 0.70–0.90 → <code>pending</code>, else <code>unmatched</code>. When two candidates are within 0.03 of each other → <code>pending</code> (ambiguity is never auto).</li>
+</ol>
+<h4>Ingest (per store, one transaction)</h4>
+<ol>
+  <li>Insert <code>scrape_runs(status='running')</code>. Fetch and parse all pages, then Zod-validate.</li>
+  <li><strong>Health gate</strong>: parsed ≥ 50% of the median of the last 5 <code>ok</code> runs (first run: ≥ 20), and ≥ 90% have <code>priceInr</code>. Fail → <code>degraded</code>, nothing written.</li>
+  <li>Upsert listings (<code>first_seen_at</code>, <code>last_seen_at=APP_NOW</code>, <code>miss_count=0</code>). Listings not seen get <code>miss_count+1</code> and <code>is_active=false</code> at 3.</li>
+  <li>Price guard: outside ₹100–₹10,00,000 → reject the row. |Δ| &gt; 60% vs the open observation → <code>price_flag='suspect'</code> (cleared if the next run confirms the same price).</li>
+  <li>For matched listings whose (price, stock) changed: close the open observation (<code>valid_to=now</code>) and insert a new one.</li>
+  <li>After all stores: upsert <code>part_price_daily</code> for today (IST), POST <code>/api/revalidate</code>, write <code>$GITHUB_STEP_SUMMARY</code> (per-store table, top-20 unmatched titles by store).</li>
+</ol>
+<h4>CLI</h4>
+<pre><code>pnpm scrape --store primeabgb [--dry-run] [--fixtures] [--record]    # dry-run: parse+match, print diff, no writes
+pnpm scrape --all
+pnpm match:review                                                      # lists pending → writes overrides via prompts
+pnpm match:eval                                                        # golden-set precision/recall report</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="routes">13. Route &amp; API map</h2>
+<table>
+  <thead><tr><th style="width:30%">Route</th><th style="width:16%">Render</th><th>Purpose / contract</th></tr></thead>
+  <tbody>
+    <tr><td><code>/</code></td><td>ISR 6 h</td><td>Calm home: 3 entry cards (Start a build · Recommend a build · Featured builds), recent price drops (real data only), last-updated stamp.</td></tr>
+    <tr><td><code>/build</code></td><td>static shell + client</td><td>Builder. Reads localStorage; <code>?l=</code> codec import (asks before overwriting a non-empty build).</td></tr>
+    <tr><td><code>/parts/[category]</code></td><td>ISR + client filters</td><td>Browse/picker. Query: <code>pick=1</code>, facet params, <code>compat=1</code>, encoded <code>Constraint</code>s from Fix actions (shown as removable chips).</td></tr>
+    <tr><td><code>/parts/[category]/[partId]</code></td><td>ISR on demand (<code>dynamicParams</code>), tag <code>part:&lt;id&gt;</code></td><td>Specs with confidence badge + sources, offers table (stale muted, hidden &gt; 96 h), 30d/90d/All step chart, badges, "Add to build".</td></tr>
+    <tr><td><code>/recommend</code></td><td>client</td><td>3-step wizard → result card → "Open in builder".</td></tr>
+    <tr><td><code>/builds</code>, <code>/builds/[id]</code></td><td>ISR</td><td>Featured India builds from <code>data/featured</code> with live totals.</td></tr>
+    <tr><td><code>/b/[slug]</code></td><td>ISR 1 h</td><td>Read-only shared build with current prices + "Edit a copy". 404 page for unknown slugs.</td></tr>
+    <tr><td><code>/b/[slug]/opengraph-image</code>, <code>/b/[slug]/card.png</code></td><td>Node ImageResponse</td><td>1200×630 PNG; <code>?download=1</code> adds Content-Disposition. <code>s-maxage=86400</code>.</td></tr>
+    <tr><td><code>/status</code></td><td>ISR 10 min</td><td>Per store: last run status, time (IST), parsed/matched %, freshness.</td></tr>
+    <tr><td><code>/about/methodology</code></td><td>static</td><td>Data sources, confidence levels, rule logic, scraping policy, disclaimers.</td></tr>
+    <tr><td><code>GET /api/catalog</code></td><td>route, tag <code>catalog</code></td><td><code>{generatedAt, demo:boolean, parts:[{id, shortId, category, brand, name, specs, confidence, perf?, best:{priceInr, retailerId, stock, seenAt}|null, offers:[…]}]}</code>; <code>Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400</code>; ≤ 250 KB gz (asserted).</td></tr>
+    <tr><td><code>GET /api/parts/[id]/history?range=30d|90d|all</code></td><td>route, tag <code>prices</code></td><td><code>{days:[{d, min, minAny, n}], perRetailer:[{retailerId, points:[{from,to,price,stock}]}], stats:{low90?, allTimeLow?, historyDays}}</code></td></tr>
+    <tr><td><code>POST /api/share</code></td><td>route</td><td>Body <code>BuildV1</code> (≤ 4 KB, known ids, limits). Returns <code>{slug, url}</code>; idempotent.</td></tr>
+    <tr><td><code>GET /api/share/[slug]</code></td><td>route</td><td><code>BuildV1</code>; bumps <code>hits</code>/<code>last_accessed_at</code> (fire-and-forget).</td></tr>
+    <tr><td><code>POST /api/revalidate</code></td><td>route</td><td><code>Authorization: Bearer $REVALIDATE_SECRET</code>; <code>{tags:string[]}</code> → revalidateTag each.</td></tr>
+    <tr><td><code>GET /api/health</code></td><td>route</td><td><code>{ok, db:'up'|'down', catalogGeneratedAt}</code>.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="ux">14. UX guardrails as testable rules</h2>
+<table>
+  <thead><tr><th style="width:34%">Guardrail</th><th>How it is checked</th></tr></thead>
+  <tbody>
+    <tr><td>Dark default, Light toggle, no flash</td><td>E2E: first visit has <code>html.dark</code> at <code>domcontentloaded</code>; toggle persists across reload; both themes have screenshot baselines.</td></tr>
+    <tr><td>Indian ₹ formatting, tabular numerals</td><td>Unit: <code>formatINR(114850)="₹1,14,850"</code>, <code>formatINR(0)="₹0"</code>, <code>formatINR(10000000)="₹1,00,00,000"</code>, <code>formatINRCompact(120000)="₹1.2L"</code>, <code>formatINRCompact(25000000)="₹2.5Cr"</code>. E2E: every <code>[data-price]</code> matches <code>/^₹(\d{1,2}(,\d{2})*,\d{3}|\d{1,3})$/</code> and has <code>font-variant-numeric: tabular-nums</code>.</td></tr>
+    <tr><td>Calm: no clutter</td><td>Lint/E2E (<code>pnpm lint</code>): no gradient or blur backdrop utilities in app CSS and no emoji in UI strings (automated grep gate); max 1 accent hue + 4 status colors from tokens; no carousel/hero on <code>/build</code>; secondary slots collapsed by default.</td></tr>
+    <tr><td>Scannable builder</td><td>Desktop: table (Slot · Selection · Key spec · Price · Store · Action) + sticky right summary (Total, Wattage, Compatibility, UPS). Mobile ≤ 768 px: stacked rows + sticky bottom total bar.</td></tr>
+    <tr><td>No overlap / overflow</td><td><code>assertCalmLayout(page)</code>: <code>scrollWidth ≤ innerWidth</code> at 390 px and 1440 px; no bounding-box intersection among <code>[data-testid=build-row]</code>, <code>[data-layout-check]</code> cards/tables and the summary; no text clipped (<code>scrollWidth &gt; clientWidth</code> on <code>[data-clip-check]</code>).</td></tr>
+    <tr><td>Fast</td><td><code>/build</code> first-load JS ≤ 250 KB gz (build-output check); CLS &lt; 0.05 and LCP &lt; 2.5 s on Lighthouse mobile for <code>/build</code> and a part page (M9).</td></tr>
+    <tr><td>Accessible</td><td>axe: 0 serious/critical on every route, both themes; full keyboard path for add-part → resolve-issue flow.</td></tr>
+    <tr><td>Honest data</td><td>Confidence badge on every spec table; "Demo prices" ribbon whenever <code>demo=true</code>; "last updated" stamps in IST.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="testing">15–16. Testing strategy &amp; global gates</h2>
+<table>
+  <thead><tr><th style="width:20%">Layer</th><th style="width:28%">Tool / location</th><th>Bar</th></tr></thead>
+  <tbody>
+    <tr><td>Pure units</td><td>Vitest in each <code>packages/*/test</code></td><td>engine, pricing, recommender ≥ 95% lines / 90% branches; schema 100% of the codec and formatter.</td></tr>
+    <tr><td>Properties</td><td>fast-check</td><td>Codec round-trip; <code>filterCompatibleParts</code> soundness (adding any "compatible" candidate yields no new primary error); optimizer split ≤ single-store total; solver budget monotonicity.</td></tr>
+    <tr><td>Golden builds</td><td><code>packages/engine/test/golden/*.json</code></td><td>≥ 12 realistic builds with an expected <code>{ruleId, severity}</code> set (exact match).</td></tr>
+    <tr><td>Data</td><td><code>pnpm data:validate</code></td><td>Zod-valid, unique ids/mpns, id lock append-only, every <code>sourced</code>+ part has all primary fields + ≥ 1 source URL, scenario parts present.</td></tr>
+    <tr><td>DB</td><td>Vitest + PGlite (<code>packages/db/test</code>)</td><td>Migrations apply from empty; seed idempotent (seed twice → identical row counts and checksum); ingest change-point semantics; size check.</td></tr>
+    <tr><td>Scraper parsers</td><td>Fixture files → <code>expected/*.json</code> goldens</td><td>Per store ≥ 3 listing-page fixtures (incl. out-of-stock, MRP + sale, pagination end) + 1 "broken layout" fixture that must trip the health gate.</td></tr>
+    <tr><td>Matcher</td><td><code>pnpm match:eval</code> on <code>golden/matches.jsonl</code> (≥ 300 rows)</td><td>Auto precision ≥ 0.99, auto recall ≥ 0.75, 0 hard-gate violations.</td></tr>
+    <tr><td>E2E</td><td>Playwright vs <code>next build &amp;&amp; next start</code> on the seeded local DB, <code>APP_NOW=2026-11-01T12:00:00+05:30</code> (mirrored in browser via <code>page.clock</code> + <code>snapshot.generatedAt</code>), <code>DEMO_MODE=1</code> (plus a dedicated <code>DEMO_MODE=0</code> suite)</td><td>All specs green; <code>shared_builds</code> reset/isolated before runs; console-error and failed-request listeners fail the test.</td></tr>
+    <tr><td>Visual</td><td><code>e2e/visual</code> <code>toHaveScreenshot</code>, <code>maxDiffPixelRatio 0.01</code>, fonts preloaded, animations disabled</td><td>All shipped routes × {dark, light} × {1440×900, 390×844}. Baselines are generated and enforced on the local Arch Linux Test Thread environment (Ubuntu CI runs functional E2E, calm-layout and axe, skipping pixel-diff to avoid cross-OS font-raster drift); baselines change only in <code>visual:</code> commits approved by the Test Thread.</td></tr>
+    <tr><td>A11y</td><td><code>@axe-core/playwright</code></td><td>0 serious/critical on every route in both themes.</td></tr>
+  </tbody>
+</table>
+<h4>Global commands (root <code>package.json</code>)</h4>
+<pre><code>pnpm verify     = lint (incl. CSS/emoji calm grep) → typecheck → test (all packages, coverage) → data:validate → match:eval (once M4 exists) → ratchet → build (incl. bundle-size check) → db:size (when DB running) → e2e
+pnpm verify:fast = lint → typecheck → test --changed          # inner-loop
+pnpm e2e:visual  = playwright test e2e/visual
+pnpm db:local    = scripts/db-local.sh start  (initdb .data/pg if missing; port 54329; socket /tmp)
+pnpm db:reset    = drop+migrate+seed (local)   ·  pnpm db:migrate  ·  pnpm db:seed  ·  pnpm db:size</code></pre>
+<p class="small muted">Env: <code>DATABASE_URL</code>, <code>DEMO_MODE</code>, <code>APP_NOW</code> (tests only), <code>REVALIDATE_SECRET</code>, <code>APP_URL</code>, <code>TZ=Asia/Kolkata</code>. DB client picks the driver by URL: <code>neon.tech</code> → neon-http; <code>pglite:</code> → PGlite; else node-postgres.</p>
+
+<!-- ============================================================ -->
+<h2 id="milestones">17. Milestones M0–M9 (strict order; each ends with a gate + Test Thread verdict + tag)</h2>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M0: Foundation, toolchain, theme, recon</span><span class="badge ph">tag m0-done</span></div>
+<ol>
+  <li><code>npm i -g pnpm@10</code>; workspace skeleton (§6); Biome; strict TS base; Vitest workspace; <code>.nvmrc</code>; <code>.env.example</code>.</li>
+  <li><code>scripts/db-local.sh</code> (project-local PG18 cluster); <code>@rig/db</code> schema + first migration exactly per §7; driver-selecting client.</li>
+  <li><code>@rig/schema</code>: categories, <code>formatINR</code>/<code>formatINRCompact</code>, BuildV1, codec stub with tests.</li>
+  <li>Next.js app: tokens (dark default + light), Inter/JetBrains Mono via <code>next/font</code>, theme toggle without flash, layout shell (top bar: logo · Build · Parts · Recommend · Builds · theme), empty <code>/build</code>, <code>/status</code> placeholder, <code>/api/health</code>.</li>
+  <li>Playwright config + <code>assertCalmLayout</code> + console/network listeners + axe helper; <code>smoke.spec.ts</code>, <code>theme.spec.ts</code>.</li>
+  <li>Test-ratchet script; Biome rules <code>noFocusedTests</code>, <code>noSkippedTests</code>; <code>ci.yml</code> with a Postgres 16 service.</li>
+  <li><strong>Recon:</strong> <code>scripts/recon.ts</code> + <code>recon.yml</code>; write <code>docs/store-recon.html</code> (extends §1 with runner results once the repo exists).</li>
+  <li><span class="badge warn">Human gates</span> H1 GitHub repo (public) + push · H2 Neon project · H3 Vercel project (root <code>apps/web</code>, region, env). The loop continues locally if these aren't done yet.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span><code>pnpm verify</code> green; migration applies on an empty local DB and on PGlite; smoke + theme E2E + calm-layout + axe pass on <code>/</code>, <code>/build</code> and <code>/status</code> in both themes at both viewports with 0 console/network errors; visual baselines created and approved by the Test Thread; recon doc exists with a per-store verdict (runner column may say "pending H1").</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M1: Data contracts &amp; curated seed catalog</span><span class="badge ph">tag m1-done</span></div>
+<ol>
+  <li>Zod spec schemas for all 10 categories (§8) with <code>z.infer</code> types exported.</li>
+  <li><code>data/catalog/*.json</code> (~150 parts), <code>ids.lock.json</code>, brands, retailers (6 rows; only v1 stores <code>enabled</code>), perf indices with sources. <strong>Never invent values: unknown = null, confidence set honestly.</strong></li>
+  <li><code>pnpm data:validate</code> + coverage report (primary-field fill rate per category).</li>
+  <li>Seed: parts, retailers, demo listings (<code>source='seed'</code>) for 2–4 retailers per part, change-point synthetic history over 120 days (seeded RNG, step changes every 3–14 days, occasional out-of-stock), <code>part_price_daily</code> rollup. Idempotent.</li>
+  <li><code>scripts/purge-seed.ts</code> (deletes all <code>source='seed'</code> rows).</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>data:validate green; primary-field fill ≥ 90% for the core 8 (remaining fields explicitly null and confidence ≤ <code>community</code>); all scenario parts present; seed twice → identical checksum; <code>pnpm db:size</code> &lt; 50 MB; purge-seed leaves 0 seed rows; <code>pnpm verify</code> green; Test Thread verifies CLI outputs and DB checks.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M2: Compatibility, power &amp; UPS engine</span><span class="badge ph">tag m2-done</span></div>
+<ol>
+  <li><code>@rig/engine</code>: resolver, every rule in §9 (one file per rule group), radiator placement solver, power + UPS model (§10), <code>checkCandidate</code>, <code>filterCompatibleParts</code>, Fix/Constraint builders.</li>
+  <li>Tests: per rule ≥ 1 pass, ≥ 1 fail, and (primary rules) ≥ 1 unverified case; 12 golden builds; fast-check soundness property; perf test (500 candidates &lt; 10 ms median).</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>≥ 100 engine tests green; coverage ≥ 95/90; golden builds exact; ratchet updated; import-boundary test passes (no db/next/DOM imports); Test Thread verifies full engine test &amp; coverage output.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M3: Builder UI + parts browser/picker</span><span class="badge ph">tag m3-done</span></div>
+<ol>
+  <li><code>/api/catalog</code> snapshot + client loader (single fetch, memoized) + size assertion.</li>
+  <li>Zustand store with persist/migrate; URL codec import/export.</li>
+  <li>Builder table + mobile rows; collapsed "Power backup &amp; display" section (UPS, Monitor); sticky summary: total ₹, wattage bar (dcPeak vs PSU), compatibility pill, UPS recommendation.</li>
+  <li>Compatibility panel: grouped by severity, mm/W values, Fix buttons (filter → navigates to picker with constraint chips; swap → candidate list).</li>
+  <li><code>/parts/[category]</code>: facets (price, brand, category-specific: socket/length/wattage/capacity), in-stock toggle, <em>Compatible only</em> (default ON in pick mode); incompatible rows greyed with the reason when revealed; unverified rows marked.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>E2E: <code>builder.spec</code> (add core 8 + UPS + monitor, totals and wattage correct vs fixture math, remove part, reload persistence, URL export→import in a fresh context, <code>/build?l=</code> invalid-ID toast and non-empty overwrite confirmation), <code>compat-psu-length.spec</code> (error with "Max PSU length 160 mm · selected 180 mm" → Fix → filtered picker → resolve → 0 errors), <code>compat-gpu-radiator.spec</code>, <code>compat-unverified.spec</code>, <code>picker-filters.spec</code>, keyboard-only flow; visual + calm-layout + axe on <code>/</code>, <code>/build</code> and <code>/parts/gpu</code>; <code>/api/catalog</code> ≤ 250 KB gz + <code>/build</code> first-load JS ≤ 250 KB gz + <code>Cache-Control</code> header check; Test Thread visual verdict PASS.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M4: Scraper pipeline v1 (PrimeABGB + MDComputers) + Actions + /status</span><span class="badge ph">tag m4-done</span></div>
+<ol>
+  <li>PoliteHttp, adapter interface, PrimeABGB (Woo Store API), MDComputers (HTML + JSON-LD); fixtures recorded once locally (robots-allowed category pages only).</li>
+  <li>Matcher stages + golden set (≥ 300 labeled titles from fixtures, incl. adversarial negatives) + <code>match:eval</code> + <code>match:review</code>.</li>
+  <li>Ingest with health gate, price guard, change-point writes, daily rollup, revalidate call, job summary.</li>
+  <li><code>scrape.yml</code>, <code>heartbeat.yml</code>; <code>/status</code> page from <code>scrape_runs</code>.</li>
+  <li>If a store is <code>blocked</code> from the runner: record it in recon doc, disable it, and substitute the next store that passes recon (Vedant shares the OpenCart parser).</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>Parser goldens green for both stores; broken-layout fixture → <code>degraded</code> + 0 writes; <code>pnpm match:eval</code> precision ≥ 0.99 / recall ≥ 0.75; PGlite ingest tests: rerun of identical input → 0 new observations, price change → exactly 1 closed + 1 opened, suspect flow, miss_count deactivation; one adapter throwing doesn't stop the other; <code>pnpm scrape --all --fixtures --dry-run</code> prints a clean diff; <code>/status</code> E2E renders run rows + visual + calm-layout + axe; Test Thread verdict PASS. <em>Live check (after H1/H2):</em> one <code>workflow_dispatch</code> run reaches <code>ok</code> or a documented <code>blocked</code>.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M5: Pricing UX: part pages, history, badges, cart optimizer, methodology</span><span class="badge ph">tag m5-done</span></div>
+<ol>
+  <li><code>@rig/pricing</code>: freshness (live ≤ 36 h, stale ≤ 96 h), badges (low90 needs ≥ 30 days of history, all-time low needs ≥ 60), stats, optimizer (split · single-store · best 2-store; deterministic ties: total → store count → retailer id; uncovered items listed).</li>
+  <li>Part detail page: spec table + confidence + sources, offers table, SVG step chart with 30d/90d/All, badges.</li>
+  <li>Builder: optimizer toggle (3 modes) updates totals, per-row store and buy links; "shipping not included" note.</li>
+  <li><code>/about/methodology</code>.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>Unit: optimizer on 8 hand-computed fixtures + property split ≤ single; badge thresholds; freshness boundaries at exactly 36 h / 96 h. Integration: <code>POST /api/revalidate</code> rejects missing/bad bearer token (401) and invalidates tagged cache on valid token; <code>DEMO_MODE=0</code> excludes <code>source='seed'</code> across <code>/api/catalog</code>, part history, <code>/</code> and <code>/builds</code> and hides the "Demo prices" ribbon. E2E: <code>part-detail.spec</code> (chart path point count changes with range, stale offer muted, hidden offer absent), <code>optimizer.spec</code> (exact totals per mode vs fixture). Visual + calm-layout + axe on the part page and <code>/about/methodology</code>; Test Thread PASS.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M6: Sharing, exports, OG/PNG card</span><span class="badge ph">tag m6-done</span></div>
+<ol>
+  <li><code>POST /api/share</code>, <code>GET /api/share/[slug]</code>, <code>/b/[slug]</code> view + "Edit a copy".</li>
+  <li>Exports: Reddit Markdown table (Part · Selection · Store · Price, total row, wattage, compatibility line, link) and plain text for Discord/WhatsApp; golden-file tests.</li>
+  <li>Card: Satori layout (flexbox only), Inter TTF subset; glyph test for <code>U+20B9</code>; OG metadata on <code>/b/[slug]</code>.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>Unit: slug determinism (same build → same slug, key order irrelevant), payload validation rejects unknown ids, oversize, &gt; limits; export goldens. E2E <code>share.spec</code>: create → open in a new context → identical items (<code>/b/[slug]</code>), unknown slug → 404, clipboard text equals golden; <code>card.png</code> returns <code>image/png</code>, IHDR 1200×630, &gt; 10 KB; visual + calm-layout + axe on <code>/b/[slug]</code> and 404; Test Thread visually inspects <code>card.png</code> (₹ renders, no clipping) and screenshots.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M7: Recommender + Featured India Builds</span><span class="badge ph">tag m7-done</span></div>
+<ol>
+  <li><code>@rig/recommender</code> per §11 + explanations.</li>
+  <li><code>/recommend</code> wizard (budget presets ₹45k–₹3.5L + slider, workload, toggles) → result → "Open in builder".</li>
+  <li><code>data/featured/*.json</code>: ₹50k, ₹80k, ₹1.2L, ₹2L × Gaming/Creator (8 builds); each must evaluate to 0 errors (test). <code>/builds</code> pages.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>Matrix, oracle, determinism, monotonicity and perf tests (§11) green; featured builds 0 errors and 0 primary unverified; E2E <code>recommend.spec</code> (wizard → builder shows 0 errors and total ≤ budget; 4K at ₹45k shows the infeasible message with minimum budget); visual + calm-layout + axe on <code>/recommend</code>, <code>/builds</code> and <code>/builds/[id]</code>; Test Thread PASS.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M8: Store expansion &amp; catalog growth</span><span class="badge ph">tag m8-done</span></div>
+<ol>
+  <li>For each remaining store that passed runner recon: adapter + fixtures + goldens (Vedant via the shared OpenCart parser first, then Shopify stores only if not throttled).</li>
+  <li>Grow the catalog from the top-unmatched report (same provenance rules), extend the golden match set to ≥ 500.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>Same per-store gates as M4; <code>pnpm match:eval</code> metrics hold on the enlarged golden set (≥ 500 rows); catalog snapshot still ≤ 250 KB gz (else split per category, a documented decision); Test Thread verifies pipeline &amp; matcher outputs.</div></div>
+
+<div class="ms"><div class="ms-head"><span class="ms-title">M9: Hardening, deploy, docs</span><span class="badge ph">tag v1.0.0</span></div>
+<ol>
+  <li>Perf budgets, Lighthouse checks, SEO (metadata, sitemap of active parts, robots), 404/500 pages, error boundaries, empty states.</li>
+  <li>README (architecture diagram, screenshots from the Test Thread, local setup, free-tier notes); <code>docs/decisions.html</code> complete.</li>
+  <li>Production: <code>DEMO_MODE=0</code>, purge seed, run live scrape, verify the deployed site.</li>
+</ol>
+<div class="dod"><span class="dod-label">DoD</span>Full <code>pnpm verify</code> green; Lighthouse mobile 3-run median: Performance ≥ 90, Accessibility 100, CLS &lt; 0.05, LCP &lt; 2.5 s on <code>/build</code> and a part page; <code>DEMO_MODE=0</code> check verified; deployed URL passes the smoke + share + card E2E subset (<code>E2E_BASE_URL</code>); <code>/status</code> shows ≥ 2 stores <code>ok</code> within 36 h; the Test Thread signs off with screenshots of every main route in both themes.</div></div>
+
+<!-- ============================================================ -->
+<h2 id="loop">18. Autonomous loop protocol</h2>
+<ol>
+  <li><strong>Start of iteration:</strong> read this file + <code>.loop/state.json</code> (<code>{milestone, taskIndex, attempts:{signature:n}, blockers[]}</code>).</li>
+  <li><strong>Implement one task</strong> with small conventional commits (<code>m3: compat panel fixes</code>). Run <code>pnpm verify:fast</code> after each task.</li>
+  <li><strong>At milestone end:</strong> run <code>pnpm verify</code> + <code>pnpm e2e:visual</code>, then send the Test Thread a concrete checklist (routes, viewports, themes, flows, expected values) and wait for its verdict.</li>
+  <li><strong>On failure:</strong> fix, re-run, re-verify. If the <em>same failure signature</em> fails 3 times, record a blocker in <code>.loop/state.json</code> + <code>docs/decisions.html</code>, skip to the next independent task if one exists, otherwise stop and escalate to the user.</li>
+  <li><strong>On PASS:</strong> tag <code>m&lt;N&gt;-done</code>, write <code>docs/reports/m&lt;N&gt;.html</code> (what shipped, test counts, screenshots, deviations), update state, advance.</li>
+</ol>
+<div class="callout bad">
+  <div class="ct">Hard rules (violations = milestone failure)</div>
+  <ul style="margin-bottom:0">
+    <li>Never delete, skip or weaken a test, threshold, coverage bar or ratchet entry to get green. Never edit visual baselines without Test Thread approval.</li>
+    <li>Never invent spec, perf or price data. Unknown = <code>null</code>.</li>
+    <li>Never fetch store sites outside <code>PoliteHttp</code>. Never bypass bot protection, rotate identities or solve challenges.</li>
+    <li>Never deviate from §7–§13 contracts silently. Every deviation gets a dated entry in <code>docs/decisions.html</code> (context · decision · consequence).</li>
+    <li>Pin dependencies exactly; upgrading one is a decision entry.</li>
+  </ul>
+</div>
+<h4>Human gates (the loop never blocks on these; it tracks them)</h4>
+<table>
+  <thead><tr><th>Gate</th><th>Action</th><th>Unblocks</th></tr></thead>
+  <tbody>
+    <tr><td>H1</td><td>Create public GitHub repo, push, add secrets <code>DATABASE_URL</code>, <code>REVALIDATE_SECRET</code>, <code>APP_URL</code></td><td>CI, runner recon, live scrape</td></tr>
+    <tr><td>H2</td><td>Create Neon project (region nearest India), get the pooled URL</td><td>Live DB</td></tr>
+    <tr><td>H3</td><td>Import into Vercel (root <code>apps/web</code>, function region = Neon region, env vars)</td><td>Deployed previews, M9</td></tr>
+    <tr><td>H4</td><td>Spot-check 20 sampled parts against manufacturer pages → mark <code>verified</code></td><td>"Verified" badges</td></tr>
+    <tr><td>H5</td><td>Read the v1 stores' ToS and approve the store list after recon</td><td>Enabling adapters in prod</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="risks">19. Risk register &amp; v1.1 backlog</h2>
+<table>
+  <thead><tr><th style="width:30%">Risk</th><th style="width:12%">Likelihood</th><th>Mitigation</th></tr></thead>
+  <tbody>
+    <tr><td>Runner IPs blocked by Cloudflare for both v1 stores</td><td>Medium</td><td>Recon in M0; substitute stores; worst case, demo mode with clearly labelled seed prices plus manual CSV import. The engine/recommender value stands on its own.</td></tr>
+    <tr><td>Spec errors in the curated catalog</td><td>High</td><td>Provenance, tri-state engine, H4 spot-check, "report a spec issue" link (GitHub issue template).</td></tr>
+    <tr><td>Matcher false positives</td><td>Medium</td><td>Hard gates, ambiguity → pending, golden-set gate, overrides in git.</td></tr>
+    <tr><td>Neon CU-hours exhausted</td><td>Low–Medium</td><td>CDN-first reads; <code>/api/health</code> doesn't hit the DB on every call; monitor in the Neon console.</td></tr>
+    <tr><td>Scheduled workflow silently disabled</td><td>Medium</td><td>Monthly heartbeat commit; <code>/status</code> shows staleness prominently.</td></tr>
+    <tr><td>Store layout change</td><td>High (over time)</td><td>JSON-first sources, health gate, fixture goldens, <code>parserVersion</code>.</td></tr>
+    <tr><td>Next.js caching API churn</td><td>Medium</td><td>Exact pins; revalidation integration test.</td></tr>
+  </tbody>
+</table>
+<p><strong>v1.1 backlog (explicitly out of v1):</strong> case fans + ARGB/RGB header matching, thermal paste, Wi-Fi/BT cards, peripherals, top-radiator RAM clearance, GPU↔monitor port check, Shopify stores if throttled now, Amazon/Flipkart (affiliate APIs only), price-drop alerts (needs accounts/email), accounts, comments, home-inverter guidance, Hindi UI, per-category snapshot splitting.</p>
+
+<footer>RigCraft IN · Execution Plan v1.0 · supersedes the blueprint wherever they differ · deviations are logged in <code>docs/decisions.html</code></footer>
+</div>
+</body>
+</html>

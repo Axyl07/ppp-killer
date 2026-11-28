@@ -1,0 +1,56 @@
+[
+  {
+    "id": "primeabgb",
+    "name": "PrimeABGB",
+    "baseUrl": "https://www.primeabgb.com",
+    "platform": "woocommerce",
+    "enabled": true,
+    "minDelayMs": 3000,
+    "notes": "v1 Adapter #1: WooCommerce Store API (/wp-json/wc/store/v1/products) returns JSON with MPN SKU."
+  },
+  {
+    "id": "mdcomputers",
+    "name": "MDComputers",
+    "baseUrl": "https://mdcomputers.in",
+    "platform": "opencart",
+    "enabled": true,
+    "minDelayMs": 3500,
+    "notes": "v1 Adapter #2: OpenCart category HTML + JSON-LD."
+  },
+  {
+    "id": "vedant",
+    "name": "Vedant Computers",
+    "baseUrl": "https://www.vedantcomputers.com",
+    "platform": "opencart",
+    "enabled": false,
+    "minDelayMs": 4000,
+    "notes": "M8 candidate: OpenCart; robots.txt disallows ?limit=, ?sort=, ?order=, ?filter_*."
+  },
+  {
+    "id": "elitehubs",
+    "name": "EliteHubs",
+    "baseUrl": "https://elitehubs.com",
+    "platform": "shopify",
+    "enabled": false,
+    "minDelayMs": 4000,
+    "notes": "M8 candidate only if runner recon passes; /products.json returned 429 local_rate_limited."
+  },
+  {
+    "id": "vishalperipherals",
+    "name": "Vishal Peripherals",
+    "baseUrl": "https://vishalperipherals.com",
+    "platform": "shopify",
+    "enabled": false,
+    "minDelayMs": 4000,
+    "notes": "M8 candidate only if runner recon passes; /products.json returned 429 local_rate_limited."
+  },
+  {
+    "id": "clarion",
+    "name": "Clarion Computers",
+    "baseUrl": "https://clarioncomputers.in",
+    "platform": "custom",
+    "enabled": false,
+    "minDelayMs": 4000,
+    "notes": "v1.1: 9 KB shell without clear platform markers in M0 recon."
+  }
+]

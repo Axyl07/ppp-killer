@@ -1,0 +1,16 @@
+{
+  "milestone": "M1",
+  "status": "ready",
+  "completedMilestones": ["M0"],
+  "taskIndex": 0,
+  "attempts": {},
+  "blockers": [],
+  "humanGates": {
+    "H1": { "status": "pending", "label": "Create public GitHub repo, push, add CI/scrape secrets" },
+    "H2": { "status": "pending", "label": "Create Neon project (region nearest India) & pooled URL" },
+    "H3": { "status": "pending", "label": "Import into Vercel (root apps/web, region matched to Neon, env vars)" },
+    "H4": { "status": "pending", "label": "Spot-check 20 sampled parts against manufacturer sheets -> verified" },
+    "H5": { "status": "pending", "label": "Review v1 store ToS and approve store list after runner recon" }
+  },
+  "updatedAt": "2026-11-29T02:23:30+05:30"
+}

@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Asia/Kolkata
+  DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/rigcraft
+  DEMO_MODE: "1"
+  APP_NOW: "2026-11-01T12:00:00+05:30"
+  REVALIDATE_SECRET: ci-revalidate-secret
+  APP_URL: http://127.0.0.1:3000
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: rigcraft
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint & calm-UI gate
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit & DB tests (with coverage)
+        run: pnpm test
+
+      - name: Data validation
+        run: pnpm data:validate
+
+      - name: Test-count ratchet
+        run: pnpm ratchet
+
+      - name: Migrate, seed & check DB size
+        run: pnpm db:migrate && pnpm db:seed && pnpm db:size
+
+      - name: Build web app
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @rig/web exec playwright install chromium --with-deps
+
+      - name: Functional E2E & A11y (no cross-OS pixel-diff)
+        run: pnpm e2e
