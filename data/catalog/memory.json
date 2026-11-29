@@ -1,0 +1,408 @@
+[
+  {
+    "id": "ram-crucial-16g-1x16-ddr4-3200",
+    "shortId": 55,
+    "category": "memory",
+    "brandId": "crucial",
+    "name": "Crucial 16GB (1x16GB) DDR4-3200 CL22",
+    "series": "Basics",
+    "mpns": ["CT16G4DFRA32A"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.crucial.in/memory/ddr4/ct16g4dfra32a",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR4",
+      "modules": 1,
+      "module_gb": 16,
+      "speed_mt_s": 3200,
+      "cas_latency": 22,
+      "height_mm": 31,
+      "profile": "none"
+    }
+  },
+  {
+    "id": "ram-gskill-ripjaws-16g-2x8-ddr4-3200",
+    "shortId": 56,
+    "category": "memory",
+    "brandId": "gskill",
+    "name": "G.Skill Ripjaws V 16GB (2x8GB) DDR4-3200 CL16",
+    "series": "Ripjaws V",
+    "mpns": ["F43200C16D16GVKB"],
+    "releaseYear": 2019,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gskill.com/specification/165/184/1536110676/F4-3200C16D-16GVKB-Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR4",
+      "modules": 2,
+      "module_gb": 8,
+      "speed_mt_s": 3200,
+      "cas_latency": 16,
+      "height_mm": 42,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-corsair-lpx-16g-2x8-ddr4-3200",
+    "shortId": 57,
+    "category": "memory",
+    "brandId": "corsair",
+    "name": "Corsair Vengeance LPX 16GB (2x8GB) DDR4-3200 CL16",
+    "series": "Vengeance LPX",
+    "mpns": ["CMK16GX4M2E3200C16"],
+    "releaseYear": 2019,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m2e3200c16",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR4",
+      "modules": 2,
+      "module_gb": 8,
+      "speed_mt_s": 3200,
+      "cas_latency": 16,
+      "height_mm": 31,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-gskill-ripjaws-32g-2x16-ddr4-3200",
+    "shortId": 58,
+    "category": "memory",
+    "brandId": "gskill",
+    "name": "G.Skill Ripjaws V 32GB (2x16GB) DDR4-3200 CL16",
+    "series": "Ripjaws V",
+    "mpns": ["F43200C16D32GVK"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gskill.com/specification/165/184/1536110922/F4-3200C16D-32GVK-Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR4",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 3200,
+      "cas_latency": 16,
+      "height_mm": 42,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-corsair-lpx-32g-2x16-ddr4-3600",
+    "shortId": 59,
+    "category": "memory",
+    "brandId": "corsair",
+    "name": "Corsair Vengeance LPX 32GB (2x16GB) DDR4-3600 CL18",
+    "series": "Vengeance LPX",
+    "mpns": ["CMK32GX4M2D3600C18"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/memory/cmk32gx4m2d3600c18",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR4",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 3600,
+      "cas_latency": 18,
+      "height_mm": 31,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-crucial-16g-1x16-ddr5-5600",
+    "shortId": 60,
+    "category": "memory",
+    "brandId": "crucial",
+    "name": "Crucial 16GB (1x16GB) DDR5-5600 CL46",
+    "series": "Standard",
+    "mpns": ["CT16G56C46U5"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.crucial.in/memory/ddr5/ct16g56c46u5",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 1,
+      "module_gb": 16,
+      "speed_mt_s": 5600,
+      "cas_latency": 46,
+      "height_mm": 31,
+      "profile": "none"
+    }
+  },
+  {
+    "id": "ram-adata-lancer-16g-1x16-ddr5-6000",
+    "shortId": 61,
+    "category": "memory",
+    "brandId": "adata",
+    "name": "ADATA XPG Lancer Blade 16GB (1x16GB) DDR5-6000 CL30",
+    "series": "Lancer Blade",
+    "mpns": ["AX5U6000C3016GSLABBK"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.xpg.com/en/xpg/dram-modules-lancer-blade-ddr5",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 1,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 34,
+      "profile": "both"
+    }
+  },
+  {
+    "id": "ram-gskill-flare-32g-2x16-ddr5-6000-cl30",
+    "shortId": 62,
+    "category": "memory",
+    "brandId": "gskill",
+    "name": "G.Skill Flare X5 32GB (2x16GB) DDR5-6000 CL30",
+    "series": "Flare X5",
+    "mpns": ["F56000J3038F16GX2FX5"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gskill.com/specification/165/396/1673491242/F5-6000J3038F16GX2-FX5-Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 33,
+      "profile": "EXPO"
+    }
+  },
+  {
+    "id": "ram-gskill-ripjaws-s5-32g-2x16-ddr5-6000-cl36",
+    "shortId": 63,
+    "category": "memory",
+    "brandId": "gskill",
+    "name": "G.Skill Ripjaws S5 32GB (2x16GB) DDR5-6000 CL36",
+    "series": "Ripjaws S5",
+    "mpns": ["F56000J3636F16GX2RS5K"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gskill.com/specification/165/377/1649234797/F5-6000J3636F16GX2-RS5K-Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 36,
+      "height_mm": 33,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-corsair-vengeance-32g-2x16-ddr5-6000-cl30",
+    "shortId": 64,
+    "category": "memory",
+    "brandId": "corsair",
+    "name": "Corsair Vengeance 32GB (2x16GB) DDR5-6000 CL30",
+    "series": "Vengeance",
+    "mpns": ["CMK32GX5M2B6000Z30"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2b6000z30",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 35,
+      "profile": "EXPO"
+    }
+  },
+  {
+    "id": "ram-adata-lancer-32g-2x16-ddr5-6000-cl30",
+    "shortId": 65,
+    "category": "memory",
+    "brandId": "adata",
+    "name": "ADATA XPG Lancer Blade 32GB (2x16GB) DDR5-6000 CL30",
+    "series": "Lancer Blade",
+    "mpns": ["AX5U6000C3016GDTLABBK"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.xpg.com/en/xpg/dram-modules-lancer-blade-ddr5",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 34,
+      "profile": "both"
+    }
+  },
+  {
+    "id": "ram-gskill-trident-z5-rgb-32g-2x16-ddr5-6400",
+    "shortId": 66,
+    "category": "memory",
+    "brandId": "gskill",
+    "name": "G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6400 CL32",
+    "series": "Trident Z5",
+    "mpns": ["F56400J3239G16GX2TZ5RK"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gskill.com/specification/165/374/1642064699/F5-6400J3239G16GX2-TZ5RK-Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6400,
+      "cas_latency": 32,
+      "height_mm": 44,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-gskill-flare-64g-2x32-ddr5-6000-cl30",
+    "shortId": 67,
+    "category": "memory",
+    "brandId": "gskill",
+    "name": "G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30",
+    "series": "Flare X5",
+    "mpns": ["F56000J3040G32GX2FX5"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gskill.com/specification/165/396/1691400033/F5-6000J3040G32GX2-FX5-Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 33,
+      "profile": "EXPO"
+    }
+  },
+  {
+    "id": "ram-corsair-vengeance-64g-2x32-ddr5-6000-cl30",
+    "shortId": 68,
+    "category": "memory",
+    "brandId": "corsair",
+    "name": "Corsair Vengeance 64GB (2x32GB) DDR5-6000 CL30",
+    "series": "Vengeance",
+    "mpns": ["CMK64GX5M2B6000Z30"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000z30",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 35,
+      "profile": "EXPO"
+    }
+  }
+]

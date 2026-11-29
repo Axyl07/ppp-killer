@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "gpu-sapphire-pulse-rx-6600-8g",
+    "shortId": 81,
+    "category": "gpu",
+    "brandId": "sapphire",
+    "name": "Sapphire Pulse RX 6600 8GB",
+    "series": "Pulse",
+    "mpns": ["113100120G"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-8g-gddr6",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 6600",
+      "vram_gb": 8,
+      "length_mm": 193,
+      "height_mm": 120,
+      "slots": 2.0,
+      "tbp_w": 132,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 82,
+        "raster_1440": 74,
+        "raster_4k": 62
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-asus-dual-rx-7600-8g",
+    "shortId": 82,
+    "category": "gpu",
+    "brandId": "asus",
+    "name": "ASUS Dual RX 7600 V2 OC 8GB",
+    "series": "Dual",
+    "mpns": ["DUALRX7600O8GV2"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx7600-o8g-v2/techspec/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 7600",
+      "vram_gb": 8,
+      "length_mm": 205,
+      "height_mm": 128,
+      "slots": 2.5,
+      "tbp_w": 165,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 98,
+        "raster_1440": 92,
+        "raster_4k": 82
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-inno3d-rtx-3060-twin-x2-12g",
+    "shortId": 83,
+    "category": "gpu",
+    "brandId": "inno3d",
+    "name": "Inno3D RTX 3060 Twin X2 12GB",
+    "series": "Twin X2",
+    "mpns": ["N3060212D6119032AH"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.inno3d.com/en/PRODUCT_INNO3D_GEFORCE_RTX_3060_TWIN_X2",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 3060",
+      "vram_gb": 12,
+      "length_mm": 240,
+      "height_mm": 120,
+      "slots": 2.0,
+      "tbp_w": 170,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 86,
+        "raster_1440": 84,
+        "raster_4k": 78
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-zotac-rtx-4060-twin-edge-8g",
+    "shortId": 84,
+    "category": "gpu",
+    "brandId": "zotac",
+    "name": "ZOTAC Gaming RTX 4060 Twin Edge 8GB",
+    "series": "Twin Edge",
+    "mpns": ["ZTD40600E10M"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.zotac.com/in/product/graphics_card/zotac-gaming-geforce-rtx-4060-8gb-twin-edge",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 4060",
+      "vram_gb": 8,
+      "length_mm": 222,
+      "height_mm": 115,
+      "slots": 2.0,
+      "tbp_w": 115,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 100,
+        "raster_1440": 100,
+        "raster_4k": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-msi-rtx-4060-ventus-2x-8g",
+    "shortId": 85,
+    "category": "gpu",
+    "brandId": "msi",
+    "name": "MSI RTX 4060 Ventus 2X Black OC 8GB",
+    "series": "Ventus 2X",
+    "mpns": ["G4060V2XB8C"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Graphics-Card/GeForce-RTX-4060-VENTUS-2X-BLACK-8G-OC/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 4060",
+      "vram_gb": 8,
+      "length_mm": 199,
+      "height_mm": 120,
+      "slots": 2.0,
+      "tbp_w": 115,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 100,
+        "raster_1440": 100,
+        "raster_4k": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-gigabyte-rtx-4060-ti-eagle-8g",
+    "shortId": 86,
+    "category": "gpu",
+    "brandId": "gigabyte",
+    "name": "Gigabyte RTX 4060 Ti Eagle OC 8GB",
+    "series": "Eagle",
+    "mpns": ["GVN406TEAGLEOC8GD"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Graphics-Card/GV-N406TEAGLE-OC-8GD/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 4060 Ti",
+      "vram_gb": 8,
+      "length_mm": 272,
+      "height_mm": 115,
+      "slots": 2.1,
+      "tbp_w": 160,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 120,
+        "raster_1440": 121,
+        "raster_4k": 118
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-inno3d-rtx-5060-twin-x2-8g",
+    "shortId": 87,
+    "category": "gpu",
+    "brandId": "inno3d",
+    "name": "Inno3D RTX 5060 Twin X2 8GB",
+    "series": "Twin X2",
+    "mpns": ["N5060208D7195071N"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.inno3d.com/product/inno3d-geforce-rtx-5060-twin-x2",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5060",
+      "vram_gb": 8,
+      "length_mm": 225,
+      "height_mm": 116,
+      "slots": 2.0,
+      "tbp_w": 145,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 118,
+        "raster_1440": 119,
+        "raster_4k": 115
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-zotac-rtx-5060-ti-twin-edge-8g",
+    "shortId": 88,
+    "category": "gpu",
+    "brandId": "zotac",
+    "name": "ZOTAC RTX 5060 Ti Twin Edge 8GB",
+    "series": "Twin Edge",
+    "mpns": ["ZTB50610E10M"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.zotac.com/in/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-8gb-twin-edge",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5060 Ti 8GB",
+      "vram_gb": 8,
+      "length_mm": 221,
+      "height_mm": 120,
+      "slots": 2.0,
+      "tbp_w": 180,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 136,
+        "raster_1440": 138,
+        "raster_4k": 132
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-msi-rtx-5060-ti-ventus-2x-16g",
+    "shortId": 89,
+    "category": "gpu",
+    "brandId": "msi",
+    "name": "MSI RTX 5060 Ti Ventus 2X OC Plus 16GB",
+    "series": "Ventus 2X",
+    "mpns": ["G506T16V2CP"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5060 Ti 16GB",
+      "vram_gb": 16,
+      "length_mm": 227,
+      "height_mm": 127,
+      "slots": 2.1,
+      "tbp_w": 180,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 138,
+        "raster_1440": 144,
+        "raster_4k": 145
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-asrock-b580-challenger-12g",
+    "shortId": 90,
+    "category": "gpu",
+    "brandId": "asrock",
+    "name": "ASRock Intel Arc B580 Challenger OC 12GB",
+    "series": "Challenger",
+    "mpns": ["B580CL12GO"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC/#Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "Arc B580",
+      "vram_gb": 12,
+      "length_mm": 249,
+      "height_mm": 132,
+      "slots": 2.0,
+      "tbp_w": 190,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "intel",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 106,
+        "raster_1440": 112,
+        "raster_4k": 110
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-sapphire-pulse-rx-7700-xt-12g",
+    "shortId": 91,
+    "category": "gpu",
+    "brandId": "sapphire",
+    "name": "Sapphire Pulse RX 7700 XT 12GB",
+    "series": "Pulse",
+    "mpns": ["113350420G"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 7700 XT",
+      "vram_gb": 12,
+      "length_mm": 280,
+      "height_mm": 129,
+      "slots": 2.5,
+      "tbp_w": 245,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 2
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 138,
+        "raster_1440": 146,
+        "raster_4k": 144
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-sapphire-pulse-rx-7800-xt-16g",
+    "shortId": 92,
+    "category": "gpu",
+    "brandId": "sapphire",
+    "name": "Sapphire Pulse RX 7800 XT 16GB",
+    "series": "Pulse",
+    "mpns": ["113300220G"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 7800 XT",
+      "vram_gb": 16,
+      "length_mm": 280,
+      "height_mm": 129,
+      "slots": 2.5,
+      "tbp_w": 263,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 2
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 156,
+        "raster_1440": 168,
+        "raster_4k": 174
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-gigabyte-rx-7800-xt-gaming-oc-16g",
+    "shortId": 93,
+    "category": "gpu",
+    "brandId": "gigabyte",
+    "name": "Gigabyte RX 7800 XT Gaming OC 16GB",
+    "series": "Gaming OC",
+    "mpns": ["GVR78XTGAMINGOC16GD"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Graphics-Card/GV-R78XTGAMING-OC-16GD/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 7800 XT",
+      "vram_gb": 16,
+      "length_mm": 302,
+      "height_mm": 130,
+      "slots": 2.8,
+      "tbp_w": 263,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 2
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 157,
+        "raster_1440": 169,
+        "raster_4k": 175
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-sapphire-pulse-rx-9070-16g",
+    "shortId": 94,
+    "category": "gpu",
+    "brandId": "sapphire",
+    "name": "Sapphire Pulse RX 9070 16GB",
+    "series": "Pulse",
+    "mpns": ["113490320G"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-16g-gddr6",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 9070",
+      "vram_gb": 16,
+      "length_mm": 280,
+      "height_mm": 120,
+      "slots": 2.5,
+      "tbp_w": 220,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 2
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 182,
+        "raster_1440": 200,
+        "raster_4k": 214
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-sapphire-pulse-rx-9070-xt-16g",
+    "shortId": 95,
+    "category": "gpu",
+    "brandId": "sapphire",
+    "name": "Sapphire Pulse RX 9070 XT 16GB",
+    "series": "Pulse",
+    "mpns": ["113480320G"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 9070 XT",
+      "vram_gb": 16,
+      "length_mm": 320,
+      "height_mm": 120,
+      "slots": 3.0,
+      "tbp_w": 304,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 2
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 202,
+        "raster_1440": 226,
+        "raster_4k": 246
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-zotac-rtx-4070-super-twin-edge-12g",
+    "shortId": 96,
+    "category": "gpu",
+    "brandId": "zotac",
+    "name": "ZOTAC RTX 4070 Super Twin Edge 12GB",
+    "series": "Twin Edge",
+    "mpns": ["ZTD40720E10M"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.zotac.com/in/product/graphics_card/zotac-gaming-geforce-rtx-4070-super-twin-edge-12gb-gddr6x",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 4070 Super",
+      "vram_gb": 12,
+      "length_mm": 234,
+      "height_mm": 123,
+      "slots": 2.0,
+      "tbp_w": 220,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 2,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 168,
+        "raster_1440": 180,
+        "raster_4k": 188
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-msi-rtx-5070-ventus-2x-oc-12g",
+    "shortId": 97,
+    "category": "gpu",
+    "brandId": "msi",
+    "name": "MSI RTX 5070 Ventus 2X OC 12GB",
+    "series": "Ventus 2X",
+    "mpns": ["G507012V2C"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-VENTUS-2X-OC/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5070",
+      "vram_gb": 12,
+      "length_mm": 236,
+      "height_mm": 126,
+      "slots": 2.5,
+      "tbp_w": 250,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 2,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 185,
+        "raster_1440": 202,
+        "raster_4k": 212
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-gigabyte-rtx-5070-windforce-oc-12g",
+    "shortId": 98,
+    "category": "gpu",
+    "brandId": "gigabyte",
+    "name": "Gigabyte RTX 5070 Windforce OC SFF 12GB",
+    "series": "Windforce",
+    "mpns": ["GVN5070WF3OC12GD"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Graphics-Card/GV-N5070WF3OC-12GD/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5070",
+      "vram_gb": 12,
+      "length_mm": 282,
+      "height_mm": 110,
+      "slots": 2.5,
+      "tbp_w": 250,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 2,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 186,
+        "raster_1440": 203,
+        "raster_4k": 213
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-zotac-rtx-5070-ti-solid-sff-16g",
+    "shortId": 99,
+    "category": "gpu",
+    "brandId": "zotac",
+    "name": "ZOTAC RTX 5070 Ti Solid SFF 16GB",
+    "series": "Solid",
+    "mpns": ["ZTB50710D310P"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.zotac.com/in/product/graphics_card/zotac-gaming-geforce-rtx-5070-ti-solid-sff",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5070 Ti",
+      "vram_gb": 16,
+      "length_mm": 304,
+      "height_mm": 116,
+      "slots": 2.5,
+      "tbp_w": 300,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 3,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 215,
+        "raster_1440": 240,
+        "raster_4k": 265
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-msi-rtx-5070-ti-gaming-trio-16g",
+    "shortId": 100,
+    "category": "gpu",
+    "brandId": "msi",
+    "name": "MSI RTX 5070 Ti Gaming Trio OC 16GB",
+    "series": "Gaming Trio",
+    "mpns": ["G507T16GTC"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5070 Ti",
+      "vram_gb": 16,
+      "length_mm": 338,
+      "height_mm": 140,
+      "slots": 3.0,
+      "tbp_w": 300,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 3,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 218,
+        "raster_1440": 242,
+        "raster_4k": 268
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-asus-tuf-rtx-5080-oc-16g",
+    "shortId": 101,
+    "category": "gpu",
+    "brandId": "asus",
+    "name": "ASUS TUF Gaming RTX 5080 OC 16GB",
+    "series": "TUF Gaming",
+    "mpns": ["TUFRTX5080O16GGAMING"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5080-o16g-gaming/techspec/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5080",
+      "vram_gb": 16,
+      "length_mm": 348,
+      "height_mm": 146,
+      "slots": 3.6,
+      "tbp_w": 360,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 3,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 240,
+        "raster_1440": 275,
+        "raster_4k": 315
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-inno3d-rtx-5080-x3-16g",
+    "shortId": 102,
+    "category": "gpu",
+    "brandId": "inno3d",
+    "name": "Inno3D RTX 5080 X3 16GB",
+    "series": "X3",
+    "mpns": ["N5080316D7176068N"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.inno3d.com/product/inno3d-geforce-rtx-5080-x3",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5080",
+      "vram_gb": 16,
+      "length_mm": 300,
+      "height_mm": 116,
+      "slots": 2.5,
+      "tbp_w": 360,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 3,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 238,
+        "raster_1440": 273,
+        "raster_4k": 312
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  }
+]

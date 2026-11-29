@@ -1,6 +1,6 @@
 {
   "minTests": {
-    "@rig/schema": 9,
-    "@rig/db": 3
+    "@rig/schema": 13,
+    "@rig/db": 4
   }
 }

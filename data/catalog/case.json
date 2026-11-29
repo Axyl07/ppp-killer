@@ -1,0 +1,636 @@
+[
+  {
+    "id": "case-deepcool-ch370",
+    "shortId": 103,
+    "category": "case",
+    "brandId": "deepcool",
+    "name": "DeepCool CH370 Micro-ATX",
+    "series": "CH Series",
+    "mpns": ["RCH370BKNAM1G1"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cases/CH370-Micro-ATX-Case/2022/15965.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 320,
+      "max_gpu_length_front_rad_mm": 265,
+      "max_gpu_slots": 4,
+      "max_gpu_height_mm": 165,
+      "max_cooler_height_mm": 165,
+      "max_psu_length_mm": 160,
+      "max_psu_length_with_cage_mm": 160,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 1
+    }
+  },
+  {
+    "id": "case-antec-nx292",
+    "shortId": 104,
+    "category": "case",
+    "brandId": "antec",
+    "name": "Antec NX292 ATX Mid-Tower",
+    "series": "NX Series",
+    "mpns": ["0761345810296"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.antec.com/product/case/nx292",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 320,
+      "max_gpu_length_front_rad_mm": 270,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 160,
+      "max_cooler_height_mm": 155,
+      "max_psu_length_mm": 160,
+      "max_psu_length_with_cage_mm": 150,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 4
+    }
+  },
+  {
+    "id": "case-deepcool-cc560-v2",
+    "shortId": 105,
+    "category": "case",
+    "brandId": "deepcool",
+    "name": "DeepCool CC560 V2 ATX",
+    "series": "CC Series",
+    "mpns": ["RCC560BKGAA4G2"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cases/CC560-V2-Mid-Tower-ATX-Case/2023/17513.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 370,
+      "max_gpu_length_front_rad_mm": 315,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 165,
+      "max_cooler_height_mm": 163,
+      "max_psu_length_mm": 170,
+      "max_psu_length_with_cage_mm": 170,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 4
+    }
+  },
+  {
+    "id": "case-deepcool-matrexx-40-3fs",
+    "shortId": 106,
+    "category": "case",
+    "brandId": "deepcool",
+    "name": "DeepCool Matrexx 40 3FS mATX",
+    "series": "Matrexx",
+    "mpns": ["DPMATXMATREXX403FS"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cases/MATREXX-40-3FS-Micro-ATX-Case/2021/12246.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 320,
+      "max_gpu_length_front_rad_mm": 270,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 165,
+      "max_cooler_height_mm": 165,
+      "max_psu_length_mm": 160,
+      "max_psu_length_with_cage_mm": 160,
+      "radiator_support": {
+        "front": [240, 280],
+        "top": [240, 280],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 3
+    }
+  },
+  {
+    "id": "case-msi-mag-forge-120a",
+    "shortId": 107,
+    "category": "case",
+    "brandId": "msi",
+    "name": "MSI MAG Forge 120A Airflow",
+    "series": "MAG Forge",
+    "mpns": ["MAGFORGE120A"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/PC-Case/MAG-FORGE-120A-AIRFLOW/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 330,
+      "max_gpu_length_front_rad_mm": 275,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 160,
+      "max_cooler_height_mm": 160,
+      "max_psu_length_mm": 200,
+      "max_psu_length_with_cage_mm": 160,
+      "radiator_support": {
+        "front": [240],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 6
+    }
+  },
+  {
+    "id": "case-montech-air-903-max",
+    "shortId": 108,
+    "category": "case",
+    "brandId": "montech",
+    "name": "Montech AIR 903 MAX ATX",
+    "series": "AIR 903",
+    "mpns": ["AIR903MAXB"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.montechpc.com/en/products_detail.php?nid=355",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["E-ATX", "ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 400,
+      "max_gpu_length_front_rad_mm": 345,
+      "max_gpu_slots": 4,
+      "max_gpu_height_mm": 180,
+      "max_cooler_height_mm": 180,
+      "max_psu_length_mm": 240,
+      "max_psu_length_with_cage_mm": 200,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240, 280, 360],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 3,
+      "bays_3_5": 2,
+      "included_fans": 4
+    }
+  },
+  {
+    "id": "case-montech-air-100-argb",
+    "shortId": 109,
+    "category": "case",
+    "brandId": "montech",
+    "name": "Montech AIR 100 ARGB mATX",
+    "series": "AIR 100",
+    "mpns": ["AIR100ARGBB"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.montechpc.com/en/products_detail.php?nid=225",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 330,
+      "max_gpu_length_front_rad_mm": 275,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 165,
+      "max_cooler_height_mm": 161,
+      "max_psu_length_mm": 160,
+      "max_psu_length_with_cage_mm": 160,
+      "radiator_support": {
+        "front": [240, 280],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 4
+    }
+  },
+  {
+    "id": "case-corsair-4000d-airflow",
+    "shortId": 110,
+    "category": "case",
+    "brandId": "corsair",
+    "name": "Corsair 4000D Airflow ATX",
+    "series": "4000D",
+    "mpns": ["CC9011200WW"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011200-ww",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["E-ATX", "ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 360,
+      "max_gpu_length_front_rad_mm": 305,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 170,
+      "max_cooler_height_mm": 170,
+      "max_psu_length_mm": 220,
+      "max_psu_length_with_cage_mm": 180,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240, 280],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 2
+    }
+  },
+  {
+    "id": "case-corsair-3000d-airflow",
+    "shortId": 111,
+    "category": "case",
+    "brandId": "corsair",
+    "name": "Corsair 3000D Airflow ATX",
+    "series": "3000D",
+    "mpns": ["CC9011251WW"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011251-ww",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 360,
+      "max_gpu_length_front_rad_mm": 305,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 170,
+      "max_cooler_height_mm": 170,
+      "max_psu_length_mm": 220,
+      "max_psu_length_with_cage_mm": 180,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240, 280],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 2
+    }
+  },
+  {
+    "id": "case-lianli-lancool-216",
+    "shortId": 112,
+    "category": "case",
+    "brandId": "lianli",
+    "name": "Lian Li Lancool 216 Mesh ATX",
+    "series": "Lancool",
+    "mpns": ["LANCOOL216X"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://lian-li.com/product/lancool-216/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["E-ATX", "ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 392,
+      "max_gpu_length_front_rad_mm": 335,
+      "max_gpu_slots": 4,
+      "max_gpu_height_mm": 180,
+      "max_cooler_height_mm": 180,
+      "max_psu_length_mm": 220,
+      "max_psu_length_with_cage_mm": 180,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240, 280, 360],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 3
+    }
+  },
+  {
+    "id": "case-lianli-lancool-207",
+    "shortId": 113,
+    "category": "case",
+    "brandId": "lianli",
+    "name": "Lian Li Lancool 207 Compact ATX",
+    "series": "Lancool",
+    "mpns": ["LANCOOL207RX"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://lian-li.com/product/lancool-207/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 375,
+      "max_gpu_length_front_rad_mm": 320,
+      "max_gpu_slots": 4,
+      "max_gpu_height_mm": 180,
+      "max_cooler_height_mm": 180,
+      "max_psu_length_mm": 160,
+      "max_psu_length_with_cage_mm": 160,
+      "radiator_support": {
+        "front": [],
+        "top": [240, 280, 360],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 0,
+      "included_fans": 4
+    }
+  },
+  {
+    "id": "case-lianli-a3-matx",
+    "shortId": 114,
+    "category": "case",
+    "brandId": "lianli",
+    "name": "Lian Li DAN A3-mATX",
+    "series": "A3-mATX",
+    "mpns": ["A3MATXBLACK"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://lian-li.com/product/a3-matx/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX", "SFX", "SFX-L"],
+      "max_gpu_length_mm": 415,
+      "max_gpu_length_front_rad_mm": null,
+      "max_gpu_slots": 4,
+      "max_gpu_height_mm": 165,
+      "max_cooler_height_mm": 165,
+      "max_psu_length_mm": 220,
+      "max_psu_length_with_cage_mm": null,
+      "radiator_support": {
+        "front": [],
+        "top": [240, 280, 360],
+        "side": [240, 280, 360],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 1,
+      "included_fans": 0
+    }
+  },
+  {
+    "id": "case-nzxt-h5-flow-2024",
+    "shortId": 115,
+    "category": "case",
+    "brandId": "nzxt",
+    "name": "NZXT H5 Flow (2024) ATX",
+    "series": "H5 Flow",
+    "mpns": ["CCH52FB01"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://nzxt.com/product/h5-flow",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["E-ATX", "ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 410,
+      "max_gpu_length_front_rad_mm": 355,
+      "max_gpu_slots": 4,
+      "max_gpu_height_mm": 175,
+      "max_cooler_height_mm": 170,
+      "max_psu_length_mm": 200,
+      "max_psu_length_with_cage_mm": 180,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 1,
+      "included_fans": 2
+    }
+  },
+  {
+    "id": "case-fractal-north-mesh",
+    "shortId": 116,
+    "category": "case",
+    "brandId": "fractal",
+    "name": "Fractal Design North Charcoal Mesh",
+    "series": "North",
+    "mpns": ["FDCNOR1C01"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.fractal-design.com/products/cases/north/north/charcoal-black/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["ATX", "mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": 355,
+      "max_gpu_length_front_rad_mm": 300,
+      "max_gpu_slots": 3.5,
+      "max_gpu_height_mm": 170,
+      "max_cooler_height_mm": 170,
+      "max_psu_length_mm": 255,
+      "max_psu_length_with_cage_mm": 155,
+      "radiator_support": {
+        "front": [240, 280, 360],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 2,
+      "included_fans": 2
+    }
+  },
+  {
+    "id": "case-cm-nr200p",
+    "shortId": 117,
+    "category": "case",
+    "brandId": "coolermaster",
+    "name": "Cooler Master MasterBox NR200P ITX",
+    "series": "NR200P",
+    "mpns": ["MCBNR200PKNNNS00"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.coolermaster.com/en-global/products/masterbox-nr200p/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["Mini-ITX"],
+      "psu_form_factors": ["SFX", "SFX-L"],
+      "max_gpu_length_mm": 330,
+      "max_gpu_length_front_rad_mm": null,
+      "max_gpu_slots": 3,
+      "max_gpu_height_mm": 156,
+      "max_cooler_height_mm": 155,
+      "max_psu_length_mm": 130,
+      "max_psu_length_with_cage_mm": 130,
+      "radiator_support": {
+        "front": [],
+        "top": [],
+        "side": [240, 280],
+        "rear": []
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 1,
+      "included_fans": 2
+    }
+  },
+  {
+    "id": "case-ant-esports-ice-100-tg",
+    "shortId": 118,
+    "category": "case",
+    "brandId": "antesports",
+    "name": "Ant Esports ICE-100 Air Mini",
+    "series": "ICE Series",
+    "mpns": ["ICE100AIRMINI"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "unverified",
+    "specSources": [],
+    "status": "active",
+    "specs": {
+      "mobo_form_factors": ["mATX", "Mini-ITX"],
+      "psu_form_factors": ["ATX"],
+      "max_gpu_length_mm": null,
+      "max_gpu_length_front_rad_mm": null,
+      "max_gpu_slots": null,
+      "max_gpu_height_mm": null,
+      "max_cooler_height_mm": null,
+      "max_psu_length_mm": null,
+      "max_psu_length_with_cage_mm": null,
+      "radiator_support": {
+        "front": [240],
+        "top": [240],
+        "side": [],
+        "rear": [120]
+      },
+      "bays_2_5": 2,
+      "bays_3_5": 1,
+      "included_fans": 3
+    }
+  }
+]

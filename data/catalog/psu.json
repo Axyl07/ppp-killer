@@ -1,0 +1,481 @@
+[
+  {
+    "id": "psu-msi-mag-a550bn",
+    "shortId": 119,
+    "category": "psu",
+    "brandId": "msi",
+    "name": "MSI MAG A550BN 550W Bronze",
+    "series": "MAG",
+    "mpns": ["MAGA550BN"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Power-Supply/MAG-A550BN/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 550,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "bronze",
+      "modular": "non",
+      "atx_version": "2.x",
+      "connectors": {
+        "eps_8pin": 1,
+        "pcie_8pin": 2,
+        "v12_2x6": 0,
+        "sata": 5
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-deepcool-pk550d",
+    "shortId": 120,
+    "category": "psu",
+    "brandId": "deepcool",
+    "name": "DeepCool PK550D 550W Bronze",
+    "series": "PK-D",
+    "mpns": ["RPK550DFA0BIN"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PK550D-80-PLUS-Bronze-Power-Supply/2022/15872.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 550,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "bronze",
+      "modular": "non",
+      "atx_version": "2.x",
+      "connectors": {
+        "eps_8pin": 1,
+        "pcie_8pin": 2,
+        "v12_2x6": 0,
+        "sata": 6
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-msi-mag-a650bn",
+    "shortId": 121,
+    "category": "psu",
+    "brandId": "msi",
+    "name": "MSI MAG A650BN 650W Bronze",
+    "series": "MAG",
+    "mpns": ["MAGA650BN"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Power-Supply/MAG-A650BN/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "bronze",
+      "modular": "non",
+      "atx_version": "2.x",
+      "connectors": {
+        "eps_8pin": 1,
+        "pcie_8pin": 2,
+        "v12_2x6": 0,
+        "sata": 5
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-cm-mwe-650-bronze-v2",
+    "shortId": 122,
+    "category": "psu",
+    "brandId": "coolermaster",
+    "name": "Cooler Master MWE 650 Bronze V2",
+    "series": "MWE Bronze",
+    "mpns": ["MPE6501ACABWIN"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.coolermaster.com/en-global/products/mwe-650-bronze-v2/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "bronze",
+      "modular": "non",
+      "atx_version": "2.x",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 4,
+        "v12_2x6": 0,
+        "sata": 6
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-corsair-cx650",
+    "shortId": 123,
+    "category": "psu",
+    "brandId": "corsair",
+    "name": "Corsair CX650 650W Bronze",
+    "series": "CX Series",
+    "mpns": ["CP9020278IN"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/psu/cp-9020278-na",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "length_mm": 125,
+      "efficiency": "bronze",
+      "modular": "non",
+      "atx_version": "2.x",
+      "connectors": {
+        "eps_8pin": 1,
+        "pcie_8pin": 2,
+        "v12_2x6": 0,
+        "sata": 3
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-deepcool-pn750m",
+    "shortId": 124,
+    "category": "psu",
+    "brandId": "deepcool",
+    "name": "DeepCool PN750M 750W Gold ATX 3.1",
+    "series": "PN-M",
+    "mpns": ["RPN750MFC0BIN"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PN750M-ATX3.1-Modular-Power-Supply/2024/18231.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "gold",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 3,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-msi-mag-a750gl-pcie5",
+    "shortId": 125,
+    "category": "psu",
+    "brandId": "msi",
+    "name": "MSI MAG A750GL PCIe 5.1 750W Gold",
+    "series": "MAG GL",
+    "mpns": ["MAGA750GLPCIE5"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "gold",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 3,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-corsair-rm750e-atx31",
+    "shortId": 126,
+    "category": "psu",
+    "brandId": "corsair",
+    "name": "Corsair RM750e (2025) 750W Gold ATX 3.1",
+    "series": "RMe",
+    "mpns": ["CP9020295IN"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/psu/cp-9020295-na",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "gold",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 3,
+        "v12_2x6": 1,
+        "sata": 6
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-adata-core-reactor-ii-850",
+    "shortId": 127,
+    "category": "psu",
+    "brandId": "adata",
+    "name": "ADATA XPG Core Reactor II 850W Gold ATX 3.0",
+    "series": "Core Reactor II",
+    "mpns": ["COREREACTORII850GBKCIN"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.xpg.com/en/xpg/pc-component-core-reactor-ii",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 850,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "gold",
+      "modular": "full",
+      "atx_version": "3.0",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 4,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-msi-mag-a850gl-pcie5",
+    "shortId": 128,
+    "category": "psu",
+    "brandId": "msi",
+    "name": "MSI MAG A850GL PCIe 5.1 850W Gold",
+    "series": "MAG GL",
+    "mpns": ["MAGA850GLPCIE5"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Power-Supply/MAG-A850GL-PCIE5/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 850,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "gold",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 4,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-deepcool-pn850m",
+    "shortId": 129,
+    "category": "psu",
+    "brandId": "deepcool",
+    "name": "DeepCool PN850M 850W Gold ATX 3.1",
+    "series": "PN-M",
+    "mpns": ["RPN850MFC0BIN"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PN850M-ATX3.1-Modular-Power-Supply/2024/18232.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 850,
+      "form_factor": "ATX",
+      "length_mm": 140,
+      "efficiency": "gold",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 3,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-corsair-hx1000i-atx31",
+    "shortId": 130,
+    "category": "psu",
+    "brandId": "corsair",
+    "name": "Corsair HX1000i 1000W Platinum ATX 3.1 (180mm)",
+    "series": "HXi",
+    "mpns": ["CP9020259IN"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/psu/cp-9020259-na",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 1000,
+      "form_factor": "ATX",
+      "length_mm": 180,
+      "efficiency": "platinum",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 4,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-corsair-sf750-atx31",
+    "shortId": 131,
+    "category": "psu",
+    "brandId": "corsair",
+    "name": "Corsair SF750 (2024) 750W Platinum SFX ATX 3.1",
+    "series": "SF Series",
+    "mpns": ["CP9020284IN"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/psu/cp-9020284-na",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "SFX",
+      "length_mm": 100,
+      "efficiency": "platinum",
+      "modular": "full",
+      "atx_version": "3.1",
+      "connectors": {
+        "eps_8pin": 2,
+        "pcie_8pin": 3,
+        "v12_2x6": 1,
+        "sata": 8
+      },
+      "active_pfc": true
+    }
+  },
+  {
+    "id": "psu-ant-esports-vs500l",
+    "shortId": 132,
+    "category": "psu",
+    "brandId": "antesports",
+    "name": "Ant Esports VS500L 500W Value Series",
+    "series": "VS Series",
+    "mpns": ["VS500L"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "unverified",
+    "specSources": [],
+    "status": "active",
+    "specs": {
+      "wattage_w": 500,
+      "form_factor": "ATX",
+      "length_mm": null,
+      "efficiency": "none",
+      "modular": "non",
+      "atx_version": "2.x",
+      "connectors": null,
+      "active_pfc": true
+    }
+  }
+]

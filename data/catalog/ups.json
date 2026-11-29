@@ -1,0 +1,290 @@
+[
+  {
+    "id": "ups-apc-bx600c-in",
+    "shortId": 133,
+    "category": "ups",
+    "brandId": "apc",
+    "name": "APC Back-UPS BX600C-IN 600VA / 360W",
+    "series": "Back-UPS",
+    "mpns": ["BX600CIN"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.se.com/in/en/product/BX600C-IN/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 600,
+      "watts": 360,
+      "topology": "line_interactive",
+      "waveform": "stepped_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 7,
+        "count": 1
+      },
+      "outlets": {
+        "indian_5a": 3,
+        "iec": 0
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-microtek-legend-1000",
+    "shortId": 134,
+    "category": "ups",
+    "brandId": "microtek",
+    "name": "Microtek Legend 1000 1000VA / 600W",
+    "series": "Legend",
+    "mpns": ["MTKLEGEND1000"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.microtek.in/product/legend-1000",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 1000,
+      "watts": 600,
+      "topology": "line_interactive",
+      "waveform": "stepped_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 7,
+        "count": 2
+      },
+      "outlets": {
+        "indian_5a": 4,
+        "iec": 0
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-apc-bx1100c-in",
+    "shortId": 135,
+    "category": "ups",
+    "brandId": "apc",
+    "name": "APC Back-UPS BX1100C-IN 1100VA / 660W",
+    "series": "Back-UPS",
+    "mpns": ["BX1100CIN"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.se.com/in/en/product/BX1100C-IN/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 1100,
+      "watts": 660,
+      "topology": "line_interactive",
+      "waveform": "stepped_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 7,
+        "count": 2
+      },
+      "outlets": {
+        "indian_5a": 4,
+        "iec": 0
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-cyberpower-ut1500e",
+    "shortId": 136,
+    "category": "ups",
+    "brandId": "cyberpower",
+    "name": "CyberPower UT1500E 1500VA / 900W",
+    "series": "UT Series",
+    "mpns": ["UT1500E"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.cyberpower.com/in/en/product/sku/ut1500e",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 1500,
+      "watts": 900,
+      "topology": "line_interactive",
+      "waveform": "stepped_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 9,
+        "count": 2
+      },
+      "outlets": {
+        "indian_5a": 4,
+        "iec": 0
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-apc-br1500g-in",
+    "shortId": 137,
+    "category": "ups",
+    "brandId": "apc",
+    "name": "APC Back-UPS Pro BR1500G-IN 1500VA / 865W",
+    "series": "Back-UPS Pro",
+    "mpns": ["BR1500GIN"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.se.com/in/en/product/BR1500G-IN/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 1500,
+      "watts": 865,
+      "topology": "line_interactive",
+      "waveform": "stepped_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 9,
+        "count": 2
+      },
+      "outlets": {
+        "indian_5a": 6,
+        "iec": 0
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-cyberpower-cp1500epfclcd",
+    "shortId": 138,
+    "category": "ups",
+    "brandId": "cyberpower",
+    "name": "CyberPower CP1500EPFCLCD 1500VA / 900W Pure Sine",
+    "series": "PFC Sinewave",
+    "mpns": ["CP1500EPFCLCD"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.cyberpower.com/in/en/product/sku/cp1500epfclcd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 1500,
+      "watts": 900,
+      "topology": "line_interactive",
+      "waveform": "pure_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 9,
+        "count": 2
+      },
+      "outlets": {
+        "indian_5a": 0,
+        "iec": 6
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-apc-smc1500i",
+    "shortId": 139,
+    "category": "ups",
+    "brandId": "apc",
+    "name": "APC Smart-UPS C 1500VA / 900W Pure Sine",
+    "series": "Smart-UPS",
+    "mpns": ["SMC1500I"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.se.com/in/en/product/SMC1500I/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 1500,
+      "watts": 900,
+      "topology": "line_interactive",
+      "waveform": "pure_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 7,
+        "count": 2
+      },
+      "outlets": {
+        "indian_5a": 0,
+        "iec": 8
+      },
+      "avr": true
+    }
+  },
+  {
+    "id": "ups-microtek-max-plus-2000",
+    "shortId": 140,
+    "category": "ups",
+    "brandId": "microtek",
+    "name": "Microtek MAX+ 2000VA / 1600W Online Pure Sine",
+    "series": "MAX+",
+    "mpns": ["MTKMAX2000"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.microtek.in/product/max-plus-2kva",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "va": 2000,
+      "watts": 1600,
+      "topology": "online",
+      "waveform": "pure_sine",
+      "battery": {
+        "voltage_v": 12,
+        "ah": 9,
+        "count": 4
+      },
+      "outlets": {
+        "indian_5a": 4,
+        "iec": 0
+      },
+      "avr": true
+    }
+  }
+]

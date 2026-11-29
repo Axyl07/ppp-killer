@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "cpu-amd-r5-5500",
+    "shortId": 1,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 5500",
+    "series": "Ryzen 5000",
+    "mpns": ["100100000457BOX"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 4.2,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": false,
+      "memory_types": ["DDR4"],
+      "max_memory_mt_s": {
+        "DDR4": 3200
+      },
+      "pcie_gen": 3,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 68,
+        "st": 72,
+        "mt": 62
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-5600",
+    "shortId": 2,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 5600",
+    "series": "Ryzen 5000",
+    "mpns": ["100100000927BOX"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 4.4,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": false,
+      "memory_types": ["DDR4"],
+      "max_memory_mt_s": {
+        "DDR4": 3200
+      },
+      "pcie_gen": 4,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 78,
+        "st": 78,
+        "mt": 68
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-5600gt",
+    "shortId": 3,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 5600GT",
+    "series": "Ryzen 5000",
+    "mpns": ["100100001488BOX"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 4.6,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": true,
+      "memory_types": ["DDR4"],
+      "max_memory_mt_s": {
+        "DDR4": 3200
+      },
+      "pcie_gen": 3,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 70,
+        "st": 76,
+        "mt": 65
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r7-5700x",
+    "shortId": 4,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 7 5700X",
+    "series": "Ryzen 5000",
+    "mpns": ["100100000926WOF"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 8,
+      "threads": 16,
+      "boost_ghz": 4.6,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": false,
+      "memory_types": ["DDR4"],
+      "max_memory_mt_s": {
+        "DDR4": 3200
+      },
+      "pcie_gen": 4,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 83,
+        "st": 82,
+        "mt": 86
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r7-5700x3d",
+    "shortId": 5,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 7 5700X3D",
+    "series": "Ryzen 5000",
+    "mpns": ["100100001503WOF"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 8,
+      "threads": 16,
+      "boost_ghz": 4.1,
+      "tdp_w": 105,
+      "peak_w": 142,
+      "igpu": false,
+      "memory_types": ["DDR4"],
+      "max_memory_mt_s": {
+        "DDR4": 3200
+      },
+      "pcie_gen": 4,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 104,
+        "st": 76,
+        "mt": 84
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-7500f",
+    "shortId": 6,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 7500F",
+    "series": "Ryzen 7000",
+    "mpns": ["100100000597MPK"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 5.0,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": false,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5200
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 97,
+        "st": 98,
+        "mt": 97
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-7600",
+    "shortId": 7,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 7600",
+    "series": "Ryzen 7000",
+    "mpns": ["100100001015BOX"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 5.1,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5200
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 100,
+        "st": 100,
+        "mt": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-7600x",
+    "shortId": 8,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 7600X",
+    "series": "Ryzen 7000",
+    "mpns": ["100100000593WOF"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 5.3,
+      "tdp_w": 105,
+      "peak_w": 142,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5200
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 103,
+        "st": 104,
+        "mt": 105
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r7-7700",
+    "shortId": 9,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 7 7700",
+    "series": "Ryzen 7000",
+    "mpns": ["100100000592BOX"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 8,
+      "threads": 16,
+      "boost_ghz": 5.3,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5200
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 95
+    },
+    "perf": {
+      "indices": {
+        "gaming": 107,
+        "st": 105,
+        "mt": 132
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r7-7800x3d",
+    "shortId": 10,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 7 7800X3D",
+    "series": "Ryzen 7000",
+    "mpns": ["100100000910WOF"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 8,
+      "threads": 16,
+      "boost_ghz": 5.0,
+      "tdp_w": 120,
+      "peak_w": 162,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5200
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 132,
+        "st": 100,
+        "mt": 125
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-9600x",
+    "shortId": 11,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 9600X",
+    "series": "Ryzen 9000",
+    "mpns": ["100100001405WOF"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 5.4,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 108,
+        "st": 114,
+        "mt": 112
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r7-9700x",
+    "shortId": 12,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 7 9700X",
+    "series": "Ryzen 9000",
+    "mpns": ["100100001404WOF"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 8,
+      "threads": 16,
+      "boost_ghz": 5.5,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 114,
+        "st": 118,
+        "mt": 146
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r7-9800x3d",
+    "shortId": 13,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 7 9800X3D",
+    "series": "Ryzen 9000",
+    "mpns": ["100100001084WOF"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 8,
+      "threads": 16,
+      "boost_ghz": 5.2,
+      "tdp_w": 120,
+      "peak_w": 162,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 144,
+        "st": 115,
+        "mt": 148
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r9-9900x",
+    "shortId": 14,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 9 9900X",
+    "series": "Ryzen 9000",
+    "mpns": ["100100000662WOF"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 12,
+      "threads": 24,
+      "boost_ghz": 5.6,
+      "tdp_w": 120,
+      "peak_w": 162,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 116,
+        "st": 120,
+        "mt": 198
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r9-9950x",
+    "shortId": 15,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 9 9950X",
+    "series": "Ryzen 9000",
+    "mpns": ["100100001277WOF"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 9000",
+      "cores": 16,
+      "threads": 32,
+      "boost_ghz": 5.7,
+      "tdp_w": 170,
+      "peak_w": 230,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 118,
+        "st": 122,
+        "mt": 248
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-i3-12100f",
+    "shortId": 16,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core i3-12100F",
+    "series": "12th Gen",
+    "mpns": ["BX8071512100F"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://ark.intel.com/content/www/us/en/ark.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 12th Gen",
+      "cores": 4,
+      "threads": 8,
+      "boost_ghz": 4.3,
+      "tdp_w": 58,
+      "peak_w": 89,
+      "igpu": false,
+      "memory_types": ["DDR4", "DDR5"],
+      "max_memory_mt_s": {
+        "DDR4": 3200,
+        "DDR5": 4800
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 64,
+        "st": 80,
+        "mt": 48
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-i5-12400f",
+    "shortId": 17,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core i5-12400F",
+    "series": "12th Gen",
+    "mpns": ["BX8071512400F"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://ark.intel.com/content/www/us/en/ark.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 12th Gen",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 4.4,
+      "tdp_w": 65,
+      "peak_w": 117,
+      "igpu": false,
+      "memory_types": ["DDR4", "DDR5"],
+      "max_memory_mt_s": {
+        "DDR4": 3200,
+        "DDR5": 4800
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 79,
+        "st": 82,
+        "mt": 74
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-i5-14400f",
+    "shortId": 18,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core i5-14400F",
+    "series": "14th Gen",
+    "mpns": ["BX8071514400F"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://ark.intel.com/content/www/us/en/ark.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 10,
+      "threads": 16,
+      "boost_ghz": 4.7,
+      "tdp_w": 65,
+      "peak_w": 148,
+      "igpu": false,
+      "memory_types": ["DDR4", "DDR5"],
+      "max_memory_mt_s": {
+        "DDR4": 3200,
+        "DDR5": 4800
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 89,
+        "st": 92,
+        "mt": 108
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-i5-14600kf",
+    "shortId": 19,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core i5-14600KF",
+    "series": "14th Gen",
+    "mpns": ["BX8071514600KF"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://ark.intel.com/content/www/us/en/ark.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 14,
+      "threads": 20,
+      "boost_ghz": 5.3,
+      "tdp_w": 125,
+      "peak_w": 181,
+      "igpu": false,
+      "memory_types": ["DDR4", "DDR5"],
+      "max_memory_mt_s": {
+        "DDR4": 3200,
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 108,
+        "st": 108,
+        "mt": 152
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-ultra-7-265k",
+    "shortId": 20,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core Ultra 7 265K",
+    "series": "Core Ultra 200S",
+    "mpns": ["BX80768265K"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://ark.intel.com/content/www/us/en/ark.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1851",
+      "family": "Core Ultra 200S",
+      "cores": 20,
+      "threads": 20,
+      "boost_ghz": 5.5,
+      "tdp_w": 125,
+      "peak_w": 250,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 6400
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 106,
+        "st": 116,
+        "mt": 218
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  }
+]

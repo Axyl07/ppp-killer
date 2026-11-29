@@ -1,7 +1,7 @@
 {
-  "milestone": "M1",
-  "status": "ready",
-  "completedMilestones": ["M0"],
+  "milestone": "M2",
+  "status": "in_progress",
+  "completedMilestones": ["M0", "M1"],
   "taskIndex": 0,
   "attempts": {},
   "blockers": [],
@@ -12,5 +12,5 @@
     "H4": { "status": "pending", "label": "Spot-check 20 sampled parts against manufacturer sheets -> verified" },
     "H5": { "status": "pending", "label": "Review v1 store ToS and approve store list after runner recon" }
   },
-  "updatedAt": "2026-11-29T02:23:30+05:30"
+  "updatedAt": "2026-11-29T07:15:30+05:30"
 }

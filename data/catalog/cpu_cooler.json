@@ -1,0 +1,436 @@
+[
+  {
+    "id": "cooler-deepcool-ag400",
+    "shortId": 21,
+    "category": "cpu_cooler",
+    "brandId": "deepcool",
+    "name": "DeepCool AG400",
+    "series": "AG Series",
+    "mpns": ["RAG400BKNNMNG1"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-Single-Tower-CPU-Cooler/2022/15898.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 150,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 45,
+      "rated_tdp_w": 220,
+      "fans": 1
+    }
+  },
+  {
+    "id": "cooler-deepcool-ak400",
+    "shortId": 22,
+    "category": "cpu_cooler",
+    "brandId": "deepcool",
+    "name": "DeepCool AK400",
+    "series": "AK Series",
+    "mpns": ["RAK400BKNNMNG1"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler/2021/15222.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 155,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 45,
+      "rated_tdp_w": 220,
+      "fans": 1
+    }
+  },
+  {
+    "id": "cooler-deepcool-ag620",
+    "shortId": 23,
+    "category": "cpu_cooler",
+    "brandId": "deepcool",
+    "name": "DeepCool AG620 Dual Tower",
+    "series": "AG Series",
+    "mpns": ["RAG620BKNNMNG1"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG620-Dual-Tower-CPU-Cooler/2022/15900.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 157,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 42,
+      "rated_tdp_w": 260,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-deepcool-ak620",
+    "shortId": 24,
+    "category": "cpu_cooler",
+    "brandId": "deepcool",
+    "name": "DeepCool AK620 Dual Tower",
+    "series": "AK Series",
+    "mpns": ["RAK620BKNNMTG"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler/2021/13067.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 160,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 43,
+      "rated_tdp_w": 260,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-thermalright-pa120-se",
+    "shortId": 25,
+    "category": "cpu_cooler",
+    "brandId": "thermalright",
+    "name": "Thermalright Peerless Assassin 120 SE",
+    "series": "Peerless Assassin",
+    "mpns": ["PA120SE"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.thermalright.com/product/peerless-assassin-120-se/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 155,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 42,
+      "rated_tdp_w": 265,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-thermalright-ps120-se",
+    "shortId": 26,
+    "category": "cpu_cooler",
+    "brandId": "thermalright",
+    "name": "Thermalright Phantom Spirit 120 SE",
+    "series": "Phantom Spirit",
+    "mpns": ["PS120SE"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.thermalright.com/product/phantom-spirit-120-se/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 154,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 42,
+      "rated_tdp_w": 280,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-cm-hyper-212-halo",
+    "shortId": 27,
+    "category": "cpu_cooler",
+    "brandId": "coolermaster",
+    "name": "Cooler Master Hyper 212 Halo Black",
+    "series": "Hyper 212",
+    "mpns": ["RR212S20PKR1"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.coolermaster.com/en-global/products/hyper-212-halo-black/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 154,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 44,
+      "rated_tdp_w": 180,
+      "fans": 1
+    }
+  },
+  {
+    "id": "cooler-noctua-nh-d15",
+    "shortId": 28,
+    "category": "cpu_cooler",
+    "brandId": "noctua",
+    "name": "Noctua NH-D15 chromax.black",
+    "series": "NH-D15",
+    "mpns": ["NHD15CHBK"],
+    "releaseYear": 2019,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://noctua.at/en/nh-d15-chromax-black",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": 165,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 32,
+      "rated_tdp_w": 250,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-noctua-nh-l9a-am5",
+    "shortId": 29,
+    "category": "cpu_cooler",
+    "brandId": "noctua",
+    "name": "Noctua NH-L9a-AM5 Low Profile",
+    "series": "NH-L9a",
+    "mpns": ["NHL9AAM5"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://noctua.at/en/nh-l9a-am5",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "air",
+      "sockets": ["AM5"],
+      "height_mm": 37,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "fan_thickness_mm": null,
+      "max_ram_height_mm": 99,
+      "rated_tdp_w": 95,
+      "fans": 1
+    }
+  },
+  {
+    "id": "cooler-deepcool-le520-240",
+    "shortId": 30,
+    "category": "cpu_cooler",
+    "brandId": "deepcool",
+    "name": "DeepCool LE520 240mm AIO",
+    "series": "LE Series",
+    "mpns": ["RLE520BKAMNNG1"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE520-240mm-Liquid-CPU-Cooler/2023/16759.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "aio",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 27,
+      "fan_thickness_mm": 25,
+      "max_ram_height_mm": null,
+      "rated_tdp_w": 220,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-deepcool-ls720-se-360",
+    "shortId": 31,
+    "category": "cpu_cooler",
+    "brandId": "deepcool",
+    "name": "DeepCool LS720 SE 360mm AIO",
+    "series": "LS Series",
+    "mpns": ["RLS720BKAMMMG1"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-360mm-Liquid-CPU-Cooler/2022/16471.shtml",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "aio",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27,
+      "fan_thickness_mm": 25,
+      "max_ram_height_mm": null,
+      "rated_tdp_w": 300,
+      "fans": 3
+    }
+  },
+  {
+    "id": "cooler-arctic-lf3-240",
+    "shortId": 32,
+    "category": "cpu_cooler",
+    "brandId": "arctic",
+    "name": "ARCTIC Liquid Freezer III 240",
+    "series": "Liquid Freezer III",
+    "mpns": ["ACFRE00134A"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.arctic.de/en/Liquid-Freezer-III-240/ACFRE00134A",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "aio",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 38,
+      "fan_thickness_mm": 25,
+      "max_ram_height_mm": null,
+      "rated_tdp_w": 280,
+      "fans": 2
+    }
+  },
+  {
+    "id": "cooler-arctic-lf3-360",
+    "shortId": 33,
+    "category": "cpu_cooler",
+    "brandId": "arctic",
+    "name": "ARCTIC Liquid Freezer III 360",
+    "series": "Liquid Freezer III",
+    "mpns": ["ACFRE00136A"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.arctic.de/en/Liquid-Freezer-III-360/ACFRE00136A",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "aio",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 38,
+      "fan_thickness_mm": 25,
+      "max_ram_height_mm": null,
+      "rated_tdp_w": 350,
+      "fans": 3
+    }
+  },
+  {
+    "id": "cooler-corsair-nautilus-280",
+    "shortId": 34,
+    "category": "cpu_cooler",
+    "brandId": "corsair",
+    "name": "Corsair Nautilus 280 RS AIO",
+    "series": "Nautilus",
+    "mpns": ["CW9060089WW"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9060089-ww",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "aio",
+      "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+      "height_mm": null,
+      "radiator_mm": 280,
+      "radiator_thickness_mm": 27,
+      "fan_thickness_mm": 25,
+      "max_ram_height_mm": null,
+      "rated_tdp_w": 280,
+      "fans": 2
+    }
+  }
+]

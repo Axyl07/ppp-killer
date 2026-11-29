@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "mobo-msi-b450m-a-pro-max-ii",
+    "shortId": 35,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI B450M-A PRO MAX II",
+    "series": "PRO",
+    "mpns": ["7C52019R"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/B450M-A-PRO-MAX-II/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B450",
+      "form_factor": "mATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_mt_s": 4133,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 3
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": false,
+      "bt": false,
+      "cpu_support": [
+        {
+          "family": "Ryzen 3000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 5000",
+          "out_of_box": false,
+          "min_bios": "F10"
+        }
+      ],
+      "bios_flashback": false
+    }
+  },
+  {
+    "id": "mobo-gigabyte-b550m-ds3h",
+    "shortId": 36,
+    "category": "motherboard",
+    "brandId": "gigabyte",
+    "name": "Gigabyte B550M DS3H",
+    "series": "Ultra Durable",
+    "mpns": ["B550MDS3H"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Motherboard/B550M-DS3H-rev-1x/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "mATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 4733,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": false,
+      "bt": false,
+      "cpu_support": [
+        {
+          "family": "Ryzen 3000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 5000",
+          "out_of_box": false,
+          "min_bios": "F10"
+        }
+      ],
+      "bios_flashback": false
+    }
+  },
+  {
+    "id": "mobo-msi-b550m-pro-vdh-wifi",
+    "shortId": 37,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI B550M PRO-VDH WiFi",
+    "series": "PRO",
+    "mpns": ["7C95001R"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "mATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 4400,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 5000",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-asus-tuf-b550-plus-wifi-ii",
+    "shortId": 38,
+    "category": "motherboard",
+    "brandId": "asus",
+    "name": "ASUS TUF Gaming B550-PLUS WiFi II",
+    "series": "TUF Gaming",
+    "mpns": ["90MB19U0M0IAY0"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus-wifi-ii/techspec/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 4866,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4,
+          "disables_sata": [5, 6]
+        }
+      ],
+      "sata_ports": 6,
+      "eps_required": "8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 5000",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-pro-b650m-b",
+    "shortId": 39,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI PRO B650M-B",
+    "series": "PRO",
+    "mpns": ["7E28001R"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/PRO-B650M-B/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "mATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 6800,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": false,
+      "bt": false,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": false
+    }
+  },
+  {
+    "id": "mobo-msi-pro-b650m-a-wifi",
+    "shortId": 40,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI PRO B650M-A WiFi",
+    "series": "PRO",
+    "mpns": ["7D77001R"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/PRO-B650M-A-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "mATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_mt_s": 6400,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-b650m-gaming-plus-wifi",
+    "shortId": 41,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI B650M Gaming Plus WiFi",
+    "series": "Gaming Plus",
+    "mpns": ["7E24001R"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/B650M-GAMING-PLUS-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "mATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_mt_s": 7200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-gigabyte-b650m-gaming-x-ax",
+    "shortId": 42,
+    "category": "motherboard",
+    "brandId": "gigabyte",
+    "name": "Gigabyte B650M Gaming X AX",
+    "series": "Gaming X",
+    "mpns": ["B650MGAMINGXAX"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Motherboard/B650M-GAMING-X-AX-rev-10-11-12/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "mATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_mt_s": 6400,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-asrock-b650m-hdv-m2",
+    "shortId": 43,
+    "category": "motherboard",
+    "brandId": "asrock",
+    "name": "ASRock B650M-HDV/M.2",
+    "series": "HDV",
+    "mpns": ["90MXBLA0A0UAYZ"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asrock.com/mb/AMD/B650M-HDVM.2/index.asp#Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "mATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 7200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": false,
+      "bt": false,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-b650-gaming-plus-wifi",
+    "shortId": 44,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI B650 Gaming Plus WiFi",
+    "series": "Gaming Plus",
+    "mpns": ["7E26001R"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/B650-GAMING-PLUS-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_mt_s": 7200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-gigabyte-b650-eagle-ax",
+    "shortId": 45,
+    "category": "motherboard",
+    "brandId": "gigabyte",
+    "name": "Gigabyte B650 Eagle AX",
+    "series": "Eagle",
+    "mpns": ["B650EAGLEAX"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Motherboard/B650-EAGLE-AX/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_mt_s": 7600,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-asus-tuf-b650-plus-wifi",
+    "shortId": 46,
+    "category": "motherboard",
+    "brandId": "asus",
+    "name": "ASUS TUF Gaming B650-PLUS WiFi",
+    "series": "TUF Gaming",
+    "mpns": ["90MB1BY0M0IAY0"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_mt_s": 7600,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+4",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-mag-b850-tomahawk-wifi",
+    "shortId": 47,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI MAG B850 Tomahawk MAX WiFi",
+    "series": "MAG Tomahawk",
+    "mpns": ["7E62001R"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_mt_s": 8400,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-gigabyte-x870-aorus-elite-wifi7",
+    "shortId": 48,
+    "category": "motherboard",
+    "brandId": "gigabyte",
+    "name": "Gigabyte X870 AORUS Elite WiFi7",
+    "series": "AORUS",
+    "mpns": ["X870AORUSELITEWF7"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_mt_s": 8000,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-asrock-b650i-lightning-wifi",
+    "shortId": 49,
+    "category": "motherboard",
+    "brandId": "asrock",
+    "name": "ASRock B650I Lightning WiFi",
+    "series": "Phantom Gaming",
+    "mpns": ["90MXBM70A0UAYZ"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://pg.asrock.com/mb/AMD/B650I%20Lightning%20WiFi/index.asp#Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 7200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 2,
+      "eps_required": "8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Ryzen 7000",
+          "out_of_box": true
+        },
+        {
+          "family": "Ryzen 9000",
+          "out_of_box": false,
+          "min_bios": "AGESA 1.2.0.0"
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-pro-h610m-e-ddr4",
+    "shortId": 50,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI PRO H610M-E DDR4",
+    "series": "PRO",
+    "mpns": ["7D48011R"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "H610",
+      "form_factor": "mATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_mt_s": 3200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 3
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": false,
+      "bt": false,
+      "cpu_support": [
+        {
+          "family": "Core 12th Gen",
+          "out_of_box": true
+        },
+        {
+          "family": "Core 14th Gen",
+          "out_of_box": false,
+          "min_bios": "F27"
+        }
+      ],
+      "bios_flashback": false
+    }
+  },
+  {
+    "id": "mobo-msi-pro-b760m-a-wifi-ddr4",
+    "shortId": 51,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI PRO B760M-A WiFi DDR4",
+    "series": "PRO",
+    "mpns": ["7D99002R"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/PRO-B760M-A-WIFI-DDR4/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "mATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_mt_s": 5333,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+4",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Core 12th Gen",
+          "out_of_box": true
+        },
+        {
+          "family": "Core 14th Gen",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": false
+    }
+  },
+  {
+    "id": "mobo-gigabyte-b760m-ds3h-ax-ddr5",
+    "shortId": 52,
+    "category": "motherboard",
+    "brandId": "gigabyte",
+    "name": "Gigabyte B760M DS3H AX DDR5",
+    "series": "Ultra Durable",
+    "mpns": ["B760MDS3HAX"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Motherboard/B760M-DS3H-AX-rev-1x/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "mATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_mt_s": 7600,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Core 12th Gen",
+          "out_of_box": true
+        },
+        {
+          "family": "Core 14th Gen",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-z790-gaming-plus-wifi",
+    "shortId": 53,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI Z790 Gaming Plus WiFi",
+    "series": "Gaming Plus",
+    "mpns": ["7E06001R"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/Z790-GAMING-PLUS-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_mt_s": 7200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 6,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Core 12th Gen",
+          "out_of_box": true
+        },
+        {
+          "family": "Core 14th Gen",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  },
+  {
+    "id": "mobo-msi-pro-z890-p-wifi",
+    "shortId": 54,
+    "category": "motherboard",
+    "brandId": "msi",
+    "name": "MSI PRO Z890-P WiFi",
+    "series": "PRO",
+    "mpns": ["7E34001R"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Motherboard/PRO-Z890-P-WIFI/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_mt_s": 9200,
+      "m2_slots": [
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 5
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        },
+        {
+          "lengths": ["2280"],
+          "pcie_gen": 4
+        }
+      ],
+      "sata_ports": 4,
+      "eps_required": "8+8",
+      "wifi": true,
+      "bt": true,
+      "cpu_support": [
+        {
+          "family": "Core Ultra 200S",
+          "out_of_box": true
+        }
+      ],
+      "bios_flashback": true
+    }
+  }
+]

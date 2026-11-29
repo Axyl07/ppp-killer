@@ -1,0 +1,292 @@
+[
+  {
+    "id": "mon-benq-gw2490",
+    "shortId": 141,
+    "category": "monitor",
+    "brandId": "benq",
+    "name": "BenQ GW2490 24\" 1080p 100Hz IPS",
+    "series": "GW Series",
+    "mpns": ["9HLMLABQBI"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.benq.com/en-in/monitor/home/gw2490/spec.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 23.8,
+      "resolution": "1080p",
+      "refresh_hz": 100,
+      "panel": "ips",
+      "max_w": 20,
+      "typical_w": 14,
+      "adaptive_sync": false
+    }
+  },
+  {
+    "id": "mon-lg-24gs60f",
+    "shortId": 142,
+    "category": "monitor",
+    "brandId": "lg",
+    "name": "LG UltraGear 24GS60F 24\" 1080p 180Hz IPS",
+    "series": "UltraGear",
+    "mpns": ["24GS60FB"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.lg.com/in/monitors/gaming/24gs60f-b/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 23.8,
+      "resolution": "1080p",
+      "refresh_hz": 180,
+      "panel": "ips",
+      "max_w": 32,
+      "typical_w": 24,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-acer-vg240y-m3",
+    "shortId": 143,
+    "category": "monitor",
+    "brandId": "acer",
+    "name": "Acer Nitro VG240Y M3 24\" 1080p 180Hz IPS",
+    "series": "Nitro",
+    "mpns": ["UMQV0SI301"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.acer.com/in-en/monitors/gaming/nitro-vg0",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 23.8,
+      "resolution": "1080p",
+      "refresh_hz": 180,
+      "panel": "ips",
+      "max_w": 30,
+      "typical_w": 22,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-msi-g244f-e2",
+    "shortId": 144,
+    "category": "monitor",
+    "brandId": "msi",
+    "name": "MSI G244F E2 24\" 1080p 180Hz Rapid IPS",
+    "series": "G Series",
+    "mpns": ["G244FE2"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Monitor/G244F-E2/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 23.8,
+      "resolution": "1080p",
+      "refresh_hz": 180,
+      "panel": "ips",
+      "max_w": 30,
+      "typical_w": 21,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-gigabyte-m27q-rev2",
+    "shortId": 145,
+    "category": "monitor",
+    "brandId": "gigabyte",
+    "name": "Gigabyte M27Q (Rev 2.0) 27\" 1440p 170Hz IPS",
+    "series": "M Series",
+    "mpns": ["M27QREV2"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Monitor/M27Q-rev-20/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 27,
+      "resolution": "1440p",
+      "refresh_hz": 170,
+      "panel": "ips",
+      "max_w": 58,
+      "typical_w": 36,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-lg-27gr75q",
+    "shortId": 146,
+    "category": "monitor",
+    "brandId": "lg",
+    "name": "LG UltraGear 27GR75Q 27\" 1440p 165Hz IPS",
+    "series": "UltraGear",
+    "mpns": ["27GR75QB"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.lg.com/in/monitors/gaming/27gr75q-b/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 27,
+      "resolution": "1440p",
+      "refresh_hz": 165,
+      "panel": "ips",
+      "max_w": 48,
+      "typical_w": 32,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-acer-xv272u-v3",
+    "shortId": 147,
+    "category": "monitor",
+    "brandId": "acer",
+    "name": "Acer Nitro XV272U V3 27\" 1440p 180Hz IPS",
+    "series": "Nitro",
+    "mpns": ["UMHX2SI301"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.acer.com/in-en/monitors/gaming/nitro-xv2",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 27,
+      "resolution": "1440p",
+      "refresh_hz": 180,
+      "panel": "ips",
+      "max_w": 45,
+      "typical_w": 30,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-dell-u2724d",
+    "shortId": 148,
+    "category": "monitor",
+    "brandId": "dell",
+    "name": "Dell UltraSharp U2724D 27\" 1440p 120Hz IPS Black",
+    "series": "UltraSharp",
+    "mpns": ["U2724D"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.dell.com/en-in/shop/dell-ultrasharp-27-monitor-u2724d/apd/210-bksf/monitors-monitor-accessories",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 27,
+      "resolution": "1440p",
+      "refresh_hz": 120,
+      "panel": "ips",
+      "max_w": 65,
+      "typical_w": 24,
+      "adaptive_sync": false
+    }
+  },
+  {
+    "id": "mon-lg-27up650",
+    "shortId": 149,
+    "category": "monitor",
+    "brandId": "lg",
+    "name": "LG 27UP650 27\" 4K 60Hz IPS HDR400",
+    "series": "UltraFine",
+    "mpns": ["27UP650W"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.lg.com/in/monitors/uhd-4k-5k/27up650-w/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 27,
+      "resolution": "4k",
+      "refresh_hz": 60,
+      "panel": "ips",
+      "max_w": 45,
+      "typical_w": 36,
+      "adaptive_sync": true
+    }
+  },
+  {
+    "id": "mon-gigabyte-m28u",
+    "shortId": 150,
+    "category": "monitor",
+    "brandId": "gigabyte",
+    "name": "Gigabyte M28U 28\" 4K 144Hz IPS",
+    "series": "M Series",
+    "mpns": ["M28U"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Monitor/M28U/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "size_in": 28,
+      "resolution": "4k",
+      "refresh_hz": 144,
+      "panel": "ips",
+      "max_w": 115,
+      "typical_w": 48,
+      "adaptive_sync": true
+    }
+  }
+]

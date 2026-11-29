@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RigCraft IN — Milestone M1 Completion Report</title>
+<style>
+  :root{--bg:#0b0d12;--surface:#121620;--surface-2:#181e2c;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;--accent:#38bdf8;--green:#34d399;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 24px 64px;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+  .container{max-width:1000px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px} h2{font-size:19px;margin:30px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  p,li{color:#cfd7e6}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase;background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Milestone M1 — Completion Report</h1>
+  <p><span class="badge">PASS · tag m1-done</span> · Verified by Test Thread on 29 Nov 2026.</p>
+
+  <h2>1. What Shipped</h2>
+  <ul>
+    <li><strong>10-Category Zod Spec Contracts (<code>@rig/schema</code>):</strong> Full typed schemas and primary-field coverage helpers in <code>packages/schema/src/specs.ts</code> covering <code>cpu</code>, <code>cpu_cooler</code>, <code>motherboard</code>, <code>memory</code>, <code>storage</code>, <code>gpu</code>, <code>case</code>, <code>psu</code>, <code>ups</code>, and <code>monitor</code>, plus CPU/GPU relative <code>perf</code> schemas.</li>
+    <li><strong>150-Part Curated Indian Catalog (<code>data/catalog/*.json</code>):</strong> 20 CPUs, 14 Coolers (9 air / 5 AIO), 20 Motherboards, 14 Memory kits, 12 Storage drives, 22 GPUs, 16 Cases, 14 PSUs, 8 UPS units, 10 Monitors, 37 Brands, append-only <code>ids.lock.json</code>, and <code>seed-prices.json</code>. Core 8 primary-field fill: <strong>99.1%</strong> (148 <code>sourced</code>, 2 deliberately <code>unverified</code> with null primary clearances, 0 <code>verified</code> pending H4).</li>
+    <li><strong>Validation, Seed &amp; Purge:</strong> Strict <code>pnpm data:validate</code> (enforcing Zod, unique IDs/shortIds/MPNs, append-only lock, provenance rules, ≥ 90% Core 8 fill, and all 10 named E2E scenario parts), idempotent 120-day change-point synthetic seed (<code>seed=2026</code>, <code>sha256=d58e8b1fdc9d</code>, 444 listings, 6,487 observations, 18,000 IST daily rollups), and <code>pnpm db:purge-seed</code> leaving 0 seed rows while preserving live scraped listings.</li>
+  </ul>
+
+  <h2>2. Verification Summary (Test Thread Verdict: PASS)</h2>
+  <ul>
+    <li><code>pnpm data:validate</code>: PASS (150 parts, 37 brands, 6 retailers, 99.1% Core 8 fill, all 10 scenario parts verified).</li>
+    <li>Double-seed idempotency: PASS (identical counts &amp; <code>sha256=d58e8b1fdc9d</code> across consecutive runs and after purge + restore).</li>
+    <li><code>pnpm db:purge-seed</code>: PASS (0 remaining <code>source='seed'</code> rows verified via <code>psql</code>; curated <code>parts</code>/<code>brands</code>/<code>retailers</code> intact).</li>
+    <li><code>pnpm db:size</code>: 14–17 MB (&lt; 50 MB CI cap).</li>
+    <li><code>pnpm verify</code>: PASS — Biome 75 files (0 issues), <code>calm-check</code> (0 violations), <code>typecheck</code> clean, Vitest 17/17 passed (<code>ratchet</code>: <code>@rig/db:4</code>, <code>@rig/schema:13</code>), Next.js build clean, Playwright E2E 15/15 passed.</li>
+  </ul>
+</div>
+</body>
+</html>

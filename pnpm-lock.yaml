@@ -11,12 +11,21 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.9
         version: 2.6.9
+      '@rig/db':
+        specifier: workspace:*
+        version: link:packages/db
+      '@rig/schema':
+        specifier: workspace:*
+        version: link:packages/schema
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
+      drizzle-orm:
+        specifier: 0.45.4
+        version: 0.45.4(@electric-sql/pglite@0.6.1)(@neondatabase/serverless@1.2.2)(@types/pg@8.23.1)(pg@8.23.1)
       fast-check:
         specifier: 4.11.0
         version: 4.11.0

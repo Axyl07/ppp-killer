@@ -1,0 +1,338 @@
+[
+  {
+    "id": "ssd-wd-sn580-500gb",
+    "shortId": 69,
+    "category": "storage",
+    "brandId": "wd",
+    "name": "WD Blue SN580 500GB NVMe Gen4",
+    "series": "Blue SN580",
+    "mpns": ["WDS500G3B0E"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.westerndigital.com/products/internal-drives/wd-blue-sn580-nvme-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 500,
+      "dram_cache": false,
+      "tbw": 300
+    }
+  },
+  {
+    "id": "ssd-wd-sn580-1tb",
+    "shortId": 70,
+    "category": "storage",
+    "brandId": "wd",
+    "name": "WD Blue SN580 1TB NVMe Gen4",
+    "series": "Blue SN580",
+    "mpns": ["WDS100T3B0E"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.westerndigital.com/products/internal-drives/wd-blue-sn580-nvme-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": false,
+      "tbw": 600
+    }
+  },
+  {
+    "id": "ssd-wd-sn770-1tb",
+    "shortId": 71,
+    "category": "storage",
+    "brandId": "wd",
+    "name": "WD Black SN770 1TB NVMe Gen4",
+    "series": "Black SN770",
+    "mpns": ["WDS100T3X0E"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.westerndigital.com/products/internal-drives/wd-black-sn770-nvme-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": false,
+      "tbw": 600
+    }
+  },
+  {
+    "id": "ssd-wd-sn850x-2tb",
+    "shortId": 72,
+    "category": "storage",
+    "brandId": "wd",
+    "name": "WD Black SN850X 2TB NVMe Gen4",
+    "series": "Black SN850X",
+    "mpns": ["WDS200T2X0E"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.westerndigital.com/products/internal-drives/wd-black-sn850x-nvme-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "dram_cache": true,
+      "tbw": 1200
+    }
+  },
+  {
+    "id": "ssd-kingston-nv3-1tb",
+    "shortId": 73,
+    "category": "storage",
+    "brandId": "kingston",
+    "name": "Kingston NV3 1TB NVMe Gen4",
+    "series": "NV3",
+    "mpns": ["SNV3S1000G"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": false,
+      "tbw": 320
+    }
+  },
+  {
+    "id": "ssd-kingston-kc3000-1tb",
+    "shortId": 74,
+    "category": "storage",
+    "brandId": "kingston",
+    "name": "Kingston KC3000 1TB NVMe Gen4",
+    "series": "KC3000",
+    "mpns": ["SKC3000S1024G"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.kingston.com/en/ssd/kc3000-nvme-m2-solid-state-drive",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": true,
+      "tbw": 800
+    }
+  },
+  {
+    "id": "ssd-kingston-kc3000-2tb",
+    "shortId": 75,
+    "category": "storage",
+    "brandId": "kingston",
+    "name": "Kingston KC3000 2TB NVMe Gen4",
+    "series": "KC3000",
+    "mpns": ["SKC3000D2048G"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.kingston.com/en/ssd/kc3000-nvme-m2-solid-state-drive",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "dram_cache": true,
+      "tbw": 1600
+    }
+  },
+  {
+    "id": "ssd-crucial-p3-plus-1tb",
+    "shortId": 76,
+    "category": "storage",
+    "brandId": "crucial",
+    "name": "Crucial P3 Plus 1TB NVMe Gen4",
+    "series": "P3 Plus",
+    "mpns": ["CT1000P3PSSD8"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.crucial.in/ssd/p3-plus/ct1000p3pssd8",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": false,
+      "tbw": 220
+    }
+  },
+  {
+    "id": "ssd-samsung-990-pro-2tb",
+    "shortId": 77,
+    "category": "storage",
+    "brandId": "samsung",
+    "name": "Samsung 990 PRO 2TB NVMe Gen4",
+    "series": "990 PRO",
+    "mpns": ["MZVP2T0BW"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.samsung.com/in/memory-storage/nvme-ssd/990-pro-2tb-nvme-pcie-gen-4-mz-v9p2t0bw/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "dram_cache": true,
+      "tbw": 1200
+    }
+  },
+  {
+    "id": "ssd-crucial-t700-2tb",
+    "shortId": 78,
+    "category": "storage",
+    "brandId": "crucial",
+    "name": "Crucial T700 2TB NVMe Gen5",
+    "series": "T700",
+    "mpns": ["CT2000T700SSD3"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.crucial.in/ssd/t700/ct2000t700ssd3",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 5,
+      "capacity_gb": 2000,
+      "dram_cache": true,
+      "tbw": 1200
+    }
+  },
+  {
+    "id": "ssd-crucial-mx500-1tb",
+    "shortId": 79,
+    "category": "storage",
+    "brandId": "crucial",
+    "name": "Crucial MX500 1TB 2.5-inch SATA SSD",
+    "series": "MX500",
+    "mpns": ["CT1000MX500SSD1"],
+    "releaseYear": 2018,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.crucial.in/ssd/mx500/ct1000mx500ssd1",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "sata",
+      "form_factor": "2_5",
+      "pcie_gen": null,
+      "capacity_gb": 1000,
+      "dram_cache": true,
+      "tbw": 360
+    }
+  },
+  {
+    "id": "hdd-seagate-barracuda-2tb",
+    "shortId": 80,
+    "category": "storage",
+    "brandId": "seagate",
+    "name": "Seagate Barracuda 2TB 3.5-inch SATA HDD",
+    "series": "Barracuda",
+    "mpns": ["ST2000DM008"],
+    "releaseYear": 2019,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.seagate.com/in/en/products/hard-drives/barracuda-hard-drive/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "sata",
+      "form_factor": "3_5",
+      "pcie_gen": null,
+      "capacity_gb": 2000,
+      "dram_cache": false,
+      "tbw": null
+    }
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "amd",
+    "name": "AMD"
+  },
+  {
+    "id": "intel",
+    "name": "Intel"
+  },
+  {
+    "id": "msi",
+    "name": "MSI"
+  },
+  {
+    "id": "asus",
+    "name": "ASUS"
+  },
+  {
+    "id": "gigabyte",
+    "name": "Gigabyte"
+  },
+  {
+    "id": "asrock",
+    "name": "ASRock"
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair"
+  },
+  {
+    "id": "gskill",
+    "name": "G.Skill"
+  },
+  {
+    "id": "crucial",
+    "name": "Crucial"
+  },
+  {
+    "id": "kingston",
+    "name": "Kingston"
+  },
+  {
+    "id": "adata",
+    "name": "ADATA XPG"
+  },
+  {
+    "id": "wd",
+    "name": "Western Digital"
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung"
+  },
+  {
+    "id": "seagate",
+    "name": "Seagate"
+  },
+  {
+    "id": "zotac",
+    "name": "ZOTAC"
+  },
+  {
+    "id": "sapphire",
+    "name": "Sapphire"
+  },
+  {
+    "id": "inno3d",
+    "name": "Inno3D"
+  },
+  {
+    "id": "deepcool",
+    "name": "DeepCool"
+  },
+  {
+    "id": "lianli",
+    "name": "Lian Li"
+  },
+  {
+    "id": "nzxt",
+    "name": "NZXT"
+  },
+  {
+    "id": "coolermaster",
+    "name": "Cooler Master"
+  },
+  {
+    "id": "fractal",
+    "name": "Fractal Design"
+  },
+  {
+    "id": "antec",
+    "name": "Antec"
+  },
+  {
+    "id": "montech",
+    "name": "Montech"
+  },
+  {
+    "id": "antesports",
+    "name": "Ant Esports"
+  },
+  {
+    "id": "seasonic",
+    "name": "Seasonic"
+  },
+  {
+    "id": "noctua",
+    "name": "Noctua"
+  },
+  {
+    "id": "arctic",
+    "name": "ARCTIC"
+  },
+  {
+    "id": "thermalright",
+    "name": "Thermalright"
+  },
+  {
+    "id": "apc",
+    "name": "APC"
+  },
+  {
+    "id": "microtek",
+    "name": "Microtek"
+  },
+  {
+    "id": "cyberpower",
+    "name": "CyberPower"
+  },
+  {
+    "id": "lg",
+    "name": "LG"
+  },
+  {
+    "id": "acer",
+    "name": "Acer"
+  },
+  {
+    "id": "benq",
+    "name": "BenQ"
+  },
+  {
+    "id": "dell",
+    "name": "Dell"
+  },
+  {
+    "id": "viewsonic",
+    "name": "ViewSonic"
+  }
+]
