@@ -1,0 +1,37 @@
+{
+  "name": "Intel LGA1700 CPU on AM5 DDR5 board with DDR4 RAM",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-ripjaws-16g-2x8-ddr4-3200",
+          "qty": 1
+        }
+      ],
+      "storage": [],
+      "monitor": [],
+      "cpu": "cpu-intel-i5-14400f",
+      "cpu_cooler": "cooler-deepcool-ak400",
+      "motherboard": "mobo-msi-pro-b650m-a-wifi",
+      "gpu": "gpu-zotac-rtx-4060-twin-edge-8g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-msi-mag-a650bn"
+    }
+  },
+  "expectedStatus": "errors",
+  "expectedIssues": [
+    {
+      "ruleId": "C01",
+      "severity": "error"
+    },
+    {
+      "ruleId": "M01",
+      "severity": "error"
+    },
+    {
+      "ruleId": "P04",
+      "severity": "warning"
+    }
+  ]
+}

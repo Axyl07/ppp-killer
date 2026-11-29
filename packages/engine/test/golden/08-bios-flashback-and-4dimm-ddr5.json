@@ -1,0 +1,42 @@
+{
+  "name": "Ryzen 9 9900X on B650M with 4x16GB DDR5-6000 triggers BIOS & 4-stick warnings",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-flare-32g-2x16-ddr5-6000-cl30",
+          "qty": 2
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-kingston-kc3000-2tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r9-9900x",
+      "cpu_cooler": "cooler-thermalright-ps120-se",
+      "motherboard": "mobo-msi-b650m-gaming-plus-wifi",
+      "gpu": "gpu-msi-rtx-5070-ventus-2x-oc-12g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-deepcool-pn750m"
+    }
+  },
+  "expectedStatus": "warnings",
+  "expectedIssues": [
+    {
+      "ruleId": "C02",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "M04",
+      "severity": "info"
+    },
+    {
+      "ruleId": "M05",
+      "severity": "warning"
+    }
+  ]
+}

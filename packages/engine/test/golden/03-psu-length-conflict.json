@@ -1,0 +1,38 @@
+{
+  "name": "180mm Corsair HX1000i exceeds 160mm Antec NX292 PSU limit",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-flare-32g-2x16-ddr5-6000-cl30",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-wd-sn580-1tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r5-7600",
+      "cpu_cooler": "cooler-deepcool-ag400",
+      "motherboard": "mobo-msi-b650-gaming-plus-wifi",
+      "gpu": "gpu-msi-rtx-5070-ventus-2x-oc-12g",
+      "case": "case-antec-nx292",
+      "psu": "psu-corsair-hx1000i-atx31"
+    }
+  },
+  "expectedStatus": "errors",
+  "expectedIssues": [
+    {
+      "ruleId": "M04",
+      "severity": "info"
+    },
+    {
+      "ruleId": "F03",
+      "severity": "error"
+    }
+  ]
+}

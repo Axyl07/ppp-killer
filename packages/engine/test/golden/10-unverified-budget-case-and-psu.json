@@ -1,0 +1,41 @@
+{
+  "name": "Unverified Ant Esports case & PSU emit tri-state unverified verdicts instead of silent pass",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-ripjaws-16g-2x8-ddr4-3200",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-wd-sn580-1tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r5-5600",
+      "motherboard": "mobo-msi-b550m-pro-vdh-wifi",
+      "gpu": "gpu-zotac-rtx-4060-twin-edge-8g",
+      "case": "case-ant-esports-ice-100-tg",
+      "psu": "psu-ant-esports-vs500l"
+    }
+  },
+  "expectedStatus": "warnings",
+  "expectedIssues": [
+    {
+      "ruleId": "F03",
+      "severity": "unverified"
+    },
+    {
+      "ruleId": "G01",
+      "severity": "unverified"
+    },
+    {
+      "ruleId": "P03",
+      "severity": "unverified"
+    }
+  ]
+}

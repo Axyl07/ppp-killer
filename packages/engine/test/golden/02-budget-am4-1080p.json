@@ -1,0 +1,28 @@
+{
+  "name": "Clean budget AM4 1080p build (Ryzen 5 5600 + RX 6600)",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-ripjaws-16g-2x8-ddr4-3200",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-kingston-nv3-1tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r5-5600",
+      "motherboard": "mobo-msi-b550m-pro-vdh-wifi",
+      "gpu": "gpu-sapphire-pulse-rx-6600-8g",
+      "case": "case-deepcool-cc560-v2",
+      "psu": "psu-msi-mag-a550bn"
+    }
+  },
+  "expectedStatus": "ok",
+  "expectedIssues": []
+}

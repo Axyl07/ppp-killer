@@ -1,0 +1,47 @@
+{
+  "name": "600VA/360W stepped-sine UPS overloaded by RTX 5070 rig",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-flare-32g-2x16-ddr5-6000-cl30",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-wd-sn580-1tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r5-7600",
+      "cpu_cooler": "cooler-deepcool-ak400",
+      "motherboard": "mobo-msi-pro-b650m-a-wifi",
+      "gpu": "gpu-msi-rtx-5070-ventus-2x-oc-12g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-deepcool-pn750m",
+      "ups": "ups-apc-bx600c-in"
+    }
+  },
+  "expectedStatus": "errors",
+  "expectedIssues": [
+    {
+      "ruleId": "M04",
+      "severity": "info"
+    },
+    {
+      "ruleId": "U01",
+      "severity": "error"
+    },
+    {
+      "ruleId": "U03",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "U04",
+      "severity": "info"
+    }
+  ]
+}

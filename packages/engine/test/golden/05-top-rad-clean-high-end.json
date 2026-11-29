@@ -1,0 +1,35 @@
+{
+  "name": "Lian Li Lancool 216 mounts 360mm AIO on top leaving full clearance for RTX 5080",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-flare-32g-2x16-ddr5-6000-cl30",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-wd-sn850x-2tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r7-9800x3d",
+      "cpu_cooler": "cooler-arctic-lf3-360",
+      "motherboard": "mobo-msi-mag-b850-tomahawk-wifi",
+      "gpu": "gpu-asus-tuf-rtx-5080-oc-16g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-msi-mag-a850gl-pcie5"
+    }
+  },
+  "expectedStatus": "ok",
+  "expectedRadiatorPlacement": "top",
+  "expectedIssues": [
+    {
+      "ruleId": "M04",
+      "severity": "info"
+    }
+  ]
+}

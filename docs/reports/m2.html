@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RigCraft IN — Milestone M2 Completion Report</title>
+<style>
+  :root{--bg:#0b0d12;--surface:#121620;--surface-2:#181e2c;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;--accent:#38bdf8;--green:#34d399;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 24px 64px;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+  .container{max-width:1000px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 8px} h2{font-size:19px;margin:30px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  p,li{color:#cfd7e6}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:4px;color:#7dd3fc}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase;background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Milestone M2 — Completion Report</h1>
+  <p><span class="badge">PASS · tag m2-done</span> · Verified by Test Thread on 29 Nov 2026.</p>
+
+  <h2>1. What Shipped (<code>@rig/engine</code>)</h2>
+  <ul>
+    <li><strong>Full Rule Catalog (§9):</strong> Pure TypeScript rule modules covering <code>C01–C03</code> (socket, BIOS flashback/out-of-box, missing iGPU), <code>M01–M06</code> (DDR4/DDR5, DIMM slots, max GB, XMP/EXPO, 4-stick DDR5, mixed kits), <code>F01–F04</code> (mobo/PSU form factors, exact PSU length in mm + HDD cage conflicts + tight margin), <code>K01–K05/K08/K09</code> + <code>G01–G04</code> (cooler socket/height/RAM/radiator placement solver <code>top → front → side → rear</code> + front-rad GPU length reduction + slot thickness/height), <code>P01–P05</code> (peak wattage, 20% headroom warning, 12V-2x6 native vs adapter vs 8-pin, EPS, ATX 2.x transients), <code>S01–S05</code> (M.2 count/length, M.2↔SATA lane sharing, drive bays, PCIe gen), and <code>U01–U05</code> (AC wall draw, UPS overload/headroom, Active-PFC stepped-sine risk, runtime range, outlet count).</li>
+    <li><strong>Tri-State &amp; Candidate Filtering:</strong> Primary rules emit <code>unverified</code> on missing specs; slot-scoped <code>checkCandidate</code> and <code>filterCompatibleParts</code> preserve order and evaluate 500 candidates in &lt; 10 ms median; Fix constraint serialization ready for M3 picker deep-links.</li>
+    <li><strong>§10 Power &amp; UPS Model:</strong> Hand-computed fixture-pinned equations for <code>dcPeakW</code>, <code>recommendedPsuW</code>, efficiency-adjusted <code>acPeakW</code>, <code>fallbackVA</code>, pure-sine UPS recommendations, and runtime ranges.</li>
+  </ul>
+
+  <h2>2. Verification Summary (Test Thread Verdict: PASS)</h2>
+  <ul>
+    <li><strong>Test count &amp; ratchet:</strong> 136/136 passed (<code>@rig/engine</code>: <strong>119 tests</strong> ≥ 100 bar; <code>@rig/schema</code>: 13; <code>@rig/db</code>: 4; 0 skipped).</li>
+    <li><strong>Coverage:</strong> <code>packages/engine/src</code> <strong>98.90% lines / 93.84% branches / 100% funcs</strong>; <code>packages/engine/src/rules</code> <strong>99.33% lines / 92.59% branches / 100% funcs</strong> (bar: ≥ 95% / ≥ 90%).</li>
+    <li><strong>Golden builds, property &amp; purity:</strong> 12/12 golden rigs matched exact <code>{ruleId, severity}</code> sets; <code>fast-check</code> soundness passed (40 runs, seed 2026); 500-candidate perf &lt; 10 ms median; pure import-boundary test passed (0 DB/Next/React/DOM coupling).</li>
+    <li><strong>Full pipeline:</strong> <code>pnpm verify</code> green across all 4 packages (Biome 107 files, 0 errors/warnings; E2E 15/15 passed).</li>
+  </ul>
+</div>
+</body>
+</html>

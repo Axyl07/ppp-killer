@@ -1,0 +1,42 @@
+{
+  "name": "RTX 5070 on ATX 2.x 650W PSU (adapter info) + ASUS TUF B550 M.2 SATA sharing info",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-gskill-ripjaws-32g-2x16-ddr4-3200",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-wd-sn580-1tb",
+          "qty": 2
+        },
+        {
+          "id": "ssd-crucial-mx500-1tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-amd-r7-5700x",
+      "cpu_cooler": "cooler-deepcool-ag400",
+      "motherboard": "mobo-asus-tuf-b550-plus-wifi-ii",
+      "gpu": "gpu-msi-rtx-5070-ventus-2x-oc-12g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-msi-mag-a650bn"
+    }
+  },
+  "expectedStatus": "ok",
+  "expectedIssues": [
+    {
+      "ruleId": "P03",
+      "severity": "info"
+    },
+    {
+      "ruleId": "S03",
+      "severity": "info"
+    }
+  ]
+}

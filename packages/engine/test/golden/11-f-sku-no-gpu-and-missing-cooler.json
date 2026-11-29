@@ -1,0 +1,36 @@
+{
+  "name": "i5-14600KF with no GPU and no cooler triggers C03 and K09 warnings",
+  "build": {
+    "v": 1,
+    "items": {
+      "memory": [
+        {
+          "id": "ram-crucial-16g-1x16-ddr5-5600",
+          "qty": 1
+        }
+      ],
+      "storage": [
+        {
+          "id": "ssd-wd-sn580-1tb",
+          "qty": 1
+        }
+      ],
+      "monitor": [],
+      "cpu": "cpu-intel-i5-14600kf",
+      "motherboard": "mobo-gigabyte-b760m-ds3h-ax-ddr5",
+      "case": "case-deepcool-ch370",
+      "psu": "psu-msi-mag-a650bn"
+    }
+  },
+  "expectedStatus": "warnings",
+  "expectedIssues": [
+    {
+      "ruleId": "C03",
+      "severity": "warning"
+    },
+    {
+      "ruleId": "K09",
+      "severity": "warning"
+    }
+  ]
+}
