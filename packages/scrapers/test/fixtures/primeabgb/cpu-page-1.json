@@ -1,0 +1,74 @@
+[
+  {
+    "id": 90101,
+    "name": "AMD Ryzen 5 7600 Desktop Processor (6 Cores, 12 Threads, AM5)",
+    "sku": "100-100001015BOX",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-5-7600-processor/",
+    "is_in_stock": true,
+    "prices": { "price": "18299", "regular_price": "22499", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90102,
+    "name": "AMD Ryzen 5 7600X Desktop Processor AM5",
+    "sku": "100-100000593WOF",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-5-7600x-processor/",
+    "is_in_stock": true,
+    "prices": { "price": "19499", "regular_price": "24999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90103,
+    "name": "AMD Ryzen 7 7800X3D Gaming Processor AM5",
+    "sku": "100-100000910WOF",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-7-7800x3d/",
+    "is_in_stock": true,
+    "prices": { "price": "38999", "regular_price": "44999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90104,
+    "name": "AMD Ryzen 7 9800X3D Gaming Processor AM5",
+    "sku": "100-100001084WOF",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-7-9800x3d/",
+    "is_in_stock": false,
+    "prices": { "price": "48999", "regular_price": "52999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90105,
+    "name": "Intel Core i5-12400F 12th Gen Desktop Processor LGA1700",
+    "sku": "BX8071512400F",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/intel-core-i5-12400f/",
+    "is_in_stock": true,
+    "prices": { "price": "9699", "regular_price": "12499", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90106,
+    "name": "Intel Core i5-14600KF 14th Gen Unlocked Processor",
+    "sku": "BX8071514600KF",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/intel-core-i5-14600kf/",
+    "is_in_stock": true,
+    "prices": { "price": "24899", "regular_price": "28999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90107,
+    "name": "AMD Ryzen 5 5600 AM4 Desktop Processor",
+    "sku": "100-100000927BOX",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-5-5600/",
+    "is_in_stock": true,
+    "prices": { "price": "10499", "regular_price": "14999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90108,
+    "name": "AMD Ryzen 5 7600 + B650M Motherboard Combo Offer",
+    "sku": "COMBO-7600-B650",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/combo-7600-b650/",
+    "is_in_stock": true,
+    "prices": { "price": "29999", "regular_price": "34999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90109,
+    "name": "AMD Ryzen 9 9950X 16-Core AM5 Desktop Processor",
+    "sku": "100-100001277WOF",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/amd-ryzen-9-9950x/",
+    "is_in_stock": true,
+    "prices": { "price": "59499", "regular_price": "65999", "currency_minor_unit": 0 }
+  }
+]

@@ -2,6 +2,7 @@
   "minTests": {
     "@rig/schema": 13,
     "@rig/db": 4,
-    "@rig/engine": 119
+    "@rig/engine": 119,
+    "@rig/scrapers": 8
   }
 }

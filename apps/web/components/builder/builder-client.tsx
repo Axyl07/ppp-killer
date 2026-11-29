@@ -220,11 +220,12 @@ export function BuilderClient() {
     };
   }, [evaluation]);
 
-  const wattagePct = useMemo(() => {
+  const rawWattagePct = useMemo(() => {
     const denom = evaluation.power.psuWattageW ?? evaluation.power.recommendedPsuW;
     if (!denom || denom <= 0) return 0;
-    return Math.min(100, Math.round((evaluation.power.dcPeakW / denom) * 100));
+    return Math.round((evaluation.power.dcPeakW / denom) * 100);
   }, [evaluation.power]);
+  const wattageBarWidth = Math.min(100, rawWattagePct);
 
   const recommendedUpsText = useMemo(() => {
     const ups = evaluation.ups;
@@ -635,13 +636,13 @@ export function BuilderClient() {
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-elevated)]">
                 <div
                   className={`h-full ${
-                    wattagePct > 100
+                    rawWattagePct > 100
                       ? "bg-[var(--status-err)]"
-                      : wattagePct > 80
+                      : rawWattagePct > 80
                         ? "bg-[var(--status-warn)]"
                         : "bg-[var(--accent)]"
                   }`}
-                  style={{ width: `${wattagePct}%` }}
+                  style={{ width: `${wattageBarWidth}%` }}
                 />
               </div>
               {evaluation.power.dcPeakW > 0 && !evaluation.power.psuWattageW ? (

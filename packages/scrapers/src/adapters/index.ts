@@ -1,0 +1,12 @@
+import type { RetailerId, StoreAdapter } from "../types.ts";
+import { mdcomputersAdapter } from "./mdcomputers.ts";
+import { primeabgbAdapter } from "./primeabgb.ts";
+
+export const V1_ADAPTERS: readonly StoreAdapter[] = [primeabgbAdapter, mdcomputersAdapter];
+
+export function getAdapterById(id: RetailerId): StoreAdapter | undefined {
+  return V1_ADAPTERS.find((a) => a.id === id);
+}
+
+export { mdcomputersAdapter, parseMdcomputersPage, parseOpenCartPage } from "./mdcomputers.ts";
+export { parsePrimeabgbPage, primeabgbAdapter } from "./primeabgb.ts";

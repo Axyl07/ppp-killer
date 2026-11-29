@@ -13,6 +13,9 @@
     "test": "TZ=Asia/Kolkata vitest run --coverage",
     "test:unit": "TZ=Asia/Kolkata vitest run",
     "data:validate": "tsx scripts/data-validate.ts",
+    "match:eval": "pnpm --filter @rig/scrapers match:eval",
+    "match:review": "pnpm --filter @rig/scrapers match:review",
+    "scrape": "pnpm --filter @rig/scrapers scrape",
     "ratchet": "node scripts/test-ratchet.mjs",
     "build": "pnpm --filter @rig/web build",
     "bundle:check": "node scripts/bundle-check.mjs",
@@ -29,7 +32,7 @@
     "e2e:visual": "TZ=Asia/Kolkata APP_NOW=2026-11-01T12:00:00+05:30 DEMO_MODE=1 pnpm --filter @rig/web e2e:visual",
     "recon": "tsx scripts/recon.ts",
     "verify:fast": "pnpm lint && pnpm typecheck && pnpm test:unit",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate && pnpm ratchet && pnpm build && pnpm bundle:check && pnpm db:size && pnpm e2e"
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate && pnpm match:eval && pnpm ratchet && pnpm build && pnpm bundle:check && pnpm db:size && pnpm e2e"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getDb, retailers } from "@rig/db";
+import { getDb, retailers, scrapeRuns } from "@rig/db";
+import { desc } from "drizzle-orm";
 import { formatISTDateTime, getNow } from "@/lib/now";
 
 export const dynamic = "force-dynamic";
@@ -11,22 +12,57 @@ interface StoreStatusRow {
   platform: string;
   enabled: boolean;
   notes: string | null;
+  lastRun: {
+    status: string;
+    startedAt: Date;
+    listingsParsed: number;
+    listingsMatched: number;
+    error: string | null;
+  } | null;
 }
 
-async function loadRetailers(): Promise<{ rows: StoreStatusRow[]; source: "db" | "fallback" }> {
+const FRESH_HOURS = 36;
+
+async function loadRetailerStatus(): Promise<{
+  rows: StoreStatusRow[];
+  source: "db" | "fallback";
+}> {
   try {
     const db = getDb();
-    const dbRows = await db.select().from(retailers);
+    const [dbRows, runRows] = await Promise.all([
+      db.select().from(retailers),
+      db.select().from(scrapeRuns).orderBy(desc(scrapeRuns.startedAt)).limit(100),
+    ]);
+
     if (dbRows.length > 0) {
+      const latestByRetailer = new Map<string, (typeof runRows)[number]>();
+      for (const run of runRows) {
+        if (!latestByRetailer.has(run.retailerId)) {
+          latestByRetailer.set(run.retailerId, run);
+        }
+      }
+
       return {
         source: "db",
-        rows: dbRows.map((r) => ({
-          id: r.id,
-          name: r.name,
-          platform: r.platform,
-          enabled: r.enabled,
-          notes: r.notes,
-        })),
+        rows: dbRows.map((r) => {
+          const last = latestByRetailer.get(r.id);
+          return {
+            id: r.id,
+            name: r.name,
+            platform: r.platform,
+            enabled: r.enabled,
+            notes: r.notes,
+            lastRun: last
+              ? {
+                  status: last.status,
+                  startedAt: last.startedAt,
+                  listingsParsed: last.listingsParsed,
+                  listingsMatched: last.listingsMatched,
+                  error: last.error,
+                }
+              : null,
+          };
+        }),
       };
     }
   } catch {
@@ -49,13 +85,31 @@ async function loadRetailers(): Promise<{ rows: StoreStatusRow[]; source: "db" |
       platform: r.platform,
       enabled: r.enabled,
       notes: r.notes ?? null,
+      lastRun: null,
     })),
   };
 }
 
+function statusPillClass(status: string, isStale: boolean): string {
+  if (status === "ok" && !isStale) {
+    return "bg-[var(--status-ok-bg)] text-[var(--status-ok)]";
+  }
+  if (status === "ok" && isStale) {
+    return "bg-[var(--status-warn-bg)] text-[var(--status-warn)]";
+  }
+  if (status === "degraded" || status === "running") {
+    return "bg-[var(--status-warn-bg)] text-[var(--status-warn)]";
+  }
+  if (status === "blocked" || status === "failed") {
+    return "bg-[var(--status-err-bg)] text-[var(--status-err)]";
+  }
+  return "bg-[var(--surface-elevated)] text-[var(--muted)]";
+}
+
 export default async function StatusPage() {
-  const { rows, source } = await loadRetailers();
-  const checkedAt = formatISTDateTime(getNow());
+  const { rows, source } = await loadRetailerStatus();
+  const now = getNow();
+  const checkedAt = formatISTDateTime(now);
 
   return (
     <div className="space-y-6">
@@ -75,34 +129,66 @@ export default async function StatusPage() {
         aria-label="Retailer sync status"
         className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
       >
-        <div className="hidden grid-cols-[minmax(0,1.4fr)_120px_130px_minmax(0,1fr)] border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] sm:grid sm:gap-3">
+        <div className="hidden grid-cols-[minmax(0,1.2fr)_110px_130px_170px_minmax(0,1fr)] border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] sm:grid sm:gap-3">
           <span>Store</span>
           <span>Platform</span>
-          <span>v1 Status</span>
-          <span>Last Sync</span>
+          <span>Run Status</span>
+          <span>Last Sync (IST)</span>
+          <span>Coverage</span>
         </div>
         <div className="divide-y divide-[var(--border)]">
-          {rows.map((store) => (
-            <div
-              key={store.id}
-              className="grid grid-cols-1 gap-1.5 px-4 py-3 text-sm sm:grid-cols-[minmax(0,1.4fr)_120px_130px_minmax(0,1fr)] sm:items-center sm:gap-3"
-            >
-              <div className="font-medium text-[var(--text)]">{store.name}</div>
-              <div className="font-mono-spec text-xs text-[var(--muted)]">{store.platform}</div>
-              <div>
-                {store.enabled ? (
-                  <span className="inline-block whitespace-nowrap rounded bg-[var(--status-ok-bg)] px-2 py-0.5 font-mono-spec text-xs text-[var(--status-ok)]">
-                    Enabled (M4)
+          {rows.map((store) => {
+            const run = store.lastRun;
+            const ageHours = run ? (now.getTime() - run.startedAt.getTime()) / 3_600_000 : null;
+            const isStale = ageHours !== null && ageHours > FRESH_HOURS;
+            const matchPct =
+              run && run.listingsParsed > 0
+                ? Math.round((run.listingsMatched / run.listingsParsed) * 100)
+                : 0;
+
+            const statusLabel = run
+              ? run.status === "ok" && isStale
+                ? "stale"
+                : run.status
+              : store.enabled
+                ? "Enabled"
+                : "Deferred";
+
+            return (
+              <div
+                key={store.id}
+                data-testid={`status-row-${store.id}`}
+                className="grid grid-cols-1 gap-1.5 px-4 py-3 text-sm sm:grid-cols-[minmax(0,1.2fr)_110px_130px_170px_minmax(0,1fr)] sm:items-center sm:gap-3"
+              >
+                <div className="font-medium text-[var(--text)]">{store.name}</div>
+                <div className="font-mono-spec text-xs text-[var(--muted)]">{store.platform}</div>
+                <div>
+                  <span
+                    data-testid={`status-badge-${store.id}`}
+                    className={`inline-block whitespace-nowrap rounded px-2 py-0.5 font-mono-spec text-xs ${
+                      run
+                        ? statusPillClass(run.status, isStale)
+                        : store.enabled
+                          ? "bg-[var(--status-ok-bg)] text-[var(--status-ok)]"
+                          : "bg-[var(--surface-elevated)] text-[var(--muted)]"
+                    }`}
+                  >
+                    {statusLabel}
                   </span>
-                ) : (
-                  <span className="inline-block whitespace-nowrap rounded bg-[var(--surface-elevated)] px-2 py-0.5 font-mono-spec text-xs text-[var(--muted)]">
-                    Deferred
-                  </span>
-                )}
+                </div>
+                <div className="font-mono-spec text-xs text-[var(--muted)]">
+                  {run ? formatISTDateTime(run.startedAt) : "Pending initial run"}
+                </div>
+                <div className="font-mono-spec text-xs text-[var(--muted)] tabular-nums">
+                  {run
+                    ? `${run.listingsParsed} parsed · ${run.listingsMatched} matched (${matchPct}%)`
+                    : store.enabled
+                      ? "Scheduled daily (02:47 IST)"
+                      : "Deferred to M8"}
+                </div>
               </div>
-              <div className="font-mono-spec text-xs text-[var(--muted)]">Pending initial run</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

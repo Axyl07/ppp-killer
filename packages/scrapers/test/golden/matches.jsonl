@@ -1,0 +1,370 @@
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-1","category":"cpu","title":"AMD Ryzen 5 5500 Desktop Processor India","expectedPartId":"cpu-amd-r5-5500"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-2","category":"cpu","title":"AMD Ryzen 5 5500 (100100000457BOX) Boxed Processor","mpn":"100100000457BOX","expectedPartId":"cpu-amd-r5-5500"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-3","category":"cpu","title":"AMD Ryzen 5 5600 Desktop Processor India","expectedPartId":"cpu-amd-r5-5600"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-4","category":"cpu","title":"AMD Ryzen 5 5600 (100100000927BOX) Boxed Processor","mpn":"100100000927BOX","expectedPartId":"cpu-amd-r5-5600"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-5","category":"cpu","title":"AMD Ryzen 5 5600GT Desktop Processor India","expectedPartId":"cpu-amd-r5-5600gt"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-6","category":"cpu","title":"AMD Ryzen 5 5600GT (100100001488BOX) Boxed Processor","mpn":"100100001488BOX","expectedPartId":"cpu-amd-r5-5600gt"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-7","category":"cpu","title":"AMD Ryzen 7 5700X Desktop Processor India","expectedPartId":"cpu-amd-r7-5700x"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-8","category":"cpu","title":"AMD Ryzen 7 5700X (100100000926WOF) Boxed Processor","mpn":"100100000926WOF","expectedPartId":"cpu-amd-r7-5700x"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-9","category":"cpu","title":"AMD Ryzen 7 5700X3D Desktop Processor India","expectedPartId":"cpu-amd-r7-5700x3d"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-10","category":"cpu","title":"AMD Ryzen 7 5700X3D (100100001503WOF) Boxed Processor","mpn":"100100001503WOF","expectedPartId":"cpu-amd-r7-5700x3d"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-11","category":"cpu","title":"AMD Ryzen 5 7500F Desktop Processor India","expectedPartId":"cpu-amd-r5-7500f"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-12","category":"cpu","title":"AMD Ryzen 5 7500F (100100000597MPK) Boxed Processor","mpn":"100100000597MPK","expectedPartId":"cpu-amd-r5-7500f"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-13","category":"cpu","title":"AMD Ryzen 5 7600 Desktop Processor India","expectedPartId":"cpu-amd-r5-7600"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-14","category":"cpu","title":"AMD Ryzen 5 7600 (100100001015BOX) Boxed Processor","mpn":"100100001015BOX","expectedPartId":"cpu-amd-r5-7600"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-15","category":"cpu","title":"AMD Ryzen 5 7600X Desktop Processor India","expectedPartId":"cpu-amd-r5-7600x"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-16","category":"cpu","title":"AMD Ryzen 5 7600X (100100000593WOF) Boxed Processor","mpn":"100100000593WOF","expectedPartId":"cpu-amd-r5-7600x"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-17","category":"cpu","title":"AMD Ryzen 7 7700 Desktop Processor India","expectedPartId":"cpu-amd-r7-7700"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-18","category":"cpu","title":"AMD Ryzen 7 7700 (100100000592BOX) Boxed Processor","mpn":"100100000592BOX","expectedPartId":"cpu-amd-r7-7700"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-19","category":"cpu","title":"AMD Ryzen 7 7800X3D Desktop Processor India","expectedPartId":"cpu-amd-r7-7800x3d"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-20","category":"cpu","title":"AMD Ryzen 7 7800X3D (100100000910WOF) Boxed Processor","mpn":"100100000910WOF","expectedPartId":"cpu-amd-r7-7800x3d"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-21","category":"cpu","title":"AMD Ryzen 5 9600X Desktop Processor India","expectedPartId":"cpu-amd-r5-9600x"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-22","category":"cpu","title":"AMD Ryzen 5 9600X (100100001405WOF) Boxed Processor","mpn":"100100001405WOF","expectedPartId":"cpu-amd-r5-9600x"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-23","category":"cpu","title":"AMD Ryzen 7 9700X Desktop Processor India","expectedPartId":"cpu-amd-r7-9700x"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-24","category":"cpu","title":"AMD Ryzen 7 9700X (100100001404WOF) Boxed Processor","mpn":"100100001404WOF","expectedPartId":"cpu-amd-r7-9700x"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-25","category":"cpu","title":"AMD Ryzen 7 9800X3D Desktop Processor India","expectedPartId":"cpu-amd-r7-9800x3d"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-26","category":"cpu","title":"AMD Ryzen 7 9800X3D (100100001084WOF) Boxed Processor","mpn":"100100001084WOF","expectedPartId":"cpu-amd-r7-9800x3d"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-27","category":"cpu","title":"AMD Ryzen 9 9900X Desktop Processor India","expectedPartId":"cpu-amd-r9-9900x"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-28","category":"cpu","title":"AMD Ryzen 9 9900X (100100000662WOF) Boxed Processor","mpn":"100100000662WOF","expectedPartId":"cpu-amd-r9-9900x"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-29","category":"cpu","title":"AMD Ryzen 9 9950X Desktop Processor India","expectedPartId":"cpu-amd-r9-9950x"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-30","category":"cpu","title":"AMD Ryzen 9 9950X (100100001277WOF) Boxed Processor","mpn":"100100001277WOF","expectedPartId":"cpu-amd-r9-9950x"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-31","category":"cpu","title":"Intel Core i3-12100F Desktop Processor India","expectedPartId":"cpu-intel-i3-12100f"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-32","category":"cpu","title":"Intel Core i3-12100F (BX8071512100F) Boxed Processor","mpn":"BX8071512100F","expectedPartId":"cpu-intel-i3-12100f"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-33","category":"cpu","title":"Intel Core i5-12400F Desktop Processor India","expectedPartId":"cpu-intel-i5-12400f"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-34","category":"cpu","title":"Intel Core i5-12400F (BX8071512400F) Boxed Processor","mpn":"BX8071512400F","expectedPartId":"cpu-intel-i5-12400f"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-35","category":"cpu","title":"Intel Core i5-14400F Desktop Processor India","expectedPartId":"cpu-intel-i5-14400f"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-36","category":"cpu","title":"Intel Core i5-14400F (BX8071514400F) Boxed Processor","mpn":"BX8071514400F","expectedPartId":"cpu-intel-i5-14400f"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-37","category":"cpu","title":"Intel Core i5-14600KF Desktop Processor India","expectedPartId":"cpu-intel-i5-14600kf"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-38","category":"cpu","title":"Intel Core i5-14600KF (BX8071514600KF) Boxed Processor","mpn":"BX8071514600KF","expectedPartId":"cpu-intel-i5-14600kf"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-39","category":"cpu","title":"Intel Core Ultra 7 265K Desktop Processor India","expectedPartId":"cpu-intel-ultra-7-265k"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-40","category":"cpu","title":"Intel Core Ultra 7 265K (BX80768265K) Boxed Processor","mpn":"BX80768265K","expectedPartId":"cpu-intel-ultra-7-265k"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-41","category":"cpu_cooler","title":"DeepCool AG400 CPU Cooler","expectedPartId":"cooler-deepcool-ag400"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-42","category":"cpu_cooler","title":"DeepCool AG400 (RAG400BKNNMNG1) High Performance Cooler","mpn":"RAG400BKNNMNG1","expectedPartId":"cooler-deepcool-ag400"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-43","category":"cpu_cooler","title":"DeepCool AK400 CPU Cooler","expectedPartId":"cooler-deepcool-ak400"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-44","category":"cpu_cooler","title":"DeepCool AK400 (RAK400BKNNMNG1) High Performance Cooler","mpn":"RAK400BKNNMNG1","expectedPartId":"cooler-deepcool-ak400"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-45","category":"cpu_cooler","title":"DeepCool AG620 Dual Tower CPU Cooler","expectedPartId":"cooler-deepcool-ag620"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-46","category":"cpu_cooler","title":"DeepCool AG620 Dual Tower (RAG620BKNNMNG1) High Performance Cooler","mpn":"RAG620BKNNMNG1","expectedPartId":"cooler-deepcool-ag620"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-47","category":"cpu_cooler","title":"DeepCool AK620 Dual Tower CPU Cooler","expectedPartId":"cooler-deepcool-ak620"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-48","category":"cpu_cooler","title":"DeepCool AK620 Dual Tower (RAK620BKNNMTG) High Performance Cooler","mpn":"RAK620BKNNMTG","expectedPartId":"cooler-deepcool-ak620"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-49","category":"cpu_cooler","title":"Thermalright Peerless Assassin 120 SE CPU Cooler","expectedPartId":"cooler-thermalright-pa120-se"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-50","category":"cpu_cooler","title":"Thermalright Peerless Assassin 120 SE (PA120SE) High Performance Cooler","mpn":"PA120SE","expectedPartId":"cooler-thermalright-pa120-se"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-51","category":"cpu_cooler","title":"Thermalright Phantom Spirit 120 SE CPU Cooler","expectedPartId":"cooler-thermalright-ps120-se"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-52","category":"cpu_cooler","title":"Thermalright Phantom Spirit 120 SE (PS120SE) High Performance Cooler","mpn":"PS120SE","expectedPartId":"cooler-thermalright-ps120-se"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-53","category":"cpu_cooler","title":"Cooler Master Hyper 212 Halo Black CPU Cooler","expectedPartId":"cooler-cm-hyper-212-halo"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-54","category":"cpu_cooler","title":"Cooler Master Hyper 212 Halo Black (RR212S20PKR1) High Performance Cooler","mpn":"RR212S20PKR1","expectedPartId":"cooler-cm-hyper-212-halo"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-55","category":"cpu_cooler","title":"Noctua NH-D15 chromax.black CPU Cooler","expectedPartId":"cooler-noctua-nh-d15"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-56","category":"cpu_cooler","title":"Noctua NH-D15 chromax.black (NHD15CHBK) High Performance Cooler","mpn":"NHD15CHBK","expectedPartId":"cooler-noctua-nh-d15"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-57","category":"cpu_cooler","title":"Noctua NH-L9a-AM5 Low Profile CPU Cooler","expectedPartId":"cooler-noctua-nh-l9a-am5"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-58","category":"cpu_cooler","title":"Noctua NH-L9a-AM5 Low Profile (NHL9AAM5) High Performance Cooler","mpn":"NHL9AAM5","expectedPartId":"cooler-noctua-nh-l9a-am5"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-59","category":"cpu_cooler","title":"DeepCool LE520 240mm AIO CPU Cooler","expectedPartId":"cooler-deepcool-le520-240"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-60","category":"cpu_cooler","title":"DeepCool LE520 240mm AIO (RLE520BKAMNNG1) High Performance Cooler","mpn":"RLE520BKAMNNG1","expectedPartId":"cooler-deepcool-le520-240"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-61","category":"cpu_cooler","title":"DeepCool LS720 SE 360mm AIO CPU Cooler","expectedPartId":"cooler-deepcool-ls720-se-360"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-62","category":"cpu_cooler","title":"DeepCool LS720 SE 360mm AIO (RLS720BKAMMMG1) High Performance Cooler","mpn":"RLS720BKAMMMG1","expectedPartId":"cooler-deepcool-ls720-se-360"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-63","category":"cpu_cooler","title":"ARCTIC Liquid Freezer III 240 CPU Cooler","expectedPartId":"cooler-arctic-lf3-240"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-64","category":"cpu_cooler","title":"ARCTIC Liquid Freezer III 240 (ACFRE00134A) High Performance Cooler","mpn":"ACFRE00134A","expectedPartId":"cooler-arctic-lf3-240"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-65","category":"cpu_cooler","title":"ARCTIC Liquid Freezer III 360 CPU Cooler","expectedPartId":"cooler-arctic-lf3-360"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-66","category":"cpu_cooler","title":"ARCTIC Liquid Freezer III 360 (ACFRE00136A) High Performance Cooler","mpn":"ACFRE00136A","expectedPartId":"cooler-arctic-lf3-360"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-67","category":"cpu_cooler","title":"Corsair Nautilus 280 RS AIO CPU Cooler","expectedPartId":"cooler-corsair-nautilus-280"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-68","category":"cpu_cooler","title":"Corsair Nautilus 280 RS AIO (CW9060089WW) High Performance Cooler","mpn":"CW9060089WW","expectedPartId":"cooler-corsair-nautilus-280"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-69","category":"motherboard","title":"MSI B450M-A PRO MAX II Motherboard","expectedPartId":"mobo-msi-b450m-a-pro-max-ii"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-70","category":"motherboard","title":"MSI B450M-A PRO MAX II (7C52019R) Gaming Motherboard India","mpn":"7C52019R","expectedPartId":"mobo-msi-b450m-a-pro-max-ii"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-71","category":"motherboard","title":"Gigabyte B550M DS3H Motherboard","expectedPartId":"mobo-gigabyte-b550m-ds3h"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-72","category":"motherboard","title":"Gigabyte B550M DS3H (B550MDS3H) Gaming Motherboard India","mpn":"B550MDS3H","expectedPartId":"mobo-gigabyte-b550m-ds3h"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-73","category":"motherboard","title":"MSI B550M PRO-VDH WiFi Motherboard","expectedPartId":"mobo-msi-b550m-pro-vdh-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-74","category":"motherboard","title":"MSI B550M PRO-VDH WiFi (7C95001R) Gaming Motherboard India","mpn":"7C95001R","expectedPartId":"mobo-msi-b550m-pro-vdh-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-75","category":"motherboard","title":"ASUS TUF Gaming B550-PLUS WiFi II Motherboard","expectedPartId":"mobo-asus-tuf-b550-plus-wifi-ii"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-76","category":"motherboard","title":"ASUS TUF Gaming B550-PLUS WiFi II (90MB19U0M0IAY0) Gaming Motherboard India","mpn":"90MB19U0M0IAY0","expectedPartId":"mobo-asus-tuf-b550-plus-wifi-ii"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-77","category":"motherboard","title":"MSI PRO B650M-B Motherboard","expectedPartId":"mobo-msi-pro-b650m-b"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-78","category":"motherboard","title":"MSI PRO B650M-B (7E28001R) Gaming Motherboard India","mpn":"7E28001R","expectedPartId":"mobo-msi-pro-b650m-b"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-79","category":"motherboard","title":"MSI PRO B650M-A WiFi Motherboard","expectedPartId":"mobo-msi-pro-b650m-a-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-80","category":"motherboard","title":"MSI PRO B650M-A WiFi (7D77001R) Gaming Motherboard India","mpn":"7D77001R","expectedPartId":"mobo-msi-pro-b650m-a-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-81","category":"motherboard","title":"MSI B650M Gaming Plus WiFi Motherboard","expectedPartId":"mobo-msi-b650m-gaming-plus-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-82","category":"motherboard","title":"MSI B650M Gaming Plus WiFi (7E24001R) Gaming Motherboard India","mpn":"7E24001R","expectedPartId":"mobo-msi-b650m-gaming-plus-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-83","category":"motherboard","title":"Gigabyte B650M Gaming X AX Motherboard","expectedPartId":"mobo-gigabyte-b650m-gaming-x-ax"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-84","category":"motherboard","title":"Gigabyte B650M Gaming X AX (B650MGAMINGXAX) Gaming Motherboard India","mpn":"B650MGAMINGXAX","expectedPartId":"mobo-gigabyte-b650m-gaming-x-ax"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-85","category":"motherboard","title":"ASRock B650M-HDV/M.2 Motherboard","expectedPartId":"mobo-asrock-b650m-hdv-m2"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-86","category":"motherboard","title":"ASRock B650M-HDV/M.2 (90MXBLA0A0UAYZ) Gaming Motherboard India","mpn":"90MXBLA0A0UAYZ","expectedPartId":"mobo-asrock-b650m-hdv-m2"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-87","category":"motherboard","title":"MSI B650 Gaming Plus WiFi Motherboard","expectedPartId":"mobo-msi-b650-gaming-plus-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-88","category":"motherboard","title":"MSI B650 Gaming Plus WiFi (7E26001R) Gaming Motherboard India","mpn":"7E26001R","expectedPartId":"mobo-msi-b650-gaming-plus-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-89","category":"motherboard","title":"Gigabyte B650 Eagle AX Motherboard","expectedPartId":"mobo-gigabyte-b650-eagle-ax"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-90","category":"motherboard","title":"Gigabyte B650 Eagle AX (B650EAGLEAX) Gaming Motherboard India","mpn":"B650EAGLEAX","expectedPartId":"mobo-gigabyte-b650-eagle-ax"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-91","category":"motherboard","title":"ASUS TUF Gaming B650-PLUS WiFi Motherboard","expectedPartId":"mobo-asus-tuf-b650-plus-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-92","category":"motherboard","title":"ASUS TUF Gaming B650-PLUS WiFi (90MB1BY0M0IAY0) Gaming Motherboard India","mpn":"90MB1BY0M0IAY0","expectedPartId":"mobo-asus-tuf-b650-plus-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-93","category":"motherboard","title":"MSI MAG B850 Tomahawk MAX WiFi Motherboard","expectedPartId":"mobo-msi-mag-b850-tomahawk-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-94","category":"motherboard","title":"MSI MAG B850 Tomahawk MAX WiFi (7E62001R) Gaming Motherboard India","mpn":"7E62001R","expectedPartId":"mobo-msi-mag-b850-tomahawk-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-95","category":"motherboard","title":"Gigabyte X870 AORUS Elite WiFi7 Motherboard","expectedPartId":"mobo-gigabyte-x870-aorus-elite-wifi7"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-96","category":"motherboard","title":"Gigabyte X870 AORUS Elite WiFi7 (X870AORUSELITEWF7) Gaming Motherboard India","mpn":"X870AORUSELITEWF7","expectedPartId":"mobo-gigabyte-x870-aorus-elite-wifi7"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-97","category":"motherboard","title":"ASRock B650I Lightning WiFi Motherboard","expectedPartId":"mobo-asrock-b650i-lightning-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-98","category":"motherboard","title":"ASRock B650I Lightning WiFi (90MXBM70A0UAYZ) Gaming Motherboard India","mpn":"90MXBM70A0UAYZ","expectedPartId":"mobo-asrock-b650i-lightning-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-99","category":"motherboard","title":"MSI PRO H610M-E DDR4 Motherboard","expectedPartId":"mobo-msi-pro-h610m-e-ddr4"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-100","category":"motherboard","title":"MSI PRO H610M-E DDR4 (7D48011R) Gaming Motherboard India","mpn":"7D48011R","expectedPartId":"mobo-msi-pro-h610m-e-ddr4"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-101","category":"motherboard","title":"MSI PRO B760M-A WiFi DDR4 Motherboard","expectedPartId":"mobo-msi-pro-b760m-a-wifi-ddr4"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-102","category":"motherboard","title":"MSI PRO B760M-A WiFi DDR4 (7D99002R) Gaming Motherboard India","mpn":"7D99002R","expectedPartId":"mobo-msi-pro-b760m-a-wifi-ddr4"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-103","category":"motherboard","title":"Gigabyte B760M DS3H AX DDR5 Motherboard","expectedPartId":"mobo-gigabyte-b760m-ds3h-ax-ddr5"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-104","category":"motherboard","title":"Gigabyte B760M DS3H AX DDR5 (B760MDS3HAX) Gaming Motherboard India","mpn":"B760MDS3HAX","expectedPartId":"mobo-gigabyte-b760m-ds3h-ax-ddr5"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-105","category":"motherboard","title":"MSI Z790 Gaming Plus WiFi Motherboard","expectedPartId":"mobo-msi-z790-gaming-plus-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-106","category":"motherboard","title":"MSI Z790 Gaming Plus WiFi (7E06001R) Gaming Motherboard India","mpn":"7E06001R","expectedPartId":"mobo-msi-z790-gaming-plus-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-107","category":"motherboard","title":"MSI PRO Z890-P WiFi Motherboard","expectedPartId":"mobo-msi-pro-z890-p-wifi"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-108","category":"motherboard","title":"MSI PRO Z890-P WiFi (7E34001R) Gaming Motherboard India","mpn":"7E34001R","expectedPartId":"mobo-msi-pro-z890-p-wifi"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-109","category":"memory","title":"Crucial 16GB (1x16GB) DDR4-3200 CL22 Desktop RAM Memory Kit","expectedPartId":"ram-crucial-16g-1x16-ddr4-3200"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-110","category":"memory","title":"Crucial 16GB (1x16GB) DDR4-3200 CL22 (CT16G4DFRA32A) Gaming Memory","mpn":"CT16G4DFRA32A","expectedPartId":"ram-crucial-16g-1x16-ddr4-3200"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-111","category":"memory","title":"G.Skill Ripjaws V 16GB (2x8GB) DDR4-3200 CL16 Desktop RAM Memory Kit","expectedPartId":"ram-gskill-ripjaws-16g-2x8-ddr4-3200"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-112","category":"memory","title":"G.Skill Ripjaws V 16GB (2x8GB) DDR4-3200 CL16 (F43200C16D16GVKB) Gaming Memory","mpn":"F43200C16D16GVKB","expectedPartId":"ram-gskill-ripjaws-16g-2x8-ddr4-3200"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-113","category":"memory","title":"Corsair Vengeance LPX 16GB (2x8GB) DDR4-3200 CL16 Desktop RAM Memory Kit","expectedPartId":"ram-corsair-lpx-16g-2x8-ddr4-3200"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-114","category":"memory","title":"Corsair Vengeance LPX 16GB (2x8GB) DDR4-3200 CL16 (CMK16GX4M2E3200C16) Gaming Memory","mpn":"CMK16GX4M2E3200C16","expectedPartId":"ram-corsair-lpx-16g-2x8-ddr4-3200"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-115","category":"memory","title":"G.Skill Ripjaws V 32GB (2x16GB) DDR4-3200 CL16 Desktop RAM Memory Kit","expectedPartId":"ram-gskill-ripjaws-32g-2x16-ddr4-3200"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-116","category":"memory","title":"G.Skill Ripjaws V 32GB (2x16GB) DDR4-3200 CL16 (F43200C16D32GVK) Gaming Memory","mpn":"F43200C16D32GVK","expectedPartId":"ram-gskill-ripjaws-32g-2x16-ddr4-3200"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-117","category":"memory","title":"Corsair Vengeance LPX 32GB (2x16GB) DDR4-3600 CL18 Desktop RAM Memory Kit","expectedPartId":"ram-corsair-lpx-32g-2x16-ddr4-3600"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-118","category":"memory","title":"Corsair Vengeance LPX 32GB (2x16GB) DDR4-3600 CL18 (CMK32GX4M2D3600C18) Gaming Memory","mpn":"CMK32GX4M2D3600C18","expectedPartId":"ram-corsair-lpx-32g-2x16-ddr4-3600"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-119","category":"memory","title":"Crucial 16GB (1x16GB) DDR5-5600 CL46 Desktop RAM Memory Kit","expectedPartId":"ram-crucial-16g-1x16-ddr5-5600"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-120","category":"memory","title":"Crucial 16GB (1x16GB) DDR5-5600 CL46 (CT16G56C46U5) Gaming Memory","mpn":"CT16G56C46U5","expectedPartId":"ram-crucial-16g-1x16-ddr5-5600"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-121","category":"memory","title":"ADATA XPG Lancer Blade 16GB (1x16GB) DDR5-6000 CL30 Desktop RAM Memory Kit","expectedPartId":"ram-adata-lancer-16g-1x16-ddr5-6000"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-122","category":"memory","title":"ADATA XPG Lancer Blade 16GB (1x16GB) DDR5-6000 CL30 (AX5U6000C3016GSLABBK) Gaming Memory","mpn":"AX5U6000C3016GSLABBK","expectedPartId":"ram-adata-lancer-16g-1x16-ddr5-6000"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-123","category":"memory","title":"G.Skill Flare X5 32GB (2x16GB) DDR5-6000 CL30 Desktop RAM Memory Kit","expectedPartId":"ram-gskill-flare-32g-2x16-ddr5-6000-cl30"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-124","category":"memory","title":"G.Skill Flare X5 32GB (2x16GB) DDR5-6000 CL30 (F56000J3038F16GX2FX5) Gaming Memory","mpn":"F56000J3038F16GX2FX5","expectedPartId":"ram-gskill-flare-32g-2x16-ddr5-6000-cl30"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-125","category":"memory","title":"G.Skill Ripjaws S5 32GB (2x16GB) DDR5-6000 CL36 Desktop RAM Memory Kit","expectedPartId":"ram-gskill-ripjaws-s5-32g-2x16-ddr5-6000-cl36"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-126","category":"memory","title":"G.Skill Ripjaws S5 32GB (2x16GB) DDR5-6000 CL36 (F56000J3636F16GX2RS5K) Gaming Memory","mpn":"F56000J3636F16GX2RS5K","expectedPartId":"ram-gskill-ripjaws-s5-32g-2x16-ddr5-6000-cl36"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-127","category":"memory","title":"Corsair Vengeance 32GB (2x16GB) DDR5-6000 CL30 Desktop RAM Memory Kit","expectedPartId":"ram-corsair-vengeance-32g-2x16-ddr5-6000-cl30"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-128","category":"memory","title":"Corsair Vengeance 32GB (2x16GB) DDR5-6000 CL30 (CMK32GX5M2B6000Z30) Gaming Memory","mpn":"CMK32GX5M2B6000Z30","expectedPartId":"ram-corsair-vengeance-32g-2x16-ddr5-6000-cl30"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-129","category":"memory","title":"ADATA XPG Lancer Blade 32GB (2x16GB) DDR5-6000 CL30 Desktop RAM Memory Kit","expectedPartId":"ram-adata-lancer-32g-2x16-ddr5-6000-cl30"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-130","category":"memory","title":"ADATA XPG Lancer Blade 32GB (2x16GB) DDR5-6000 CL30 (AX5U6000C3016GDTLABBK) Gaming Memory","mpn":"AX5U6000C3016GDTLABBK","expectedPartId":"ram-adata-lancer-32g-2x16-ddr5-6000-cl30"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-131","category":"memory","title":"G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6400 CL32 Desktop RAM Memory Kit","expectedPartId":"ram-gskill-trident-z5-rgb-32g-2x16-ddr5-6400"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-132","category":"memory","title":"G.Skill Trident Z5 RGB 32GB (2x16GB) DDR5-6400 CL32 (F56400J3239G16GX2TZ5RK) Gaming Memory","mpn":"F56400J3239G16GX2TZ5RK","expectedPartId":"ram-gskill-trident-z5-rgb-32g-2x16-ddr5-6400"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-133","category":"memory","title":"G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30 Desktop RAM Memory Kit","expectedPartId":"ram-gskill-flare-64g-2x32-ddr5-6000-cl30"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-134","category":"memory","title":"G.Skill Flare X5 64GB (2x32GB) DDR5-6000 CL30 (F56000J3040G32GX2FX5) Gaming Memory","mpn":"F56000J3040G32GX2FX5","expectedPartId":"ram-gskill-flare-64g-2x32-ddr5-6000-cl30"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-135","category":"memory","title":"Corsair Vengeance 64GB (2x32GB) DDR5-6000 CL30 Desktop RAM Memory Kit","expectedPartId":"ram-corsair-vengeance-64g-2x32-ddr5-6000-cl30"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-136","category":"memory","title":"Corsair Vengeance 64GB (2x32GB) DDR5-6000 CL30 (CMK64GX5M2B6000Z30) Gaming Memory","mpn":"CMK64GX5M2B6000Z30","expectedPartId":"ram-corsair-vengeance-64g-2x32-ddr5-6000-cl30"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-137","category":"storage","title":"WD Blue SN580 500GB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-wd-sn580-500gb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-138","category":"storage","title":"WD Blue SN580 500GB NVMe Gen4 (WDS500G3B0E) High Speed Storage","mpn":"WDS500G3B0E","expectedPartId":"ssd-wd-sn580-500gb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-139","category":"storage","title":"WD Blue SN580 1TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-wd-sn580-1tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-140","category":"storage","title":"WD Blue SN580 1TB NVMe Gen4 (WDS100T3B0E) High Speed Storage","mpn":"WDS100T3B0E","expectedPartId":"ssd-wd-sn580-1tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-141","category":"storage","title":"WD Black SN770 1TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-wd-sn770-1tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-142","category":"storage","title":"WD Black SN770 1TB NVMe Gen4 (WDS100T3X0E) High Speed Storage","mpn":"WDS100T3X0E","expectedPartId":"ssd-wd-sn770-1tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-143","category":"storage","title":"WD Black SN850X 2TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-wd-sn850x-2tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-144","category":"storage","title":"WD Black SN850X 2TB NVMe Gen4 (WDS200T2X0E) High Speed Storage","mpn":"WDS200T2X0E","expectedPartId":"ssd-wd-sn850x-2tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-145","category":"storage","title":"Kingston NV3 1TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-kingston-nv3-1tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-146","category":"storage","title":"Kingston NV3 1TB NVMe Gen4 (SNV3S1000G) High Speed Storage","mpn":"SNV3S1000G","expectedPartId":"ssd-kingston-nv3-1tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-147","category":"storage","title":"Kingston KC3000 1TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-kingston-kc3000-1tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-148","category":"storage","title":"Kingston KC3000 1TB NVMe Gen4 (SKC3000S1024G) High Speed Storage","mpn":"SKC3000S1024G","expectedPartId":"ssd-kingston-kc3000-1tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-149","category":"storage","title":"Kingston KC3000 2TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-kingston-kc3000-2tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-150","category":"storage","title":"Kingston KC3000 2TB NVMe Gen4 (SKC3000D2048G) High Speed Storage","mpn":"SKC3000D2048G","expectedPartId":"ssd-kingston-kc3000-2tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-151","category":"storage","title":"Crucial P3 Plus 1TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-crucial-p3-plus-1tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-152","category":"storage","title":"Crucial P3 Plus 1TB NVMe Gen4 (CT1000P3PSSD8) High Speed Storage","mpn":"CT1000P3PSSD8","expectedPartId":"ssd-crucial-p3-plus-1tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-153","category":"storage","title":"Samsung 990 PRO 2TB NVMe Gen4 Internal SSD Drive","expectedPartId":"ssd-samsung-990-pro-2tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-154","category":"storage","title":"Samsung 990 PRO 2TB NVMe Gen4 (MZVP2T0BW) High Speed Storage","mpn":"MZVP2T0BW","expectedPartId":"ssd-samsung-990-pro-2tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-155","category":"storage","title":"Crucial T700 2TB NVMe Gen5 Internal SSD Drive","expectedPartId":"ssd-crucial-t700-2tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-156","category":"storage","title":"Crucial T700 2TB NVMe Gen5 (CT2000T700SSD3) High Speed Storage","mpn":"CT2000T700SSD3","expectedPartId":"ssd-crucial-t700-2tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-157","category":"storage","title":"Crucial MX500 1TB 2.5-inch SATA SSD Internal SSD Drive","expectedPartId":"ssd-crucial-mx500-1tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-158","category":"storage","title":"Crucial MX500 1TB 2.5-inch SATA SSD (CT1000MX500SSD1) High Speed Storage","mpn":"CT1000MX500SSD1","expectedPartId":"ssd-crucial-mx500-1tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-159","category":"storage","title":"Seagate Barracuda 2TB 3.5-inch SATA HDD Internal SSD Drive","expectedPartId":"hdd-seagate-barracuda-2tb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-160","category":"storage","title":"Seagate Barracuda 2TB 3.5-inch SATA HDD (ST2000DM008) High Speed Storage","mpn":"ST2000DM008","expectedPartId":"hdd-seagate-barracuda-2tb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-161","category":"gpu","title":"Sapphire Pulse RX 6600 8GB Graphics Card India","expectedPartId":"gpu-sapphire-pulse-rx-6600-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-162","category":"gpu","title":"Sapphire Pulse RX 6600 8GB (113100120G) GDDR Gaming GPU","mpn":"113100120G","expectedPartId":"gpu-sapphire-pulse-rx-6600-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-163","category":"gpu","title":"ASUS Dual RX 7600 V2 OC 8GB Graphics Card India","expectedPartId":"gpu-asus-dual-rx-7600-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-164","category":"gpu","title":"ASUS Dual RX 7600 V2 OC 8GB (DUALRX7600O8GV2) GDDR Gaming GPU","mpn":"DUALRX7600O8GV2","expectedPartId":"gpu-asus-dual-rx-7600-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-165","category":"gpu","title":"Inno3D RTX 3060 Twin X2 12GB Graphics Card India","expectedPartId":"gpu-inno3d-rtx-3060-twin-x2-12g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-166","category":"gpu","title":"Inno3D RTX 3060 Twin X2 12GB (N3060212D6119032AH) GDDR Gaming GPU","mpn":"N3060212D6119032AH","expectedPartId":"gpu-inno3d-rtx-3060-twin-x2-12g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-167","category":"gpu","title":"ZOTAC Gaming RTX 4060 Twin Edge 8GB Graphics Card India","expectedPartId":"gpu-zotac-rtx-4060-twin-edge-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-168","category":"gpu","title":"ZOTAC Gaming RTX 4060 Twin Edge 8GB (ZTD40600E10M) GDDR Gaming GPU","mpn":"ZTD40600E10M","expectedPartId":"gpu-zotac-rtx-4060-twin-edge-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-169","category":"gpu","title":"MSI RTX 4060 Ventus 2X Black OC 8GB Graphics Card India","expectedPartId":"gpu-msi-rtx-4060-ventus-2x-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-170","category":"gpu","title":"MSI RTX 4060 Ventus 2X Black OC 8GB (G4060V2XB8C) GDDR Gaming GPU","mpn":"G4060V2XB8C","expectedPartId":"gpu-msi-rtx-4060-ventus-2x-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-171","category":"gpu","title":"Gigabyte RTX 4060 Ti Eagle OC 8GB Graphics Card India","expectedPartId":"gpu-gigabyte-rtx-4060-ti-eagle-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-172","category":"gpu","title":"Gigabyte RTX 4060 Ti Eagle OC 8GB (GVN406TEAGLEOC8GD) GDDR Gaming GPU","mpn":"GVN406TEAGLEOC8GD","expectedPartId":"gpu-gigabyte-rtx-4060-ti-eagle-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-173","category":"gpu","title":"Inno3D RTX 5060 Twin X2 8GB Graphics Card India","expectedPartId":"gpu-inno3d-rtx-5060-twin-x2-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-174","category":"gpu","title":"Inno3D RTX 5060 Twin X2 8GB (N5060208D7195071N) GDDR Gaming GPU","mpn":"N5060208D7195071N","expectedPartId":"gpu-inno3d-rtx-5060-twin-x2-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-175","category":"gpu","title":"ZOTAC RTX 5060 Ti Twin Edge 8GB Graphics Card India","expectedPartId":"gpu-zotac-rtx-5060-ti-twin-edge-8g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-176","category":"gpu","title":"ZOTAC RTX 5060 Ti Twin Edge 8GB (ZTB50610E10M) GDDR Gaming GPU","mpn":"ZTB50610E10M","expectedPartId":"gpu-zotac-rtx-5060-ti-twin-edge-8g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-177","category":"gpu","title":"MSI RTX 5060 Ti Ventus 2X OC Plus 16GB Graphics Card India","expectedPartId":"gpu-msi-rtx-5060-ti-ventus-2x-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-178","category":"gpu","title":"MSI RTX 5060 Ti Ventus 2X OC Plus 16GB (G506T16V2CP) GDDR Gaming GPU","mpn":"G506T16V2CP","expectedPartId":"gpu-msi-rtx-5060-ti-ventus-2x-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-179","category":"gpu","title":"ASRock Intel Arc B580 Challenger OC 12GB Graphics Card India","expectedPartId":"gpu-asrock-b580-challenger-12g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-180","category":"gpu","title":"ASRock Intel Arc B580 Challenger OC 12GB (B580CL12GO) GDDR Gaming GPU","mpn":"B580CL12GO","expectedPartId":"gpu-asrock-b580-challenger-12g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-181","category":"gpu","title":"Sapphire Pulse RX 7700 XT 12GB Graphics Card India","expectedPartId":"gpu-sapphire-pulse-rx-7700-xt-12g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-182","category":"gpu","title":"Sapphire Pulse RX 7700 XT 12GB (113350420G) GDDR Gaming GPU","mpn":"113350420G","expectedPartId":"gpu-sapphire-pulse-rx-7700-xt-12g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-183","category":"gpu","title":"Sapphire Pulse RX 7800 XT 16GB Graphics Card India","expectedPartId":"gpu-sapphire-pulse-rx-7800-xt-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-184","category":"gpu","title":"Sapphire Pulse RX 7800 XT 16GB (113300220G) GDDR Gaming GPU","mpn":"113300220G","expectedPartId":"gpu-sapphire-pulse-rx-7800-xt-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-185","category":"gpu","title":"Gigabyte RX 7800 XT Gaming OC 16GB Graphics Card India","expectedPartId":"gpu-gigabyte-rx-7800-xt-gaming-oc-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-186","category":"gpu","title":"Gigabyte RX 7800 XT Gaming OC 16GB (GVR78XTGAMINGOC16GD) GDDR Gaming GPU","mpn":"GVR78XTGAMINGOC16GD","expectedPartId":"gpu-gigabyte-rx-7800-xt-gaming-oc-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-187","category":"gpu","title":"Sapphire Pulse RX 9070 16GB Graphics Card India","expectedPartId":"gpu-sapphire-pulse-rx-9070-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-188","category":"gpu","title":"Sapphire Pulse RX 9070 16GB (113490320G) GDDR Gaming GPU","mpn":"113490320G","expectedPartId":"gpu-sapphire-pulse-rx-9070-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-189","category":"gpu","title":"Sapphire Pulse RX 9070 XT 16GB Graphics Card India","expectedPartId":"gpu-sapphire-pulse-rx-9070-xt-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-190","category":"gpu","title":"Sapphire Pulse RX 9070 XT 16GB (113480320G) GDDR Gaming GPU","mpn":"113480320G","expectedPartId":"gpu-sapphire-pulse-rx-9070-xt-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-191","category":"gpu","title":"ZOTAC RTX 4070 Super Twin Edge 12GB Graphics Card India","expectedPartId":"gpu-zotac-rtx-4070-super-twin-edge-12g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-192","category":"gpu","title":"ZOTAC RTX 4070 Super Twin Edge 12GB (ZTD40720E10M) GDDR Gaming GPU","mpn":"ZTD40720E10M","expectedPartId":"gpu-zotac-rtx-4070-super-twin-edge-12g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-193","category":"gpu","title":"MSI RTX 5070 Ventus 2X OC 12GB Graphics Card India","expectedPartId":"gpu-msi-rtx-5070-ventus-2x-oc-12g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-194","category":"gpu","title":"MSI RTX 5070 Ventus 2X OC 12GB (G507012V2C) GDDR Gaming GPU","mpn":"G507012V2C","expectedPartId":"gpu-msi-rtx-5070-ventus-2x-oc-12g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-195","category":"gpu","title":"Gigabyte RTX 5070 Windforce OC SFF 12GB Graphics Card India","expectedPartId":"gpu-gigabyte-rtx-5070-windforce-oc-12g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-196","category":"gpu","title":"Gigabyte RTX 5070 Windforce OC SFF 12GB (GVN5070WF3OC12GD) GDDR Gaming GPU","mpn":"GVN5070WF3OC12GD","expectedPartId":"gpu-gigabyte-rtx-5070-windforce-oc-12g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-197","category":"gpu","title":"ZOTAC RTX 5070 Ti Solid SFF 16GB Graphics Card India","expectedPartId":"gpu-zotac-rtx-5070-ti-solid-sff-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-198","category":"gpu","title":"ZOTAC RTX 5070 Ti Solid SFF 16GB (ZTB50710D310P) GDDR Gaming GPU","mpn":"ZTB50710D310P","expectedPartId":"gpu-zotac-rtx-5070-ti-solid-sff-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-199","category":"gpu","title":"MSI RTX 5070 Ti Gaming Trio OC 16GB Graphics Card India","expectedPartId":"gpu-msi-rtx-5070-ti-gaming-trio-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-200","category":"gpu","title":"MSI RTX 5070 Ti Gaming Trio OC 16GB (G507T16GTC) GDDR Gaming GPU","mpn":"G507T16GTC","expectedPartId":"gpu-msi-rtx-5070-ti-gaming-trio-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-201","category":"gpu","title":"ASUS TUF Gaming RTX 5080 OC 16GB Graphics Card India","expectedPartId":"gpu-asus-tuf-rtx-5080-oc-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-202","category":"gpu","title":"ASUS TUF Gaming RTX 5080 OC 16GB (TUFRTX5080O16GGAMING) GDDR Gaming GPU","mpn":"TUFRTX5080O16GGAMING","expectedPartId":"gpu-asus-tuf-rtx-5080-oc-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-203","category":"gpu","title":"Inno3D RTX 5080 X3 16GB Graphics Card India","expectedPartId":"gpu-inno3d-rtx-5080-x3-16g"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-204","category":"gpu","title":"Inno3D RTX 5080 X3 16GB (N5080316D7176068N) GDDR Gaming GPU","mpn":"N5080316D7176068N","expectedPartId":"gpu-inno3d-rtx-5080-x3-16g"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-205","category":"case","title":"DeepCool CH370 Micro-ATX Mid-Tower Cabinet","expectedPartId":"case-deepcool-ch370"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-206","category":"case","title":"DeepCool CH370 Micro-ATX (RCH370BKNAM1G1) PC Case India","mpn":"RCH370BKNAM1G1","expectedPartId":"case-deepcool-ch370"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-207","category":"case","title":"Antec NX292 ATX Mid-Tower Mid-Tower Cabinet","expectedPartId":"case-antec-nx292"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-208","category":"case","title":"Antec NX292 ATX Mid-Tower (0761345810296) PC Case India","mpn":"0761345810296","expectedPartId":"case-antec-nx292"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-209","category":"case","title":"DeepCool CC560 V2 ATX Mid-Tower Cabinet","expectedPartId":"case-deepcool-cc560-v2"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-210","category":"case","title":"DeepCool CC560 V2 ATX (RCC560BKGAA4G2) PC Case India","mpn":"RCC560BKGAA4G2","expectedPartId":"case-deepcool-cc560-v2"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-211","category":"case","title":"DeepCool Matrexx 40 3FS mATX Mid-Tower Cabinet","expectedPartId":"case-deepcool-matrexx-40-3fs"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-212","category":"case","title":"DeepCool Matrexx 40 3FS mATX (DPMATXMATREXX403FS) PC Case India","mpn":"DPMATXMATREXX403FS","expectedPartId":"case-deepcool-matrexx-40-3fs"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-213","category":"case","title":"MSI MAG Forge 120A Airflow Mid-Tower Cabinet","expectedPartId":"case-msi-mag-forge-120a"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-214","category":"case","title":"MSI MAG Forge 120A Airflow (MAGFORGE120A) PC Case India","mpn":"MAGFORGE120A","expectedPartId":"case-msi-mag-forge-120a"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-215","category":"case","title":"Montech AIR 903 MAX ATX Mid-Tower Cabinet","expectedPartId":"case-montech-air-903-max"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-216","category":"case","title":"Montech AIR 903 MAX ATX (AIR903MAXB) PC Case India","mpn":"AIR903MAXB","expectedPartId":"case-montech-air-903-max"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-217","category":"case","title":"Montech AIR 100 ARGB mATX Mid-Tower Cabinet","expectedPartId":"case-montech-air-100-argb"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-218","category":"case","title":"Montech AIR 100 ARGB mATX (AIR100ARGBB) PC Case India","mpn":"AIR100ARGBB","expectedPartId":"case-montech-air-100-argb"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-219","category":"case","title":"Corsair 4000D Airflow ATX Mid-Tower Cabinet","expectedPartId":"case-corsair-4000d-airflow"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-220","category":"case","title":"Corsair 4000D Airflow ATX (CC9011200WW) PC Case India","mpn":"CC9011200WW","expectedPartId":"case-corsair-4000d-airflow"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-221","category":"case","title":"Corsair 3000D Airflow ATX Mid-Tower Cabinet","expectedPartId":"case-corsair-3000d-airflow"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-222","category":"case","title":"Corsair 3000D Airflow ATX (CC9011251WW) PC Case India","mpn":"CC9011251WW","expectedPartId":"case-corsair-3000d-airflow"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-223","category":"case","title":"Lian Li Lancool 216 Mesh ATX Mid-Tower Cabinet","expectedPartId":"case-lianli-lancool-216"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-224","category":"case","title":"Lian Li Lancool 216 Mesh ATX (LANCOOL216X) PC Case India","mpn":"LANCOOL216X","expectedPartId":"case-lianli-lancool-216"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-225","category":"case","title":"Lian Li Lancool 207 Compact ATX Mid-Tower Cabinet","expectedPartId":"case-lianli-lancool-207"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-226","category":"case","title":"Lian Li Lancool 207 Compact ATX (LANCOOL207RX) PC Case India","mpn":"LANCOOL207RX","expectedPartId":"case-lianli-lancool-207"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-227","category":"case","title":"Lian Li DAN A3-mATX Mid-Tower Cabinet","expectedPartId":"case-lianli-a3-matx"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-228","category":"case","title":"Lian Li DAN A3-mATX (A3MATXBLACK) PC Case India","mpn":"A3MATXBLACK","expectedPartId":"case-lianli-a3-matx"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-229","category":"case","title":"NZXT H5 Flow (2024) ATX Mid-Tower Cabinet","expectedPartId":"case-nzxt-h5-flow-2024"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-230","category":"case","title":"NZXT H5 Flow (2024) ATX (CCH52FB01) PC Case India","mpn":"CCH52FB01","expectedPartId":"case-nzxt-h5-flow-2024"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-231","category":"case","title":"Fractal Design North Charcoal Mesh Mid-Tower Cabinet","expectedPartId":"case-fractal-north-mesh"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-232","category":"case","title":"Fractal Design North Charcoal Mesh (FDCNOR1C01) PC Case India","mpn":"FDCNOR1C01","expectedPartId":"case-fractal-north-mesh"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-233","category":"case","title":"Cooler Master MasterBox NR200P ITX Mid-Tower Cabinet","expectedPartId":"case-cm-nr200p"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-234","category":"case","title":"Cooler Master MasterBox NR200P ITX (MCBNR200PKNNNS00) PC Case India","mpn":"MCBNR200PKNNNS00","expectedPartId":"case-cm-nr200p"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-235","category":"case","title":"Ant Esports ICE-100 Air Mini Mid-Tower Cabinet","expectedPartId":"case-ant-esports-ice-100-tg"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-236","category":"case","title":"Ant Esports ICE-100 Air Mini (ICE100AIRMINI) PC Case India","mpn":"ICE100AIRMINI","expectedPartId":"case-ant-esports-ice-100-tg"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-237","category":"psu","title":"MSI MAG A550BN 550W Bronze Power Supply SMPS","expectedPartId":"psu-msi-mag-a550bn"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-238","category":"psu","title":"MSI MAG A550BN 550W Bronze (MAGA550BN) 80 Plus Modular PSU","mpn":"MAGA550BN","expectedPartId":"psu-msi-mag-a550bn"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-239","category":"psu","title":"DeepCool PK550D 550W Bronze Power Supply SMPS","expectedPartId":"psu-deepcool-pk550d"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-240","category":"psu","title":"DeepCool PK550D 550W Bronze (RPK550DFA0BIN) 80 Plus Modular PSU","mpn":"RPK550DFA0BIN","expectedPartId":"psu-deepcool-pk550d"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-241","category":"psu","title":"MSI MAG A650BN 650W Bronze Power Supply SMPS","expectedPartId":"psu-msi-mag-a650bn"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-242","category":"psu","title":"MSI MAG A650BN 650W Bronze (MAGA650BN) 80 Plus Modular PSU","mpn":"MAGA650BN","expectedPartId":"psu-msi-mag-a650bn"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-243","category":"psu","title":"Cooler Master MWE 650 Bronze V2 Power Supply SMPS","expectedPartId":"psu-cm-mwe-650-bronze-v2"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-244","category":"psu","title":"Cooler Master MWE 650 Bronze V2 (MPE6501ACABWIN) 80 Plus Modular PSU","mpn":"MPE6501ACABWIN","expectedPartId":"psu-cm-mwe-650-bronze-v2"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-245","category":"psu","title":"Corsair CX650 650W Bronze Power Supply SMPS","expectedPartId":"psu-corsair-cx650"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-246","category":"psu","title":"Corsair CX650 650W Bronze (CP9020278IN) 80 Plus Modular PSU","mpn":"CP9020278IN","expectedPartId":"psu-corsair-cx650"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-247","category":"psu","title":"DeepCool PN750M 750W Gold ATX 3.1 Power Supply SMPS","expectedPartId":"psu-deepcool-pn750m"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-248","category":"psu","title":"DeepCool PN750M 750W Gold ATX 3.1 (RPN750MFC0BIN) 80 Plus Modular PSU","mpn":"RPN750MFC0BIN","expectedPartId":"psu-deepcool-pn750m"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-249","category":"psu","title":"MSI MAG A750GL PCIe 5.1 750W Gold Power Supply SMPS","expectedPartId":"psu-msi-mag-a750gl-pcie5"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-250","category":"psu","title":"MSI MAG A750GL PCIe 5.1 750W Gold (MAGA750GLPCIE5) 80 Plus Modular PSU","mpn":"MAGA750GLPCIE5","expectedPartId":"psu-msi-mag-a750gl-pcie5"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-251","category":"psu","title":"Corsair RM750e (2025) 750W Gold ATX 3.1 Power Supply SMPS","expectedPartId":"psu-corsair-rm750e-atx31"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-252","category":"psu","title":"Corsair RM750e (2025) 750W Gold ATX 3.1 (CP9020295IN) 80 Plus Modular PSU","mpn":"CP9020295IN","expectedPartId":"psu-corsair-rm750e-atx31"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-253","category":"psu","title":"ADATA XPG Core Reactor II 850W Gold ATX 3.0 Power Supply SMPS","expectedPartId":"psu-adata-core-reactor-ii-850"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-254","category":"psu","title":"ADATA XPG Core Reactor II 850W Gold ATX 3.0 (COREREACTORII850GBKCIN) 80 Plus Modular PSU","mpn":"COREREACTORII850GBKCIN","expectedPartId":"psu-adata-core-reactor-ii-850"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-255","category":"psu","title":"MSI MAG A850GL PCIe 5.1 850W Gold Power Supply SMPS","expectedPartId":"psu-msi-mag-a850gl-pcie5"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-256","category":"psu","title":"MSI MAG A850GL PCIe 5.1 850W Gold (MAGA850GLPCIE5) 80 Plus Modular PSU","mpn":"MAGA850GLPCIE5","expectedPartId":"psu-msi-mag-a850gl-pcie5"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-257","category":"psu","title":"DeepCool PN850M 850W Gold ATX 3.1 Power Supply SMPS","expectedPartId":"psu-deepcool-pn850m"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-258","category":"psu","title":"DeepCool PN850M 850W Gold ATX 3.1 (RPN850MFC0BIN) 80 Plus Modular PSU","mpn":"RPN850MFC0BIN","expectedPartId":"psu-deepcool-pn850m"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-259","category":"psu","title":"Corsair HX1000i 1000W Platinum ATX 3.1 (180mm) Power Supply SMPS","expectedPartId":"psu-corsair-hx1000i-atx31"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-260","category":"psu","title":"Corsair HX1000i 1000W Platinum ATX 3.1 (180mm) (CP9020259IN) 80 Plus Modular PSU","mpn":"CP9020259IN","expectedPartId":"psu-corsair-hx1000i-atx31"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-261","category":"psu","title":"Corsair SF750 (2024) 750W Platinum SFX ATX 3.1 Power Supply SMPS","expectedPartId":"psu-corsair-sf750-atx31"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-262","category":"psu","title":"Corsair SF750 (2024) 750W Platinum SFX ATX 3.1 (CP9020284IN) 80 Plus Modular PSU","mpn":"CP9020284IN","expectedPartId":"psu-corsair-sf750-atx31"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-263","category":"psu","title":"Ant Esports VS500L 500W Value Series Power Supply SMPS","expectedPartId":"psu-ant-esports-vs500l"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-264","category":"psu","title":"Ant Esports VS500L 500W Value Series (VS500L) 80 Plus Modular PSU","mpn":"VS500L","expectedPartId":"psu-ant-esports-vs500l"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-265","category":"ups","title":"APC Back-UPS BX600C-IN 600VA / 360W Power Backup UPS","expectedPartId":"ups-apc-bx600c-in"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-266","category":"ups","title":"APC Back-UPS BX600C-IN 600VA / 360W (BX600CIN) Line Interactive UPS","mpn":"BX600CIN","expectedPartId":"ups-apc-bx600c-in"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-267","category":"ups","title":"Microtek Legend 1000 1000VA / 600W Power Backup UPS","expectedPartId":"ups-microtek-legend-1000"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-268","category":"ups","title":"Microtek Legend 1000 1000VA / 600W (MTKLEGEND1000) Line Interactive UPS","mpn":"MTKLEGEND1000","expectedPartId":"ups-microtek-legend-1000"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-269","category":"ups","title":"APC Back-UPS BX1100C-IN 1100VA / 660W Power Backup UPS","expectedPartId":"ups-apc-bx1100c-in"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-270","category":"ups","title":"APC Back-UPS BX1100C-IN 1100VA / 660W (BX1100CIN) Line Interactive UPS","mpn":"BX1100CIN","expectedPartId":"ups-apc-bx1100c-in"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-271","category":"ups","title":"CyberPower UT1500E 1500VA / 900W Power Backup UPS","expectedPartId":"ups-cyberpower-ut1500e"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-272","category":"ups","title":"CyberPower UT1500E 1500VA / 900W (UT1500E) Line Interactive UPS","mpn":"UT1500E","expectedPartId":"ups-cyberpower-ut1500e"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-273","category":"ups","title":"APC Back-UPS Pro BR1500G-IN 1500VA / 865W Power Backup UPS","expectedPartId":"ups-apc-br1500g-in"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-274","category":"ups","title":"APC Back-UPS Pro BR1500G-IN 1500VA / 865W (BR1500GIN) Line Interactive UPS","mpn":"BR1500GIN","expectedPartId":"ups-apc-br1500g-in"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-275","category":"ups","title":"CyberPower CP1500EPFCLCD 1500VA / 900W Pure Sine Power Backup UPS","expectedPartId":"ups-cyberpower-cp1500epfclcd"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-276","category":"ups","title":"CyberPower CP1500EPFCLCD 1500VA / 900W Pure Sine (CP1500EPFCLCD) Line Interactive UPS","mpn":"CP1500EPFCLCD","expectedPartId":"ups-cyberpower-cp1500epfclcd"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-277","category":"ups","title":"APC Smart-UPS C 1500VA / 900W Pure Sine Power Backup UPS","expectedPartId":"ups-apc-smc1500i"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-278","category":"ups","title":"APC Smart-UPS C 1500VA / 900W Pure Sine (SMC1500I) Line Interactive UPS","mpn":"SMC1500I","expectedPartId":"ups-apc-smc1500i"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-279","category":"ups","title":"Microtek MAX+ 2000VA / 1600W Online Pure Sine Power Backup UPS","expectedPartId":"ups-microtek-max-plus-2000"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-280","category":"ups","title":"Microtek MAX+ 2000VA / 1600W Online Pure Sine (MTKMAX2000) Line Interactive UPS","mpn":"MTKMAX2000","expectedPartId":"ups-microtek-max-plus-2000"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-281","category":"monitor","title":"BenQ GW2490 24\" 1080p 100Hz IPS Gaming Monitor Display","expectedPartId":"mon-benq-gw2490"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-282","category":"monitor","title":"BenQ GW2490 24\" 1080p 100Hz IPS (9HLMLABQBI) LED Monitor India","mpn":"9HLMLABQBI","expectedPartId":"mon-benq-gw2490"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-283","category":"monitor","title":"LG UltraGear 24GS60F 24\" 1080p 180Hz IPS Gaming Monitor Display","expectedPartId":"mon-lg-24gs60f"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-284","category":"monitor","title":"LG UltraGear 24GS60F 24\" 1080p 180Hz IPS (24GS60FB) LED Monitor India","mpn":"24GS60FB","expectedPartId":"mon-lg-24gs60f"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-285","category":"monitor","title":"Acer Nitro VG240Y M3 24\" 1080p 180Hz IPS Gaming Monitor Display","expectedPartId":"mon-acer-vg240y-m3"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-286","category":"monitor","title":"Acer Nitro VG240Y M3 24\" 1080p 180Hz IPS (UMQV0SI301) LED Monitor India","mpn":"UMQV0SI301","expectedPartId":"mon-acer-vg240y-m3"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-287","category":"monitor","title":"MSI G244F E2 24\" 1080p 180Hz Rapid IPS Gaming Monitor Display","expectedPartId":"mon-msi-g244f-e2"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-288","category":"monitor","title":"MSI G244F E2 24\" 1080p 180Hz Rapid IPS (G244FE2) LED Monitor India","mpn":"G244FE2","expectedPartId":"mon-msi-g244f-e2"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-289","category":"monitor","title":"Gigabyte M27Q (Rev 2.0) 27\" 1440p 170Hz IPS Gaming Monitor Display","expectedPartId":"mon-gigabyte-m27q-rev2"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-290","category":"monitor","title":"Gigabyte M27Q (Rev 2.0) 27\" 1440p 170Hz IPS (M27QREV2) LED Monitor India","mpn":"M27QREV2","expectedPartId":"mon-gigabyte-m27q-rev2"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-291","category":"monitor","title":"LG UltraGear 27GR75Q 27\" 1440p 165Hz IPS Gaming Monitor Display","expectedPartId":"mon-lg-27gr75q"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-292","category":"monitor","title":"LG UltraGear 27GR75Q 27\" 1440p 165Hz IPS (27GR75QB) LED Monitor India","mpn":"27GR75QB","expectedPartId":"mon-lg-27gr75q"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-293","category":"monitor","title":"Acer Nitro XV272U V3 27\" 1440p 180Hz IPS Gaming Monitor Display","expectedPartId":"mon-acer-xv272u-v3"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-294","category":"monitor","title":"Acer Nitro XV272U V3 27\" 1440p 180Hz IPS (UMHX2SI301) LED Monitor India","mpn":"UMHX2SI301","expectedPartId":"mon-acer-xv272u-v3"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-295","category":"monitor","title":"Dell UltraSharp U2724D 27\" 1440p 120Hz IPS Black Gaming Monitor Display","expectedPartId":"mon-dell-u2724d"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-296","category":"monitor","title":"Dell UltraSharp U2724D 27\" 1440p 120Hz IPS Black (U2724D) LED Monitor India","mpn":"U2724D","expectedPartId":"mon-dell-u2724d"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-297","category":"monitor","title":"LG 27UP650 27\" 4K 60Hz IPS HDR400 Gaming Monitor Display","expectedPartId":"mon-lg-27up650"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-298","category":"monitor","title":"LG 27UP650 27\" 4K 60Hz IPS HDR400 (27UP650W) LED Monitor India","mpn":"27UP650W","expectedPartId":"mon-lg-27up650"}
+{"retailerId":"mdcomputers","retailerSku":"G-TITLE-299","category":"monitor","title":"Gigabyte M28U 28\" 4K 144Hz IPS Gaming Monitor Display","expectedPartId":"mon-gigabyte-m28u"}
+{"retailerId":"primeabgb","retailerSku":"G-MPN-300","category":"monitor","title":"Gigabyte M28U 28\" 4K 144Hz IPS (M28U) LED Monitor India","mpn":"M28U","expectedPartId":"mon-gigabyte-m28u"}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-301","category":"cpu","title":"AMD Ryzen 5 7600 + MSI B650M Motherboard Combo Offer","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-302","category":"cpu","title":"Intel Core i5-12400F Open Box Desktop Processor","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-303","category":"gpu","title":"MSI RTX 5070 Ventus 2X OC 12GB Refurbished Graphics Card","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-304","category":"gpu","title":"ASUS TUF RTX 5080 OC 16GB Waterblock Only","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-305","category":"gpu","title":"Sapphire Pulse RX 7800 XT 16GB Used Graphics Card","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-306","category":"psu","title":"DeepCool PN750M 750W + Case Bundle Offer","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-307","category":"case","title":"Lian Li Lancool 216 Vertical Mount Bracket Only","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-308","category":"case","title":"Corsair 4000D Airflow Prebuilt Gaming PC with RTX 4060","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-309","category":"memory","title":"G.Skill Flare X5 32GB Kit With Motherboard Combo","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-310","category":"storage","title":"WD Blue SN580 1TB Renewed NVMe SSD","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-311","category":"cpu_cooler","title":"Arctic Liquid Freezer III 360 Open-Box AIO","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-312","category":"motherboard","title":"MSI PRO B650M-A WiFi + Ryzen 5 7600 Bundle","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-313","category":"ups","title":"APC BX1100C-IN Refurbished 1100VA UPS","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"mdcomputers","retailerSku":"G-EXCL-314","category":"monitor","title":"LG UltraGear 27GR75Q Open Box 27 inch Monitor","expectedPartId":null,"expectedExcluded":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-315","category":"gpu","title":"MSI GeForce RTX 5060 Ti Ventus 2X OC 8GB GDDR7 Graphics Card","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-316","category":"gpu","title":"ZOTAC Gaming RTX 5060 Ti Twin Edge 16GB GDDR7","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-317","category":"gpu","title":"ASUS TUF Gaming RTX 5080 Ti 24GB OC Edition","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-318","category":"gpu","title":"Sapphire Pulse RX 7800 12GB Graphics Card","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-319","category":"gpu","title":"Inno3D GeForce RTX 5090 X3 32GB GDDR7","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-320","category":"gpu","title":"GALAX GeForce GT 710 2GB DDR3 Graphics Card","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-321","category":"gpu","title":"Gigabyte GeForce RTX 4090 Gaming OC 24GB","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-322","category":"gpu","title":"ASUS ROG Strix RX 6500 XT 4GB OC","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-323","category":"gpu","title":"MSI GeForce RTX 3050 Ventus 2X 6GB","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-324","category":"gpu","title":"ZOTAC GeForce RTX 4070 Ti Super Trinity 16GB","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-325","category":"cpu","title":"AMD Ryzen 9 7950X3D 16-Core AM5 Processor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-326","category":"cpu","title":"Intel Core i9-14900KS 14th Gen Special Edition","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-327","category":"cpu","title":"AMD Ryzen 7 5800X AM4 Processor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-328","category":"cpu","title":"Intel Core i5-13400 Desktop Processor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-329","category":"cpu","title":"AMD Ryzen 3 3200G AM4 APU","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-330","category":"cpu","title":"Intel Core i3-14100F 14th Gen Desktop Processor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-331","category":"cpu","title":"AMD Ryzen 5 8400F AM5 Desktop Processor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-332","category":"psu","title":"DeepCool PN1200M 1200W 80 Plus Gold ATX 3.1","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-333","category":"psu","title":"Corsair HX1200i 1200W Platinum ATX 3.1","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-334","category":"psu","title":"Corsair RM1000e 1000W Gold ATX 3.1","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-335","category":"psu","title":"Cooler Master MWE 450 V2 450W Bronze","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-336","category":"psu","title":"Ant Esports VS400L 400W Power Supply","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-337","category":"psu","title":"MSI MAG A1000G PCIE5 1000W Gold SMPS","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-338","category":"psu","title":"DeepCool PK450D 450W 80 Plus Bronze","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-339","category":"memory","title":"G.Skill Flare X5 96GB (2x48GB) DDR5 6000MHz CL30","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-340","category":"memory","title":"G.Skill Flare X5 32GB (2x16GB) DDR4 3200MHz","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-341","category":"memory","title":"Corsair Vengeance 16GB (2x8GB) DDR5 5200MHz","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-342","category":"memory","title":"Crucial Pro 96GB (2x48GB) DDR5 5600MHz","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-343","category":"memory","title":"Kingston Fury Beast 8GB DDR4 2666MHz","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-344","category":"storage","title":"WD Blue SN580 4TB NVMe M.2 SSD","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-345","category":"storage","title":"Samsung 990 PRO 4TB PCIe 4.0 NVMe SSD","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-346","category":"storage","title":"Crucial P3 Plus 500GB PCIe 4.0 NVMe","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-347","category":"storage","title":"Seagate Barracuda 4TB 3.5 Inch Internal HDD","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-348","category":"storage","title":"Kingston KC3000 4TB PCIe 4.0 NVMe SSD","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-349","category":"motherboard","title":"MSI PRO B650-A WiFi ATX Motherboard","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-350","category":"motherboard","title":"MSI PRO B650M-A Non-WiFi AM5 Motherboard","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-351","category":"motherboard","title":"ASUS Prime H610M-E D4 LGA1700 Motherboard","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-352","category":"motherboard","title":"Gigabyte X670 AORUS Elite AX AM5 Motherboard","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-353","category":"motherboard","title":"ASRock B450M Steel Legend AM4 Motherboard","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-354","category":"cpu_cooler","title":"Arctic Liquid Freezer III 280 AIO Cooler","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-355","category":"cpu_cooler","title":"DeepCool AK400 240mm AIO Liquid Cooler","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-356","category":"cpu_cooler","title":"Noctua NH-L9i Low Profile Air Cooler","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-357","category":"cpu_cooler","title":"Thermalright Peerless Assassin 140 White Air Cooler","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-358","category":"ups","title":"APC Back-UPS BX800C-IN 800VA UPS","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-359","category":"ups","title":"APC Smart-UPS SMC2000I 2000VA Pure Sine UPS","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-360","category":"ups","title":"CyberPower UT1050E 1050VA Line Interactive UPS","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-361","category":"monitor","title":"LG UltraGear 32GR75Q 32 inch 1440p Gaming Monitor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-362","category":"monitor","title":"BenQ ZOWIE XL2566K 24.5 inch 360Hz TN Monitor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-363","category":"monitor","title":"Samsung Odyssey G9 49 inch Ultrawide Monitor","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-364","category":"case","title":"Corsair 7000D Airflow Full-Tower ATX Case","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-365","category":"case","title":"NZXT H9 Elite Dual-Chamber ATX Case","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-366","category":"case","title":"Lian Li O11 Dynamic EVO XL Full Tower Case","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-RAM-1X32","category":"memory","title":"G.Skill Flare X5 32GB (1x32GB) DDR5-6000 CL30 Desktop RAM","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-RAM-1X16","category":"memory","title":"G.Skill Ripjaws V 16GB (1x16GB) DDR4-3200 CL16 Desktop RAM","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"primeabgb","retailerSku":"G-NEG-RAM-CL36","category":"memory","title":"G.Skill Flare X5 32GB (2x16GB) DDR5-6000 CL36 Desktop RAM","expectedPartId":null,"hardGateNegative":true}
+{"retailerId":"mdcomputers","retailerSku":"G-NEG-RAM-CV1X32","category":"memory","title":"Corsair Vengeance 32GB (1x32GB) DDR5 6000MHz CL30 RAM","expectedPartId":null,"hardGateNegative":true}

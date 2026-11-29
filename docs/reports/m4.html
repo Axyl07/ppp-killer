@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RigCraft IN — M4 Milestone Report</title>
+  <style>
+    :root { --bg:#0d0f12; --surface:#14181e; --border:#252c37; --text:#e8edf3; --muted:#9aa5b4; --accent:#4ea1ff; --ok:#3fb950; }
+    body { margin:0; font:14px/1.6 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    h1 { margin:0 0 6px; font-size:24px; }
+    h2 { margin:28px 0 10px; font-size:17px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:4px; font:600 12px/1.4 ui-monospace,monospace; background:#14281b; color:var(--ok); }
+    table { width:100%; border-collapse:collapse; margin:12px 0; background:var(--surface); border:1px solid var(--border); }
+    th,td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; font-size:13px; }
+    th { color:var(--muted); font-weight:600; }
+    code { font-family:ui-monospace,monospace; font-size:12px; color:var(--accent); }
+    ul { margin:8px 0; padding-left:20px; }
+    li { margin:4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Milestone M4 Report — Scraper Pipeline v1, Matcher, Workflows &amp; Live <code>/status</code></h1>
+    <div class="meta">Tag: <code>m4-done</code> · Verified by Test Thread: <span class="pill">PASS (16/16 visual baselines approved)</span> · Date: 2026-11-29</div>
+
+    <h2>1. Delivered Scope</h2>
+    <ul>
+      <li><code>@rig/scrapers</code> package with <code>PoliteHttp</code> (strict <code>robots.txt</code> caching, honest User-Agent, 1 concurrent request/host, jittered spacing, 403/CF challenge &amp; persistent-429 <code>BlockedError</code>, offline <code>--fixtures</code> mode).</li>
+      <li>Store adapters: <code>primeabgbAdapter</code> (WooCommerce Store API JSON) and <code>mdcomputersAdapter</code> (reusable OpenCart HTML + JSON-LD parser via <code>cheerio@1.2.0</code>), with realistic fixtures and broken-layout health-gate fixtures.</li>
+      <li>4-stage deterministic <code>CatalogMatcher</code> (Exclude &rarr; <code>data/match-overrides.json</code> &rarr; MPN &rarr; Fingerprint with strict category hard gates including GPU chip/VRAM, CPU model suffix, RAM module count/speed/CL/series, board chipset/Wi-Fi/variant, PSU wattage, cooler model/rad, UPS VA, and 0.03 ambiguity guard).</li>
+      <li>Golden evaluation set (<code>packages/scrapers/test/golden/matches.jsonl</code>, <strong>370 rows</strong>) achieving <strong>100.00% precision</strong>, <strong>99.00% recall</strong>, and <strong>0 hard-gate violations</strong> via <code>pnpm match:eval</code>.</li>
+      <li>Transactional per-store ingest pipeline (<code>ingestStoreRun</code> + <code>runAllAdapters</code>): health gate (&ge;50% of 5-run median, &ge;90% priced), ₹100–₹10L bounds + &gt;60% suspect delta with next-run confirmation, change-point <code>price_observations</code>, 3-miss deactivation, IST daily <code>part_price_daily</code> rollups, adapter isolation, and <code>$GITHUB_STEP_SUMMARY</code> writer.</li>
+      <li>GitHub Actions workflows: <code>.github/workflows/scrape.yml</code> (once daily <code>17 21 * * *</code> / 02:47 IST, 45m timeout) and <code>.github/workflows/heartbeat.yml</code> (monthly write-back commit to <code>data/status/heartbeat.json</code>).</li>
+      <li>Live <code>/status</code> page displaying 5-column <code>scrape_runs</code> telemetry (status badge, IST timestamp, parsed/matched %, freshness) with E2E coverage in <code>apps/web/e2e/status.spec.ts</code>.</li>
+      <li>M3 follow-ups closed: unclamped <code>rawWattagePct</code> overload bar color in <code>BuilderClient</code> and <code>pnpm match:eval</code> + <code>pnpm bundle:check</code> in <code>ci.yml</code>.</li>
+    </ul>
+
+    <h2>2. Verification Summary</h2>
+    <table>
+      <thead><tr><th>Gate</th><th>Result</th><th>Measured Evidence</th></tr></thead>
+      <tbody>
+        <tr><td><code>pnpm lint</code> &amp; <code>typecheck</code></td><td>PASS</td><td>Biome 151 files clean, 0 calm-UI violations; all 5 packages clean</td></tr>
+        <tr><td><code>pnpm test</code></td><td>PASS</td><td>144/144 tests (14 files); <code>@rig/engine</code> 99.01%/92.51%, <code>matcher.ts</code> 95.68%/86.31%, <code>ingest.ts</code> 88.46%/80.47%</td></tr>
+        <tr><td><code>pnpm match:eval</code></td><td>PASS</td><td>370 rows (300 positives): 100.00% precision, 99.00% recall, 0 hard-gate violations</td></tr>
+        <tr><td><code>pnpm scrape --all --fixtures --dry-run</code></td><td>PASS</td><td><code>primeabgb</code> 24 parsed / 19 matched (79.2%); <code>mdcomputers</code> 23 parsed / 15 matched (65.2%)</td></tr>
+        <tr><td><code>pnpm ratchet</code></td><td>PASS</td><td><code>{"@rig/db":4,"@rig/engine":119,"@rig/schema":13,"@rig/scrapers":8}</code></td></tr>
+        <tr><td><code>pnpm build</code> &amp; <code>bundle:check</code></td><td>PASS</td><td><code>/build</code> JS 59.8 KB gz (cap 250 KB gz)</td></tr>
+        <tr><td><code>pnpm db:size</code></td><td>PASS</td><td>17 MB (cap 50 MB)</td></tr>
+        <tr><td><code>pnpm e2e</code> &amp; <code>e2e:visual</code></td><td>PASS</td><td>27/27 functional E2E + 16/16 visual baselines (4 updated <code>status-*</code> approved by Test Thread)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

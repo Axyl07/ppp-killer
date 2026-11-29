@@ -1,0 +1,66 @@
+[
+  {
+    "id": 90201,
+    "name": "MSI GeForce RTX 5070 Ventus 2X OC 12GB GDDR7 Graphics Card",
+    "sku": "G5070-12V2C",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/msi-rtx-5070-ventus-2x-oc-12gb/",
+    "is_in_stock": true,
+    "prices": { "price": "51499", "regular_price": "58999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90202,
+    "name": "ASUS TUF Gaming GeForce RTX 5080 OC Edition 16GB GDDR7",
+    "sku": "TUF-RTX5080-O16G-GAMING",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/asus-tuf-rtx-5080-oc-16gb/",
+    "is_in_stock": true,
+    "prices": { "price": "118999", "regular_price": "129999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90203,
+    "name": "Sapphire Pulse AMD Radeon RX 7800 XT 16GB GDDR6",
+    "sku": "11330-02-20G",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/sapphire-pulse-rx-7800-xt-16gb/",
+    "is_in_stock": true,
+    "prices": { "price": "41999", "regular_price": "48999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90204,
+    "name": "Sapphire Pulse AMD Radeon RX 9070 XT 16GB GDDR6",
+    "sku": "11348-03-20G",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/sapphire-pulse-rx-9070-xt-16gb/",
+    "is_in_stock": true,
+    "prices": { "price": "64499", "regular_price": "69999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90205,
+    "name": "MSI GeForce RTX 4060 Ventus 2X Black OC 8GB GDDR6",
+    "sku": "G4060V2X8C",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/msi-rtx-4060-ventus-2x-8gb/",
+    "is_in_stock": true,
+    "prices": { "price": "24999", "regular_price": "29999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90206,
+    "name": "ASRock Intel Arc B580 Challenger OC 12GB GDDR6 Graphics Card",
+    "sku": "B580-CL-12GO",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/asrock-arc-b580-challenger-12gb/",
+    "is_in_stock": false,
+    "prices": { "price": "25999", "regular_price": "28999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90207,
+    "name": "Sapphire Pulse AMD Radeon RX 6600 8GB GDDR6",
+    "sku": "11310-01-20G",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/sapphire-pulse-rx-6600-8gb/",
+    "is_in_stock": true,
+    "prices": { "price": "17899", "regular_price": "21999", "currency_minor_unit": 0 }
+  },
+  {
+    "id": 90208,
+    "name": "Colorful iGame GeForce RTX 5090 Vulcan OC 32GB (Uncataloged Flagship)",
+    "sku": "IGAME-5090-VULCAN",
+    "permalink": "https://www.primeabgb.com/online-price-reviews-india/colorful-rtx-5090-vulcan/",
+    "is_in_stock": true,
+    "prices": { "price": "249999", "regular_price": "269999", "currency_minor_unit": 0 }
+  }
+]

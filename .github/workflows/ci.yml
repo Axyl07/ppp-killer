@@ -60,8 +60,8 @@ jobs:
       - name: Unit & DB tests (with coverage)
         run: pnpm test
 
-      - name: Data validation
-        run: pnpm data:validate
+      - name: Data validation & matcher gate
+        run: pnpm data:validate && pnpm match:eval
 
       - name: Test-count ratchet
         run: pnpm ratchet
@@ -69,8 +69,8 @@ jobs:
       - name: Migrate, seed & check DB size
         run: pnpm db:migrate && pnpm db:seed && pnpm db:size
 
-      - name: Build web app
-        run: pnpm build
+      - name: Build web app & check bundle budget
+        run: pnpm build && pnpm bundle:check
 
       - name: Install Playwright Chromium
         run: pnpm --filter @rig/web exec playwright install chromium --with-deps
