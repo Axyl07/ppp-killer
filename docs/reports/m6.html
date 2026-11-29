@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RigCraft IN — Milestone M6 Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 920px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.55; color: #e2e8f0; background: #0f172a; }
+    h1, h2 { color: #f8fafc; }
+    code { background: #1e293b; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #334155; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #1e293b; }
+    .pass { color: #4ade80; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Milestone M6 — Shareable Links, Exports &amp; OG/PNG Build Cards</h1>
+  <p><strong>Status:</strong> <span class="pass">PASS (Test Thread Run #13)</span> · <strong>Tag:</strong> <code>m6-done</code></p>
+
+  <h2>What Shipped</h2>
+  <ul>
+    <li><strong>Deterministic Sharing (<code>@rig/schema</code>):</strong> Pure-TS SHA-256 + 10-char base62 slug (<code>canonicalizeBuild</code>, <code>computeBuildSlug</code>, <code>SHARE_PAYLOAD_MAX_BYTES = 4096</code>). Key order and multi-slot array ordering do not affect the slug.</li>
+    <li><strong>Exports (<code>@rig/schema</code>):</strong> Exact <code>exportBuildRedditMarkdown</code> (table with Part, Selection, Store, Price, total row, wattage, compatibility, link) and <code>exportBuildPlainText</code> for Discord/WhatsApp with golden unit tests.</li>
+    <li><strong>Share API &amp; Read-Only View:</strong> <code>POST /api/share</code> (413 over 4 KB, 400 on schema/empty/unknown IDs, idempotent upsert), <code>GET /api/share/[slug]</code>, read-only <code>/b/[slug]</code> with live INR pricing, store links, <em>Edit a copy</em>, clipboard exports, and calm <code>/b/[slug]/not-found.tsx</code> (including 404 light-mode hydration sync fix in <code>ThemeToggle</code>).</li>
+    <li><strong>OG &amp; Downloadable PNG Cards:</strong> Node <code>ImageResponse</code> Satori flexbox renderer (<code>1200×630</code>) bundled with static Inter Regular/Bold TTF fonts verified to contain <code>U+20B9</code> (<code>₹</code>). Exposed at <code>/b/[slug]/opengraph-image</code> and <code>/b/[slug]/card.png</code> (<code>s-maxage=86400</code>, <code>?download=1</code> attachment header).</li>
+    <li><strong>Builder Share CTA:</strong> Added <code>Share</code> button on <code>/build</code> for non-empty builds and <code>metadataBase</code> in root layout.</li>
+  </ul>
+
+  <h2>Verification Evidence</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>pnpm verify</code></td><td><span class="pass">PASS</span> — lint, calm-check (0 violations), typecheck, 162 unit tests across 17 files, data:validate, match:eval (100% / 99%), ratchet, build (0 warnings), bundle:check (61.7 KB gz / 250 KB cap), db:size (17 MB), 34/34 E2E tests.</td></tr>
+      <tr><td><code>pnpm e2e:visual</code></td><td><span class="pass">PASS</span> — 32/32 visual baselines approved (8 new M6 baselines: <code>shared-build-*</code>, <code>share-404-*</code>).</td></tr>
+      <tr><td><code>card.png</code> Inspection</td><td><span class="pass">PASS</span> — Visually verified 8-part and 10-part <code>1200×630</code> PNG cards (&gt; 10 KB) with crisp <code>₹</code> glyphs and zero clipping.</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

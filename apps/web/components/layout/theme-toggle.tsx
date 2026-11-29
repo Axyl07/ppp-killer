@@ -9,8 +9,19 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
+    let resolved: ThemeMode = document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+    try {
+      const stored = localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored === "light" || stored === "dark") {
+        resolved = stored;
+      }
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+    document.documentElement.classList.toggle("dark", resolved === "dark");
+    setTheme(resolved);
     setMounted(true);
   }, []);
 

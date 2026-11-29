@@ -22,6 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL ?? "https://rigcraft.in"),
   title: `${APP_NAME} — Indian PC Builder & Compatibility Engine`,
   description:
     "Calm, spec-grounded PC part picker for Indian builders: physical & electrical compatibility checks, Indian INR pricing, and UPS sizing.",

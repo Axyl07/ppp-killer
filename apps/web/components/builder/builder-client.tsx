@@ -18,7 +18,7 @@ import {
   type PartCategory,
   SECONDARY_CATEGORIES,
 } from "@rig/schema";
-import { Check, ChevronDown, ExternalLink, Link2, Plus, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, Link2, Plus, Share2, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -48,6 +48,7 @@ export function BuilderClient() {
   const clearBuild = useBuildStore((s) => s.clearBuild);
 
   const [copiedLink, setCopiedLink] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [optMode, setOptMode] = useState<OptimizerMode>("split");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<{
@@ -177,6 +178,26 @@ export function BuilderClient() {
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
       setToastMsg(`Build link: ${url}`);
+    }
+  };
+
+  const handleShareBuild = async () => {
+    if (!hasAnySelectedParts(build) || sharing) return;
+    setSharing(true);
+    try {
+      const res = await fetch("/api/share", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(build),
+      });
+      if (!res.ok) {
+        setToastMsg("Could not create shareable build link.");
+        return;
+      }
+      const data = (await res.json()) as { slug: string; url: string };
+      router.push(data.url);
+    } finally {
+      setSharing(false);
     }
   };
 
@@ -544,25 +565,37 @@ export function BuilderClient() {
             {coreSelectedCount} / 8 core selected
           </span>
           {encodedParam ? (
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              data-testid="copy-link-btn"
-              data-encoded-link={encodedParam}
-              className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
-                  <span>Copied link</span>
-                </>
-              ) : (
-                <>
-                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copy link</span>
-                </>
-              )}
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={handleShareBuild}
+                disabled={sharing}
+                data-testid="share-build-btn"
+                className="inline-flex items-center gap-1.5 rounded bg-[var(--accent)] px-2.5 py-1 font-semibold text-[var(--accent-fg)] disabled:opacity-60"
+              >
+                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{sharing ? "Sharing..." : "Share"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                data-testid="copy-link-btn"
+                data-encoded-link={encodedParam}
+                className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
+                    <span>Copied link</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copy link</span>
+                  </>
+                )}
+              </button>
+            </>
           ) : null}
           {hasAnySelectedParts(build) ? (
             <button

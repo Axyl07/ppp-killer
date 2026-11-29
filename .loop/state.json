@@ -1,7 +1,7 @@
 {
-  "milestone": "M6",
+  "milestone": "M7",
   "status": "in_progress",
-  "completedMilestones": ["M0", "M1", "M2", "M3", "M4", "M5"],
+  "completedMilestones": ["M0", "M1", "M2", "M3", "M4", "M5", "M6"],
   "taskIndex": 0,
   "attempts": {},
   "blockers": [],
