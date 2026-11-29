@@ -110,7 +110,7 @@ if (isMain) {
   }
 
   if (
-    report.total < 300 ||
+    report.total < 500 ||
     report.precision < 0.99 ||
     report.recall < 0.75 ||
     report.hardGateViolations > 0

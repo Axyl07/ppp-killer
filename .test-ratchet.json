@@ -5,6 +5,6 @@
     "@rig/engine": 119,
     "@rig/pricing": 13,
     "@rig/recommender": 9,
-    "@rig/scrapers": 8
+    "@rig/scrapers": 10
   }
 }

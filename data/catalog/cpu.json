@@ -278,7 +278,7 @@
       "family": "Ryzen 7000",
       "cores": 6,
       "threads": 12,
-      "boost_ghz": 5.0,
+      "boost_ghz": 5,
       "tdp_w": 65,
       "peak_w": 88,
       "igpu": false,
@@ -482,7 +482,7 @@
       "family": "Ryzen 7000",
       "cores": 8,
       "threads": 16,
-      "boost_ghz": 5.0,
+      "boost_ghz": 5,
       "tdp_w": 120,
       "peak_w": 162,
       "igpu": true,
@@ -1013,6 +1013,212 @@
         "gaming": 106,
         "st": 116,
         "mt": 218
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r5-5600x",
+    "shortId": 151,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 5 5600X",
+    "series": "Ryzen 5000",
+    "mpns": ["100100000065BOX"],
+    "releaseYear": 2020,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM4",
+      "family": "Ryzen 5000",
+      "cores": 6,
+      "threads": 12,
+      "boost_ghz": 4.6,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": false,
+      "memory_types": ["DDR4"],
+      "max_memory_mt_s": {
+        "DDR4": 3200
+      },
+      "pcie_gen": 4,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 80,
+        "st": 81,
+        "mt": 70
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-amd-r9-7900",
+    "shortId": 152,
+    "category": "cpu",
+    "brandId": "amd",
+    "name": "AMD Ryzen 9 7900",
+    "series": "Ryzen 7000",
+    "mpns": ["100100000590BOX"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.amd.com/en/products/specifications/processors.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "AM5",
+      "family": "Ryzen 7000",
+      "cores": 12,
+      "threads": 24,
+      "boost_ghz": 5.4,
+      "tdp_w": 65,
+      "peak_w": 88,
+      "igpu": true,
+      "memory_types": ["DDR5"],
+      "max_memory_mt_s": {
+        "DDR5": 5200
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 105
+    },
+    "perf": {
+      "indices": {
+        "gaming": 109,
+        "st": 108,
+        "mt": 178
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-i5-13400f",
+    "shortId": 153,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core i5-13400F",
+    "series": "Core 13th Gen",
+    "mpns": ["BX8071513400F"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 13th Gen",
+      "cores": 10,
+      "threads": 16,
+      "boost_ghz": 4.6,
+      "tdp_w": 65,
+      "peak_w": 148,
+      "igpu": false,
+      "memory_types": ["DDR4", "DDR5"],
+      "max_memory_mt_s": {
+        "DDR4": 3200,
+        "DDR5": 4800
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": true,
+      "bundled_cooler_class_w": 65
+    },
+    "perf": {
+      "indices": {
+        "gaming": 86,
+        "st": 89,
+        "mt": 102
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cpu-intel-i7-14700k",
+    "shortId": 154,
+    "category": "cpu",
+    "brandId": "intel",
+    "name": "Intel Core i7-14700K",
+    "series": "Core 14th Gen",
+    "mpns": ["BX8071514700K"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "socket": "LGA1700",
+      "family": "Core 14th Gen",
+      "cores": 20,
+      "threads": 28,
+      "boost_ghz": 5.6,
+      "tdp_w": 125,
+      "peak_w": 253,
+      "igpu": true,
+      "memory_types": ["DDR4", "DDR5"],
+      "max_memory_mt_s": {
+        "DDR4": 3200,
+        "DDR5": 5600
+      },
+      "pcie_gen": 5,
+      "bundled_cooler": false,
+      "bundled_cooler_class_w": null
+    },
+    "perf": {
+      "indices": {
+        "gaming": 118,
+        "st": 118,
+        "mt": 215
       },
       "sources": [
         {

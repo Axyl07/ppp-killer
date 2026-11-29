@@ -27,6 +27,7 @@ import {
   REPO_ROOT,
   runAllAdapters,
   type StoreAdapter,
+  vedantAdapter,
 } from "../src/index.ts";
 
 const FIXTURES_DIR = join(REPO_ROOT, "packages/scrapers/test/fixtures");
@@ -272,4 +273,48 @@ describe("@rig/scrapers ingest pipeline on PGlite", () => {
       await client.close();
     }
   }, 25_000);
+
+  it("ingests Vedant Computers fixtures end-to-end and trips health gate on broken layout", async () => {
+    const { client, db } = await createBootstrappedPglite();
+    try {
+      const catalog = loadCuratedCatalog();
+      const http = new PoliteHttp({ fixturesDir: FIXTURES_DIR, disableSleep: true });
+
+      const r1 = await ingestStoreRun(db, vedantAdapter, catalog, http, {
+        now: new Date("2026-11-01T06:00:00Z"),
+      });
+      expect(r1.status).toBe("ok");
+      expect(r1.listingsParsed).toBe(24);
+      expect(r1.listingsMatched).toBeGreaterThanOrEqual(20);
+      expect(r1.priceChanges).toBe(r1.listingsMatched);
+
+      // Identical rerun produces 0 new observations
+      const r2 = await ingestStoreRun(db, vedantAdapter, catalog, http, {
+        now: new Date("2026-11-01T12:00:00Z"),
+      });
+      expect(r2.status).toBe("ok");
+      expect(r2.priceChanges).toBe(0);
+
+      // Broken-layout fixture trips health gate -> degraded + 0 writes
+      const brokenVedant: StoreAdapter = {
+        ...vedantAdapter,
+        categories: [
+          {
+            category: "cpu",
+            url: "fixture://vedant/broken-layout.html",
+            fixtureFiles: ["broken-layout.html"],
+          },
+        ],
+      };
+      const obsBefore = (await db.select().from(priceObservations)).length;
+      const rBroken = await ingestStoreRun(db, brokenVedant, catalog, http, {
+        now: new Date("2026-11-02T06:00:00Z"),
+      });
+      expect(rBroken.status).toBe("degraded");
+      expect(rBroken.listingsParsed).toBe(0);
+      expect((await db.select().from(priceObservations)).length).toBe(obsBefore);
+    } finally {
+      await client.close();
+    }
+  }, 20_000);
 });

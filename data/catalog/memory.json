@@ -404,5 +404,121 @@
       "height_mm": 35,
       "profile": "EXPO"
     }
+  },
+  {
+    "id": "ram-kingston-fury-16g-2x8-ddr4-3200",
+    "shortId": 164,
+    "category": "memory",
+    "brandId": "kingston",
+    "name": "Kingston Fury Beast 16GB (2x8GB) DDR4-3200 CL16",
+    "series": "Fury Beast",
+    "mpns": ["KF432C16BBK216"],
+    "releaseYear": 2021,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr4-memory",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR4",
+      "modules": 2,
+      "module_gb": 8,
+      "speed_mt_s": 3200,
+      "cas_latency": 16,
+      "height_mm": 34,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-corsair-vengeance-32g-2x16-ddr5-6000-cl36",
+    "shortId": 165,
+    "category": "memory",
+    "brandId": "corsair",
+    "name": "Corsair Vengeance 32GB (2x16GB) DDR5-6000 CL36",
+    "series": "Vengeance",
+    "mpns": ["CMK32GX5M2E6000C36"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2e6000c36",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 36,
+      "height_mm": 35,
+      "profile": "XMP"
+    }
+  },
+  {
+    "id": "ram-kingston-fury-32g-2x16-ddr5-6000-cl30",
+    "shortId": 166,
+    "category": "memory",
+    "brandId": "kingston",
+    "name": "Kingston Fury Beast 32GB (2x16GB) DDR5-6000 CL30",
+    "series": "Fury Beast",
+    "mpns": ["KF560C30BBEK232"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr5-memory",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 35,
+      "profile": "both"
+    }
+  },
+  {
+    "id": "ram-adata-lancer-64g-2x32-ddr5-6000-cl30",
+    "shortId": 167,
+    "category": "memory",
+    "brandId": "adata",
+    "name": "ADATA XPG Lancer Blade 64GB (2x32GB) DDR5-6000 CL30",
+    "series": "Lancer Blade",
+    "mpns": ["AX5U6000C3032GDTLABK"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.xpg.com/us/xpg/dram-modules-lancer-blade-ddr5",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "type": "DDR5",
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mt_s": 6000,
+      "cas_latency": 30,
+      "height_mm": 34,
+      "profile": "both"
+    }
   }
 ]

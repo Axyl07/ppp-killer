@@ -45,6 +45,14 @@
     <p><strong>Decision:</strong> Place <code>[data-testid="mobile-total-bar"]</code> directly beneath the builder header with <code>sticky top-0</code> and <code>data-layout-check</code>.</p>
     <p><strong>Consequence:</strong> Total price and wattage stay pinned while scrolling down mobile slots, while zero component rows are ever occluded in normal view or full-page visual regression captures.</p>
   </div>
+
+  <div class="adr">
+    <div class="meta">ADR-004 · 2026-11-29 · M8</div>
+    <h2>Enable Vedant Computers via clean base category URLs; keep Shopify stores disabled</h2>
+    <p><strong>Context:</strong> M8 expands store coverage beyond PrimeABGB and MDComputers. Local recon confirmed Vedant Computers serves OpenCart HTML + JSON-LD cleanly on base category URLs while disallowing <code>?page=</code>, <code>?sort=</code>, <code>?order=</code>, <code>?limit=</code>, and <code>?filter_*</code> in <code>robots.txt</code>. Both Shopify candidates (EliteHubs and Vishal Peripherals) returned HTTP <code>429 local_rate_limited</code> on the very first <code>/products.json</code> request.</p>
+    <p><strong>Decision:</strong> Add and enable <code>vedantAdapter</code> reusing the shared OpenCart parser on robots-allowed base category paths only (zero disallowed query params). Keep <code>elitehubs</code> and <code>vishalperipherals</code> disabled (<code>enabled: false</code>) until GitHub Actions runner recon (H1) confirms unthrottled access.</p>
+    <p><strong>Consequence:</strong> Three active Indian store adapters run cleanly with zero robots.txt or anti-bot violations; catalog snapshot remains well under the 250 KB gzip cap (no per-category split needed).</p>
+  </div>
 </div>
 </body>
 </html>

@@ -21,7 +21,7 @@ test.describe("M3 Catalog API budget & part picker filtering", () => {
     expect(gzBytes).toBeLessThanOrEqual(250 * 1024);
 
     const json = JSON.parse(raw.toString("utf8")) as { parts: unknown[]; demo: boolean };
-    expect(json.parts.length).toBe(150);
+    expect(json.parts.length).toBe(170);
   });
 
   test("GPU picker filters by search, brand, min VRAM facet, and max price cleanly", async ({
@@ -32,7 +32,7 @@ test.describe("M3 Catalog API budget & part picker filtering", () => {
 
     const allRows = page.locator('[data-testid^="picker-row-"]');
     const initialCount = await allRows.count();
-    expect(initialCount).toBe(22);
+    expect(initialCount).toBe(27);
 
     // Min VRAM >= 16 GB
     await page.getByTestId("picker-category-facet").selectOption("16");

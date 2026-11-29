@@ -23,7 +23,7 @@
       "vram_gb": 8,
       "length_mm": 193,
       "height_mm": 120,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 132,
       "power_connectors": [
         {
@@ -135,7 +135,7 @@
       "vram_gb": 12,
       "length_mm": 240,
       "height_mm": 120,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 170,
       "power_connectors": [
         {
@@ -191,7 +191,7 @@
       "vram_gb": 8,
       "length_mm": 222,
       "height_mm": 115,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 115,
       "power_connectors": [
         {
@@ -247,7 +247,7 @@
       "vram_gb": 8,
       "length_mm": 199,
       "height_mm": 120,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 115,
       "power_connectors": [
         {
@@ -359,7 +359,7 @@
       "vram_gb": 8,
       "length_mm": 225,
       "height_mm": 116,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 145,
       "power_connectors": [
         {
@@ -415,7 +415,7 @@
       "vram_gb": 8,
       "length_mm": 221,
       "height_mm": 120,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 180,
       "power_connectors": [
         {
@@ -527,7 +527,7 @@
       "vram_gb": 12,
       "length_mm": 249,
       "height_mm": 132,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 190,
       "power_connectors": [
         {
@@ -807,7 +807,7 @@
       "vram_gb": 16,
       "length_mm": 320,
       "height_mm": 120,
-      "slots": 3.0,
+      "slots": 3,
       "tbp_w": 304,
       "power_connectors": [
         {
@@ -863,7 +863,7 @@
       "vram_gb": 12,
       "length_mm": 234,
       "height_mm": 123,
-      "slots": 2.0,
+      "slots": 2,
       "tbp_w": 220,
       "power_connectors": [
         {
@@ -1087,7 +1087,7 @@
       "vram_gb": 16,
       "length_mm": 338,
       "height_mm": 140,
-      "slots": 3.0,
+      "slots": 3,
       "tbp_w": 300,
       "power_connectors": [
         {
@@ -1221,6 +1221,286 @@
         "raster_1080": 238,
         "raster_1440": 273,
         "raster_4k": 312
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-gigabyte-rtx-4060-windforce-oc-8g",
+    "shortId": 155,
+    "category": "gpu",
+    "brandId": "gigabyte",
+    "name": "Gigabyte RTX 4060 Windforce OC 8GB",
+    "series": "Windforce",
+    "mpns": ["GVN4060WF2OC8GD"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Graphics-Card/GV-N4060WF2OC-8GD/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 4060",
+      "vram_gb": 8,
+      "length_mm": 192,
+      "height_mm": 120,
+      "slots": 2,
+      "tbp_w": 115,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 100,
+        "raster_1440": 100,
+        "raster_4k": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-asus-dual-rtx-4070-super-evo-12g",
+    "shortId": 156,
+    "category": "gpu",
+    "brandId": "asus",
+    "name": "ASUS Dual RTX 4070 Super EVO OC 12GB",
+    "series": "Dual",
+    "mpns": ["DUALRTX4070SO12GEVO"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4070s-o12g-evo/techspec/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 4070 SUPER",
+      "vram_gb": 12,
+      "length_mm": 227,
+      "height_mm": 123,
+      "slots": 2.5,
+      "tbp_w": 220,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 2,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 169,
+        "raster_1440": 181,
+        "raster_4k": 189
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-gigabyte-rx-7700-xt-gaming-oc-12g",
+    "shortId": 157,
+    "category": "gpu",
+    "brandId": "gigabyte",
+    "name": "Gigabyte RX 7700 XT Gaming OC 12GB",
+    "series": "Gaming OC",
+    "mpns": ["GVR77XTGAMINGOC12GD"],
+    "releaseYear": 2023,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.gigabyte.com/Graphics-Card/GV-R77XTGAMING-OC-12GD/sp",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RX 7700 XT",
+      "vram_gb": 12,
+      "length_mm": 302,
+      "height_mm": 130,
+      "slots": 2.5,
+      "tbp_w": 245,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 2
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "amd",
+      "nvenc": false,
+      "cuda": false,
+      "outputs": {
+        "hdmi": 2,
+        "dp": 2
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 139,
+        "raster_1440": 147,
+        "raster_4k": 145
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-zotac-rtx-5060-ti-twin-edge-16g",
+    "shortId": 158,
+    "category": "gpu",
+    "brandId": "zotac",
+    "name": "ZOTAC RTX 5060 Ti Twin Edge 16GB",
+    "series": "Twin Edge",
+    "mpns": ["ZTB50620E10M"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.zotac.com/in/product/graphics_card/zotac-gaming-geforce-rtx-5060-ti-16gb-twin-edge",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5060 Ti",
+      "vram_gb": 16,
+      "length_mm": 221,
+      "height_mm": 121,
+      "slots": 2,
+      "tbp_w": 180,
+      "power_connectors": [
+        {
+          "type": "8pin",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 0,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 138,
+        "raster_1440": 144,
+        "raster_4k": 145
+      },
+      "sources": [
+        {
+          "url": "https://www.techpowerup.com/review/",
+          "kind": "review",
+          "retrievedAt": "2026-11-29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gpu-msi-rtx-5080-ventus-3x-oc-16g",
+    "shortId": 159,
+    "category": "gpu",
+    "brandId": "msi",
+    "name": "MSI RTX 5080 Ventus 3X OC 16GB",
+    "series": "Ventus 3X",
+    "mpns": ["G508016V3C"],
+    "releaseYear": 2025,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-VENTUS-3X-OC/Specification",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "chip": "RTX 5080",
+      "vram_gb": 16,
+      "length_mm": 303,
+      "height_mm": 121,
+      "slots": 2.5,
+      "tbp_w": 360,
+      "power_connectors": [
+        {
+          "type": "12V-2x6",
+          "count": 1
+        }
+      ],
+      "adapter_8pin_count": 3,
+      "vendor": "nvidia",
+      "nvenc": true,
+      "cuda": true,
+      "outputs": {
+        "hdmi": 1,
+        "dp": 3
+      }
+    },
+    "perf": {
+      "indices": {
+        "raster_1080": 239,
+        "raster_1440": 274,
+        "raster_4k": 313
       },
       "sources": [
         {

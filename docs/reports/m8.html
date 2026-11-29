@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RigCraft IN — Milestone M8 Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 920px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.55; color: #e2e8f0; background: #0f172a; }
+    h1, h2 { color: #f8fafc; }
+    code { background: #1e293b; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #334155; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #1e293b; }
+    .pass { color: #4ade80; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Milestone M8 — Store Expansion &amp; Catalog Growth</h1>
+  <p><strong>Status:</strong> <span class="pass">PASS (Test Thread Run #16)</span> · <strong>Tag:</strong> <code>m8-done</code></p>
+
+  <h2>What Shipped</h2>
+  <ul>
+    <li><strong>Vedant Computers Adapter (<code>packages/scrapers/src/adapters/vedant.ts</code>):</strong> Reuses the shared OpenCart HTML + JSON-LD parser (<code>parseOpenCartPage</code>) on clean robots-allowed category base URLs (zero <code>?page=</code>, <code>?sort=</code>, <code>?order=</code>, <code>?limit=</code>, or <code>?filter_*</code> queries). Enabled in <code>data/retailers.json</code> (3 active stores: PrimeABGB, MDComputers, Vedant Computers). Shopify stores (EliteHubs, Vishal Peripherals) remain documented as disabled due to HTTP <code>429 local_rate_limited</code> (ADR-004).</li>
+    <li><strong>Fixtures &amp; Ingest Tests:</strong> Added 4 Vedant fixtures (<code>cpu</code>, <code>gpu</code>, <code>psu</code>, <code>broken-layout</code>), parser goldens, and PGlite transactional ingest + idempotency + broken-layout health-gate tests. Raised <code>.test-ratchet.json</code> <code>@rig/scrapers</code> to 10 (173 unit tests across 19 files).</li>
+    <li><strong>Curated Catalog Growth (150 → 170 parts):</strong> Added 20 high-demand Indian parts (<code>shortId</code> 151–170 across CPU +4, GPU +5, Storage +4, Memory +4, PSU +3) with manufacturer-sourced specs, MPNs, perf indices, append-only <code>ids.lock.json</code>, and <code>seed-prices.json</code>. Core 8 primary fill rose to <strong>99.2%</strong>.</li>
+    <li><strong>Golden Match Set (370 → 530 rows):</strong> Raised <code>match-eval.ts</code> minimum bar to <code>>= 500</code> rows and expanded <code>matches.jsonl</code> to 530 rows (436 positives + 94 negatives/exclusions).</li>
+  </ul>
+
+  <h2>Verification Evidence</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>pnpm match:eval</code></td><td><span class="pass">PASS</span> — <strong>530 rows (436 positives)</strong>: <strong>100.00% precision</strong> (bar ≥ 99%), <strong>98.17% recall</strong> (bar ≥ 75%), <strong>0 hard-gate violations</strong>.</td></tr>
+      <tr><td><code>pnpm scrape --all --fixtures --dry-run</code></td><td><span class="pass">PASS</span> — <code>primeabgb</code> (24 parsed, 20 matched), <code>mdcomputers</code> (23 parsed, 16 matched), <code>vedant</code> (24 parsed, 21 matched), all <code>status=ok</code>.</td></tr>
+      <tr><td><code>pnpm data:validate</code> &amp; <code>pnpm verify</code></td><td><span class="pass">PASS</span> — 170 parts, 37 brands, 6 retailers (3 enabled), Core 8 fill 99.2%, 173 unit tests, 0 build warnings, <code>/api/catalog</code> well under 250 KB gz, <code>db:size</code> &lt; 50 MB, 36/36 E2E.</td></tr>
+      <tr><td><code>pnpm e2e:visual</code></td><td><span class="pass">PASS</span> — 44/44 visual baselines approved (12 refreshed M8 baselines: <code>parts-gpu-*</code>, <code>part-detail-*</code>, <code>status-*</code>).</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

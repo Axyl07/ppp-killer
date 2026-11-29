@@ -334,5 +334,117 @@
       "dram_cache": false,
       "tbw": null
     }
+  },
+  {
+    "id": "ssd-wd-sn770-2tb",
+    "shortId": 160,
+    "category": "storage",
+    "brandId": "wd",
+    "name": "WD Black SN770 2TB NVMe Gen4",
+    "series": "Black SN770",
+    "mpns": ["WDS200T3X0E"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.westerndigital.com/products/internal-drives/wd-black-sn770-nvme-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "dram_cache": false,
+      "tbw": 1200
+    }
+  },
+  {
+    "id": "ssd-wd-sn850x-1tb",
+    "shortId": 161,
+    "category": "storage",
+    "brandId": "wd",
+    "name": "WD Black SN850X 1TB NVMe Gen4",
+    "series": "Black SN850X",
+    "mpns": ["WDS100T2X0E"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.westerndigital.com/products/internal-drives/wd-black-sn850x-nvme-ssd",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": true,
+      "tbw": 600
+    }
+  },
+  {
+    "id": "ssd-crucial-p3-plus-2tb",
+    "shortId": 162,
+    "category": "storage",
+    "brandId": "crucial",
+    "name": "Crucial P3 Plus 2TB NVMe Gen4",
+    "series": "P3 Plus",
+    "mpns": ["CT2000P3PSSD8"],
+    "releaseYear": 2022,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://www.crucial.in/ssd/p3-plus/ct2000p3pssd8",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "dram_cache": false,
+      "tbw": 440
+    }
+  },
+  {
+    "id": "ssd-samsung-990-evo-plus-1tb",
+    "shortId": 163,
+    "category": "storage",
+    "brandId": "samsung",
+    "name": "Samsung 990 EVO Plus 1TB NVMe Gen4",
+    "series": "990 EVO Plus",
+    "mpns": ["MZV9S1T0BW"],
+    "releaseYear": 2024,
+    "specVersion": 1,
+    "specConfidence": "sourced",
+    "specSources": [
+      {
+        "url": "https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-evo-plus/",
+        "kind": "manufacturer",
+        "retrievedAt": "2026-11-29"
+      }
+    ],
+    "status": "active",
+    "specs": {
+      "interface": "nvme",
+      "form_factor": "m2_2280",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "dram_cache": false,
+      "tbw": 600
+    }
   }
 ]

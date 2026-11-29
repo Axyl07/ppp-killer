@@ -22,9 +22,9 @@
     "name": "Vedant Computers",
     "baseUrl": "https://www.vedantcomputers.com",
     "platform": "opencart",
-    "enabled": false,
+    "enabled": true,
     "minDelayMs": 4000,
-    "notes": "M8 candidate: OpenCart; robots.txt disallows ?limit=, ?sort=, ?order=, ?filter_*."
+    "notes": "M8 Adapter #3: OpenCart HTML + JSON-LD (clean category URLs only; honors robots.txt disallow on ?page=, ?sort=, ?order=, ?limit=, ?filter_*)."
   },
   {
     "id": "elitehubs",

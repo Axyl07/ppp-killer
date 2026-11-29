@@ -7,9 +7,11 @@ import {
   PoliteHttp,
   parseMdcomputersPage,
   parsePrimeabgbPage,
+  parseVedantPage,
   primeabgbAdapter,
   REPO_ROOT,
   RobotsDisallowedError,
+  vedantAdapter,
 } from "../src/index.ts";
 
 const FIXTURES_DIR = join(REPO_ROOT, "packages/scrapers/test/fixtures");
@@ -79,6 +81,51 @@ describe("@rig/scrapers parsers & PoliteHttp", () => {
       pageNumber: 1,
       contentType: "html",
       body: readFileSync(join(FIXTURES_DIR, "mdcomputers/broken-layout.html"), "utf8"),
+      headers: {},
+    });
+    expect(broken).toHaveLength(0);
+  });
+
+  it("parses all 3 Vedant Computers OpenCart HTML + JSON-LD fixtures cleanly and avoids disallowed query params", async () => {
+    const http = new PoliteHttp({ fixturesDir: FIXTURES_DIR, disableSleep: true });
+    const parsed = [];
+    for (const route of vedantAdapter.categories) {
+      expect(route.url).not.toMatch(/\?(page|sort|order|limit|filter_)/);
+      for await (const page of vedantAdapter.listPages(route, http)) {
+        parsed.push(...vedantAdapter.parse(page));
+      }
+    }
+
+    expect(parsed).toHaveLength(24);
+    const ryzen7900 = parsed.find((p) => p.retailerSku === "VED-CPU-7900");
+    expect(ryzen7900).toMatchObject({
+      priceInr: 34499,
+      mrpInr: 42999,
+      stock: "in_stock",
+      mpn: "100-100000590BOX",
+      url: "https://www.vedantcomputers.com/amd-ryzen-9-7900-processor",
+    });
+
+    const rtx5080 = parsed.find((p) => p.retailerSku === "VED-GPU-5080-MSI");
+    expect(rtx5080).toMatchObject({
+      priceInr: 111999,
+      mrpInr: 124999,
+      stock: "in_stock",
+      mpn: "G5080-16V3C",
+    });
+
+    const oosCpu = parsed.find((p) => p.retailerSku === "VED-CPU-9800X3D");
+    expect(oosCpu?.stock).toBe("out_of_stock");
+
+    const oosPsu = parsed.find((p) => p.retailerSku === "VED-PSU-HX1000I");
+    expect(oosPsu?.stock).toBe("out_of_stock");
+
+    const broken = parseVedantPage({
+      url: "fixture://vedant/broken-layout.html",
+      category: "cpu",
+      pageNumber: 1,
+      contentType: "html",
+      body: readFileSync(join(FIXTURES_DIR, "vedant/broken-layout.html"), "utf8"),
       headers: {},
     });
     expect(broken).toHaveLength(0);
