@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RigCraft IN — Milestone M7 Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 920px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.55; color: #e2e8f0; background: #0f172a; }
+    h1, h2 { color: #f8fafc; }
+    code { background: #1e293b; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #334155; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #1e293b; }
+    .pass { color: #4ade80; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Milestone M7 — Deterministic Recommender &amp; Featured India Builds</h1>
+  <p><strong>Status:</strong> <span class="pass">PASS (Test Thread Run #15)</span> · <strong>Tag:</strong> <code>m7-done</code></p>
+
+  <h2>What Shipped</h2>
+  <ul>
+    <li><strong><code>@rig/recommender</code> (Pure TS):</strong> Deterministic solver (<code>solve</code>) implementing all 7 §11 workload profiles (<code>gaming_1080p</code>, <code>gaming_1440p</code>, <code>gaming_4k</code>, <code>video_editing</code>, <code>motion_3d</code>, <code>dev_ai</code>, <code>office</code>), platform fill checked at every step via <code>@rig/engine</code> (0 errors, 0 primary unverified), upgrade pass ordered by <code>Δscore/Δ₹</code> with multi-slot ID coalescing, true compact mATX/ITX enclosure filtering, infeasible <code>minimumBudgetInr</code> + <code>closestBuild</code>, and quantitative template explanations.</li>
+    <li><strong>8 Featured India Builds (<code>data/featured/*.json</code>):</strong> ₹50k, ₹80k, ₹1.2L, ₹2L × Gaming &amp; Creator statically imported in <code>apps/web/lib/featured-server.ts</code> (0 Turbopack fs-tracing warnings) and verified at 0 errors / 0 primary unverified.</li>
+    <li><strong>Web UI:</strong> <code>/recommend</code> 3-step wizard (budget presets ₹45k–₹3.5L + slider, 7 workloads, Monitor/UPS/Compact/Wi-Fi toggles, CPU vendor selector, result card + infeasible recovery + <em>Open in builder</em>), <code>/builds</code> index, and <code>/builds/[id]</code> detail pages with live INR pricing.</li>
+  </ul>
+
+  <h2>Verification Evidence</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>@rig/recommender</code> Coverage &amp; Tests</td><td><span class="pass">PASS</span> — <strong>99.76% lines / 91.14% branches / 100% funcs</strong>; 7×8 matrix, 40-part brute-force oracle, determinism, fast-check monotonicity, &lt; 150 ms perf (~26 ms/solve), 96-case unique storage ID sweep, all 8 featured builds 0 errors.</td></tr>
+      <tr><td><code>pnpm verify</code></td><td><span class="pass">PASS</span> — 0 Biome warnings, 0 calm-UI violations, 171 unit tests across 19 files, 0 Next.js build warnings, <code>/build</code> JS 61.8 KB gz, 36/36 E2E tests.</td></tr>
+      <tr><td><code>pnpm e2e:visual</code></td><td><span class="pass">PASS</span> — 44/44 visual baselines approved (12 new M7 baselines: <code>recommend-*</code>, <code>builds-*</code>, <code>build-detail-*</code>).</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -30,6 +30,9 @@ const ROUTES = [
   { path: "/about/methodology", name: "methodology" },
   { path: `/b/${VISUAL_SAMPLE_SLUG}`, name: "shared-build" },
   { path: "/b/nonexistent1", name: "share-404", allow404: true },
+  { path: "/recommend", name: "recommend" },
+  { path: "/builds", name: "builds" },
+  { path: "/builds/gaming-120k", name: "build-detail" },
   { path: "/status", name: "status" },
 ] as const;
 
@@ -40,7 +43,7 @@ const VIEWPORTS = [
 
 const THEMES = ["dark", "light"] as const;
 
-test.describe("@visual M0–M6 route baselines", () => {
+test.describe("@visual M0–M7 route baselines", () => {
   test.beforeAll(async () => {
     const dbHandle = createDb();
     const pgDb = dbHandle.db as PgDb;

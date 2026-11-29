@@ -1,0 +1,29 @@
+{
+  "id": "creator-80k",
+  "title": "₹80k Video & CUDA Creator",
+  "tagline": "10-core i5-14400F + RTX 3060 12 GB VRAM for DaVinci Resolve & Blender",
+  "tier": "creator",
+  "targetBudgetInr": 80000,
+  "workload": "video_editing",
+  "highlights": [
+    "RTX 3060 12 GB brings CUDA acceleration, NVENC, and 12 GB VRAM for Blender scenes",
+    "10-core Intel i5-14400F cooled by DeepCool AK400 for quiet sustained renders",
+    "32 GB dual-channel RAM + fast 1 TB WD Black SN770 Gen4 NVMe"
+  ],
+  "notes": "Prioritizes 12 GB NVIDIA VRAM and multi-threaded CPU throughput for Indian freelancers editing 4K timelines and 3D assets near ₹80k.",
+  "build": {
+    "v": 1,
+    "name": "₹80k Video & CUDA Creator",
+    "items": {
+      "cpu": "cpu-intel-i5-14400f",
+      "cpu_cooler": "cooler-deepcool-ak400",
+      "motherboard": "mobo-msi-pro-b760m-a-wifi-ddr4",
+      "memory": [{ "id": "ram-gskill-ripjaws-32g-2x16-ddr4-3200", "qty": 1 }],
+      "storage": [{ "id": "ssd-wd-sn770-1tb", "qty": 1 }],
+      "gpu": "gpu-inno3d-rtx-3060-twin-x2-12g",
+      "case": "case-msi-mag-forge-120a",
+      "psu": "psu-msi-mag-a650bn",
+      "monitor": []
+    }
+  }
+}

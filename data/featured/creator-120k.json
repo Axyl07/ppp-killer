@@ -1,0 +1,29 @@
+{
+  "id": "creator-120k",
+  "title": "₹1.2L 3D & AI Creator",
+  "tagline": "14-core i5-14600KF + RTX 5060 Ti 16 GB VRAM + 2 TB DRAM NVMe",
+  "tier": "creator",
+  "targetBudgetInr": 120000,
+  "workload": "dev_ai",
+  "highlights": [
+    "RTX 5060 Ti 16 GB VRAM handles 8B–14B quantized local LLMs and heavy Blender scenes",
+    "14-core i5-14600KF cooled by dual-tower Thermalright Peerless Assassin 120 SE",
+    "2 TB Kingston KC3000 DRAM-cached NVMe + 750 W Gold ATX 3.1 PSU"
+  ],
+  "notes": "Focused on 16 GB NVIDIA VRAM and fast scratch-capable Gen4 storage around ₹1.2L for developers, ML hobbyists, and 3D generalists.",
+  "build": {
+    "v": 1,
+    "name": "₹1.2L 3D & AI Creator",
+    "items": {
+      "cpu": "cpu-intel-i5-14600kf",
+      "cpu_cooler": "cooler-thermalright-pa120-se",
+      "motherboard": "mobo-gigabyte-b760m-ds3h-ax-ddr5",
+      "memory": [{ "id": "ram-adata-lancer-32g-2x16-ddr5-6000-cl30", "qty": 1 }],
+      "storage": [{ "id": "ssd-kingston-kc3000-2tb", "qty": 1 }],
+      "gpu": "gpu-msi-rtx-5060-ti-ventus-2x-16g",
+      "case": "case-montech-air-903-max",
+      "psu": "psu-deepcool-pn750m",
+      "monitor": []
+    }
+  }
+}

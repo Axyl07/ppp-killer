@@ -1,0 +1,29 @@
+{
+  "id": "gaming-120k",
+  "title": "₹1.2L 1440p High-Refresh Gaming",
+  "tagline": "Ryzen 5 7600 + RTX 5070 12 GB + ATX 3.1 750 W Gold for crisp 1440p",
+  "tier": "gaming",
+  "targetBudgetInr": 120000,
+  "workload": "gaming_1440p",
+  "highlights": [
+    "MSI RTX 5070 12 GB pairs natively with an ATX 3.1 750 W Gold PSU (12V-2x6)",
+    "32 GB DDR5-6000 CL30 EXPO sweet spot on AM5 B650M WiFi",
+    "DeepCool AK400 + Montech Air 100 mesh airflow keep Indian summer temps in check"
+  ],
+  "notes": "Our reference 1440p Indian gaming build balancing high raster performance, DLSS 4, native 12V-2x6 power, and zero compatibility caveats.",
+  "build": {
+    "v": 1,
+    "name": "₹1.2L 1440p High-Refresh Gaming",
+    "items": {
+      "cpu": "cpu-amd-r5-7600",
+      "cpu_cooler": "cooler-deepcool-ak400",
+      "motherboard": "mobo-msi-pro-b650m-a-wifi",
+      "memory": [{ "id": "ram-adata-lancer-32g-2x16-ddr5-6000-cl30", "qty": 1 }],
+      "storage": [{ "id": "ssd-wd-sn580-1tb", "qty": 1 }],
+      "gpu": "gpu-msi-rtx-5070-ventus-2x-oc-12g",
+      "case": "case-montech-air-100-argb",
+      "psu": "psu-deepcool-pn750m",
+      "monitor": []
+    }
+  }
+}

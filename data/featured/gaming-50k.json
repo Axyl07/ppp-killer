@@ -1,0 +1,28 @@
+{
+  "id": "gaming-50k",
+  "title": "₹50k 1080p Starter Gaming",
+  "tagline": "Budget-disciplined 1080p high-settings rig on AM4 with RX 6600 8GB",
+  "tier": "gaming",
+  "targetBudgetInr": 50000,
+  "workload": "gaming_1080p",
+  "highlights": [
+    "RX 6600 8GB delivers reliable 1080p gaming performance per rupee",
+    "Ryzen 5 5500 uses the included Wraith Stealth cooler to preserve GPU budget",
+    "1 TB NVMe Gen4 + 16 GB dual-channel DDR4-3200 out of the box"
+  ],
+  "notes": "Designed for first-time Indian builders targeting smooth 1080p esports and AAA gaming around ₹50,000 without cutting PSU safety corners.",
+  "build": {
+    "v": 1,
+    "name": "₹50k 1080p Starter Gaming",
+    "items": {
+      "cpu": "cpu-amd-r5-5500",
+      "motherboard": "mobo-gigabyte-b550m-ds3h",
+      "memory": [{ "id": "ram-gskill-ripjaws-16g-2x8-ddr4-3200", "qty": 1 }],
+      "storage": [{ "id": "ssd-kingston-nv3-1tb", "qty": 1 }],
+      "gpu": "gpu-sapphire-pulse-rx-6600-8g",
+      "case": "case-deepcool-matrexx-40-3fs",
+      "psu": "psu-deepcool-pk550d",
+      "monitor": []
+    }
+  }
+}

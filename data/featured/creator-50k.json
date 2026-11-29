@@ -1,0 +1,27 @@
+{
+  "id": "creator-50k",
+  "title": "₹50k Starter Creator & Dev",
+  "tagline": "Quiet 6-core APU workstation with 32 GB RAM, 2 TB NVMe & built-in Wi-Fi",
+  "tier": "creator",
+  "targetBudgetInr": 50000,
+  "workload": "office",
+  "highlights": [
+    "32 GB DDR4 + 2 TB WD Black SN850X Gen4 NVMe for Lightroom, coding & Docker",
+    "Ryzen 5 5600GT integrated graphics keep idle power low and leave PCIe x16 open for a future GPU",
+    "MSI B550M PRO-VDH WiFi adds dual M.2 slots and onboard wireless"
+  ],
+  "notes": "Ideal for software development, photo editing, and 1080p timeline editing on a strict ₹50k budget with a clean upgrade path for a dedicated GPU.",
+  "build": {
+    "v": 1,
+    "name": "₹50k Starter Creator & Dev",
+    "items": {
+      "cpu": "cpu-amd-r5-5600gt",
+      "motherboard": "mobo-msi-b550m-pro-vdh-wifi",
+      "memory": [{ "id": "ram-gskill-ripjaws-32g-2x16-ddr4-3200", "qty": 1 }],
+      "storage": [{ "id": "ssd-wd-sn850x-2tb", "qty": 1 }],
+      "case": "case-deepcool-ch370",
+      "psu": "psu-msi-mag-a550bn",
+      "monitor": []
+    }
+  }
+}

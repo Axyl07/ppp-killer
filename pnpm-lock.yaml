@@ -59,6 +59,9 @@ importers:
       '@rig/pricing':
         specifier: workspace:*
         version: link:../../packages/pricing
+      '@rig/recommender':
+        specifier: workspace:*
+        version: link:../../packages/recommender
       '@rig/schema':
         specifier: workspace:*
         version: link:../../packages/schema
@@ -130,6 +133,18 @@ importers:
 
   packages/pricing:
     dependencies:
+      '@rig/schema':
+        specifier: workspace:*
+        version: link:../schema
+
+  packages/recommender:
+    dependencies:
+      '@rig/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@rig/pricing':
+        specifier: workspace:*
+        version: link:../pricing
       '@rig/schema':
         specifier: workspace:*
         version: link:../schema

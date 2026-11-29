@@ -1,0 +1,29 @@
+{
+  "id": "gaming-200k",
+  "title": "₹2L 4K Enthusiast Gaming",
+  "tagline": "Ryzen 7 9800X3D + RTX 5070 Ti 16 GB + 360 mm AIO in Lancool 216",
+  "tier": "gaming",
+  "targetBudgetInr": 200000,
+  "workload": "gaming_4k",
+  "highlights": [
+    "Ryzen 7 9800X3D leads gaming frametimes alongside RTX 5070 Ti 16 GB for 4K",
+    "Top-mounted Arctic Liquid Freezer III 360 AIO leaves full 392 mm GPU clearance",
+    "850 W Gold ATX 3.1 PSU with native 12V-2x6 and generous transient headroom"
+  ],
+  "notes": "No-compromise 4K high-refresh build around ₹2,00,000 with verified 360 mm top radiator fitment and 2 TB DRAM-cached Gen4 storage.",
+  "build": {
+    "v": 1,
+    "name": "₹2L 4K Enthusiast Gaming",
+    "items": {
+      "cpu": "cpu-amd-r7-9800x3d",
+      "cpu_cooler": "cooler-arctic-lf3-360",
+      "motherboard": "mobo-msi-mag-b850-tomahawk-wifi",
+      "memory": [{ "id": "ram-gskill-flare-32g-2x16-ddr5-6000-cl30", "qty": 1 }],
+      "storage": [{ "id": "ssd-wd-sn850x-2tb", "qty": 1 }],
+      "gpu": "gpu-zotac-rtx-5070-ti-solid-sff-16g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-deepcool-pn850m",
+      "monitor": []
+    }
+  }
+}

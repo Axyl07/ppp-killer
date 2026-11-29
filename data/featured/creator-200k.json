@@ -1,0 +1,29 @@
+{
+  "id": "creator-200k",
+  "title": "₹2L 4K Studio & Local AI Workstation",
+  "tagline": "12-core Ryzen 9 9900X + 64 GB DDR5 + RTX 5070 Ti 16 GB + 990 Pro 2 TB",
+  "tier": "creator",
+  "targetBudgetInr": 200000,
+  "workload": "motion_3d",
+  "highlights": [
+    "64 GB (2×32 GB) DDR5-6000 CL30 avoids 4-DIMM instability for heavy After Effects & Docker",
+    "Ryzen 9 9900X + Arctic Liquid Freezer III 360 sustain full multi-core boost clocks",
+    "RTX 5070 Ti 16 GB + Samsung 990 Pro 2 TB accelerate 4K exports, Blender & local LLMs"
+  ],
+  "notes": "Balanced ₹2L production workstation engineered for silent sustained loads, 16 GB CUDA VRAM, and 64 GB dual-channel memory.",
+  "build": {
+    "v": 1,
+    "name": "₹2L 4K Studio & Local AI Workstation",
+    "items": {
+      "cpu": "cpu-amd-r9-9900x",
+      "cpu_cooler": "cooler-arctic-lf3-360",
+      "motherboard": "mobo-msi-mag-b850-tomahawk-wifi",
+      "memory": [{ "id": "ram-gskill-flare-64g-2x32-ddr5-6000-cl30", "qty": 1 }],
+      "storage": [{ "id": "ssd-samsung-990-pro-2tb", "qty": 1 }],
+      "gpu": "gpu-zotac-rtx-5070-ti-solid-sff-16g",
+      "case": "case-lianli-lancool-216",
+      "psu": "psu-deepcool-pn850m",
+      "monitor": []
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "gaming-80k",
+  "title": "₹80k AM5 1080p/1440p Gaming",
+  "tagline": "Modern AM5 DDR5 platform paired with 12 GB Arc B580 & 32 GB DDR5-6000",
+  "tier": "gaming",
+  "targetBudgetInr": 80000,
+  "workload": "gaming_1080p",
+  "highlights": [
+    "AM5 B650M WiFi board unlocks future Ryzen 7000/9000 X3D upgrades",
+    "12 GB VRAM Arc B580 avoids 8 GB texture bottlenecks at 1080p Ultra and entry 1440p",
+    "32 GB DDR5-6000 dual-channel kit + 650 W Bronze PSU headroom"
+  ],
+  "notes": "Hits the Indian sweet spot around ₹80,000 by stepping onto AM5 DDR5 while keeping 12 GB GPU VRAM.",
+  "build": {
+    "v": 1,
+    "name": "₹80k AM5 1080p/1440p Gaming",
+    "items": {
+      "cpu": "cpu-amd-r5-7500f",
+      "cpu_cooler": "cooler-deepcool-ag400",
+      "motherboard": "mobo-msi-pro-b650m-a-wifi",
+      "memory": [{ "id": "ram-gskill-ripjaws-s5-32g-2x16-ddr5-6000-cl36", "qty": 1 }],
+      "storage": [{ "id": "ssd-wd-sn580-1tb", "qty": 1 }],
+      "gpu": "gpu-asrock-b580-challenger-12g",
+      "case": "case-deepcool-cc560-v2",
+      "psu": "psu-msi-mag-a650bn",
+      "monitor": []
+    }
+  }
+}
