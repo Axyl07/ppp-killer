@@ -26,7 +26,8 @@ test.describe("Theme: dark default, no flash, light toggle persistence", () => {
       );
       expect(initiallyDark).toBe(true);
 
-      await page.waitForLoadState("networkidle");
+      await page.waitForLoadState("load");
+      await expect(page.getByTestId("build-summary")).toBeVisible();
       await assertCalmLayout(page);
       await assertAccessible(page);
 
@@ -44,7 +45,8 @@ test.describe("Theme: dark default, no flash, light toggle persistence", () => {
       );
       expect(staysLightAtLoad).toBe(false);
 
-      await page.waitForLoadState("networkidle");
+      await page.waitForLoadState("load");
+      await expect(page.getByTestId("build-summary")).toBeVisible();
       await assertCalmLayout(page);
       await assertAccessible(page);
       errors.assertClean();

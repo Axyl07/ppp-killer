@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RigCraft IN — M3 Milestone Report</title>
+  <style>
+    :root { --bg:#0d0f12; --surface:#14181e; --border:#252c37; --text:#e8edf3; --muted:#9aa5b4; --accent:#4ea1ff; --ok:#3fb950; }
+    body { margin:0; font:14px/1.6 system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    h1 { margin:0 0 6px; font-size:24px; }
+    h2 { margin:28px 0 10px; font-size:17px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:4px; font:600 12px/1.4 ui-monospace,monospace; background:#14281b; color:var(--ok); }
+    table { width:100%; border-collapse:collapse; margin:12px 0; background:var(--surface); border:1px solid var(--border); }
+    th,td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; font-size:13px; }
+    th { color:var(--muted); font-weight:600; }
+    code { font-family:ui-monospace,monospace; font-size:12px; color:var(--accent); }
+    ul { margin:8px 0; padding-left:20px; }
+    li { margin:4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Milestone M3 Report — Builder UI, Compatibility Panel &amp; Part Picker</h1>
+    <div class="meta">Tag: <code>m3-done</code> · Verified by Test Thread: <span class="pill">PASS (16/16 visual baselines approved)</span> · Date: 2026-11-29</div>
+
+    <h2>1. Delivered Scope</h2>
+    <ul>
+      <li><code>GET /api/catalog</code> route handler + server snapshot builder (<code>apps/web/lib/catalog-server.ts</code>) serving 150 parts + lowest in-stock offers with <code>Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400</code> (<strong>19.54 KiB gz</strong> vs 250 KB cap).</li>
+      <li>Single-fetch memoized catalog loader (<code>apps/web/lib/catalog-client.ts</code>) and versioned Zustand store (<code>apps/web/lib/store.ts</code>, persisted under <code>rig:build:v1</code>).</li>
+      <li>Live System Builder (<code>apps/web/components/builder/builder-client.tsx</code>): 6-column desktop table (<code>Component · Selection · Key Spec · Price · Store · Action</code>), stacked mobile rows + <code>sticky top-0</code> summary strip, collapsible UPS/Monitor drawer, live INR total, peak wattage bar, UPS sizing, compatibility pill, <code>?l=</code> URL codec export/import (invalid-ID warning toast &amp; non-empty overwrite confirmation banner).</li>
+      <li>Grouped Compatibility Panel (<code>apps/web/components/compat/compat-panel.tsx</code>) with exact mm/W detail and 1-click Fix links serializing <code>Constraint</code> query params.</li>
+      <li>Filtered Part Picker (<code>apps/web/components/picker/part-picker-client.tsx</code> on <code>/parts/[category]</code>): 10 category tabs, search, brand, category-specific facet, max INR price, removable <code>?c=</code> constraint chips, <em>Compatible only</em> toggle (ON by default in pick mode / non-empty build; dims incompatible rows with inline reason when OFF), and <code>Unverified</code> spec badges.</li>
+      <li>Bundle budget script (<code>scripts/bundle-check.mjs</code>) wired into <code>pnpm verify</code> enforcing <code>/build</code> JS chunks &le; 250 KB gz (measured: <strong>59.8 KB gz</strong> across 4 chunks).</li>
+    </ul>
+
+    <h2>2. Verification Summary</h2>
+    <table>
+      <thead><tr><th>Gate</th><th>Result</th><th>Measured Evidence</th></tr></thead>
+      <tbody>
+        <tr><td><code>pnpm lint</code></td><td>PASS</td><td>Biome 122 files clean + <code>calm-check.mjs</code> 0 violations</td></tr>
+        <tr><td><code>pnpm typecheck</code></td><td>PASS</td><td>All 4 workspace packages clean</td></tr>
+        <tr><td><code>pnpm test</code></td><td>PASS</td><td>136/136 tests green; <code>@rig/engine</code> 99.01% lines / 92.51% branches (<code>rules</code> 99.33% / 92.59%)</td></tr>
+        <tr><td><code>pnpm data:validate</code> &amp; <code>ratchet</code></td><td>PASS</td><td>150 parts, 99.1% Core 8 fill; ratchet <code>{"@rig/db":4,"@rig/engine":119,"@rig/schema":13}</code></td></tr>
+        <tr><td><code>pnpm build</code> &amp; <code>bundle:check</code></td><td>PASS</td><td><code>/build</code> JS 59.8 KB gz (cap 250 KB gz)</td></tr>
+        <tr><td><code>GET /api/catalog</code></td><td>PASS</td><td>HTTP 200, 150 parts, 19.54 KiB gz, <code>s-maxage=3600</code></td></tr>
+        <tr><td><code>pnpm db:size</code></td><td>PASS</td><td>17 MB (cap 50 MB)</td></tr>
+        <tr><td><code>pnpm e2e</code></td><td>PASS</td><td>26/26 Playwright tests green (builder, PSU length, GPU+front rad, unverified, picker filters, keyboard-only, smoke, theme, calm-layout, axe)</td></tr>
+        <tr><td><code>pnpm e2e:visual</code></td><td>PASS</td><td>16/16 baselines green &amp; approved by Test Thread (4 updated <code>/build</code>, 4 new <code>/parts/gpu</code>, 8 unchanged <code>/</code> &amp; <code>/status</code>)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Follow-Up Polish Noted for M4</h2>
+    <ul>
+      <li>Use raw unclamped wattage percentage for bar severity color so overloaded builds (&gt; 100%) render red (<code>--status-err</code>).</li>
+      <li>Add <code>pnpm bundle:check</code> after <code>pnpm build</code> in <code>.github/workflows/ci.yml</code> for local/CI parity.</li>
+    </ul>
+  </div>
+</body>
+</html>

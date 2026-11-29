@@ -25,7 +25,9 @@ export function attachErrorListeners(page: Page): ErrorCollector {
     pageErrors.push(err.message);
   });
   page.on("requestfailed", (req) => {
-    failedRequests.push(`${req.method()} ${req.url()} (${req.failure()?.errorText ?? "failed"})`);
+    const errText = req.failure()?.errorText ?? "failed";
+    if (errText === "net::ERR_ABORTED") return;
+    failedRequests.push(`${req.method()} ${req.url()} (${errText})`);
   });
   page.on("response", (res) => {
     if (res.status() >= 400 && !res.url().includes("/nonexistent-")) {

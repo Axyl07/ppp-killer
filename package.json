@@ -15,6 +15,7 @@
     "data:validate": "tsx scripts/data-validate.ts",
     "ratchet": "node scripts/test-ratchet.mjs",
     "build": "pnpm --filter @rig/web build",
+    "bundle:check": "node scripts/bundle-check.mjs",
     "dev": "pnpm --filter @rig/web dev",
     "db:local": "bash scripts/db-local.sh start",
     "db:local:stop": "bash scripts/db-local.sh stop",
@@ -28,7 +29,7 @@
     "e2e:visual": "TZ=Asia/Kolkata APP_NOW=2026-11-01T12:00:00+05:30 DEMO_MODE=1 pnpm --filter @rig/web e2e:visual",
     "recon": "tsx scripts/recon.ts",
     "verify:fast": "pnpm lint && pnpm typecheck && pnpm test:unit",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate && pnpm ratchet && pnpm build && pnpm db:size && pnpm e2e"
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm data:validate && pnpm ratchet && pnpm build && pnpm bundle:check && pnpm db:size && pnpm e2e"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

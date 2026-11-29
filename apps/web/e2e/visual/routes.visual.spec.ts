@@ -4,6 +4,7 @@ import { attachErrorListeners, installFrozenClock } from "../helpers/calm-layout
 const ROUTES = [
   { path: "/", name: "home" },
   { path: "/build", name: "build" },
+  { path: "/parts/gpu", name: "parts-gpu" },
   { path: "/status", name: "status" },
 ] as const;
 
@@ -27,6 +28,9 @@ test.describe("@visual M0 route baselines", () => {
           const errors = attachErrorListeners(page);
 
           await page.goto(route.path, { waitUntil: "networkidle" });
+          if (route.path.startsWith("/parts/")) {
+            await expect(page.locator('[data-testid^="picker-row-"]').first()).toBeVisible();
+          }
           await page.evaluate(async () => {
             await document.fonts.ready;
           });

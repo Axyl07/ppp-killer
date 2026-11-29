@@ -62,71 +62,68 @@ export function evaluateBuild(build: ResolvedBuild, opts?: EvaluateOptions): Eva
   };
 }
 
-function withCandidate(
-  build: ResolvedBuild,
+function setSlotOnScratch(
+  scratch: ResolvedBuild,
+  base: ResolvedBuild,
   slot: PartCategory,
   candidate: CatalogPart,
-): ResolvedBuild {
+): void {
   switch (slot) {
     case "cpu":
-      return { ...build, cpu: candidate as PartByCategory<"cpu"> };
+      scratch.cpu = candidate as PartByCategory<"cpu">;
+      return;
     case "cpu_cooler":
-      return { ...build, cpu_cooler: candidate as PartByCategory<"cpu_cooler"> };
+      scratch.cpu_cooler = candidate as PartByCategory<"cpu_cooler">;
+      return;
     case "motherboard":
-      return { ...build, motherboard: candidate as PartByCategory<"motherboard"> };
+      scratch.motherboard = candidate as PartByCategory<"motherboard">;
+      return;
     case "gpu":
-      return { ...build, gpu: candidate as PartByCategory<"gpu"> };
+      scratch.gpu = candidate as PartByCategory<"gpu">;
+      return;
     case "case":
-      return { ...build, case: candidate as PartByCategory<"case"> };
+      scratch.case = candidate as PartByCategory<"case">;
+      return;
     case "psu":
-      return { ...build, psu: candidate as PartByCategory<"psu"> };
+      scratch.psu = candidate as PartByCategory<"psu">;
+      return;
     case "ups":
-      return { ...build, ups: candidate as PartByCategory<"ups"> };
+      scratch.ups = candidate as PartByCategory<"ups">;
+      return;
     case "memory":
-      return {
-        ...build,
-        memory: [...build.memory, { part: candidate as PartByCategory<"memory">, qty: 1 }],
-      };
+      scratch.memory = [...base.memory, { part: candidate as PartByCategory<"memory">, qty: 1 }];
+      return;
     case "storage":
-      return {
-        ...build,
-        storage: [...build.storage, { part: candidate as PartByCategory<"storage">, qty: 1 }],
-      };
+      scratch.storage = [...base.storage, { part: candidate as PartByCategory<"storage">, qty: 1 }];
+      return;
     case "monitor":
-      return {
-        ...build,
-        monitor: [...build.monitor, { part: candidate as PartByCategory<"monitor">, qty: 1 }],
-      };
+      scratch.monitor = [...base.monitor, { part: candidate as PartByCategory<"monitor">, qty: 1 }];
+      return;
+  }
+}
+
+function appendAll(target: Issue[], src: Issue[]): void {
+  for (let i = 0; i < src.length; i += 1) {
+    const item = src[i];
+    if (item) target.push(item);
   }
 }
 
 /**
  * Runs only rule groups that can be affected by changing `slot` — identical semantics
- * to full evaluation for `slot`-relevant issues, with ~5x lower latency for 500-part pickers.
+ * to full evaluation for `slot`-relevant issues, with minimal allocations for 500-part pickers.
  */
 function evaluateSlotIssues(build: ResolvedBuild, slot: PartCategory): Issue[] {
   const issues: Issue[] = [];
 
-  const needsPower =
-    slot === "cpu" ||
-    slot === "cpu_cooler" ||
-    slot === "motherboard" ||
-    slot === "memory" ||
-    slot === "storage" ||
-    slot === "gpu" ||
-    slot === "case" ||
-    slot === "psu" ||
-    slot === "ups" ||
-    slot === "monitor";
-
-  if (slot === "cpu" || slot === "motherboard" || slot === "gpu") {
-    issues.push(...checkCpuMoboRules(build));
+  if (slot === "cpu" || slot === "motherboard") {
+    appendAll(issues, checkCpuMoboRules(build));
   }
   if (slot === "cpu" || slot === "motherboard" || slot === "memory") {
-    issues.push(...checkMemoryRules(build));
+    appendAll(issues, checkMemoryRules(build));
   }
   if (slot === "motherboard" || slot === "case" || slot === "psu" || slot === "storage") {
-    issues.push(...checkFormFactorRules(build));
+    appendAll(issues, checkFormFactorRules(build));
   }
   if (
     slot === "cpu" ||
@@ -135,15 +132,15 @@ function evaluateSlotIssues(build: ResolvedBuild, slot: PartCategory): Issue[] {
     slot === "gpu" ||
     slot === "memory"
   ) {
-    issues.push(...checkCoolerGpuRules(build).issues);
+    appendAll(issues, checkCoolerGpuRules(build).issues);
   }
   if (slot === "motherboard" || slot === "case" || slot === "storage") {
-    issues.push(...checkStorageRules(build));
+    appendAll(issues, checkStorageRules(build));
   }
-  if (needsPower && (build.psu || build.ups)) {
+  if (build.psu || build.ups) {
     const power = computePowerSummary(build);
     const ups = build.ups ? computeUpsSummary(build, power) : undefined;
-    issues.push(...checkPowerUpsRules(build, power, ups));
+    appendAll(issues, checkPowerUpsRules(build, power, ups));
   }
 
   return issues;
@@ -153,20 +150,20 @@ function issueSignature(i: Issue): string {
   return `${i.ruleId}:${i.severity}:${i.slots.join(",")}:${i.title}`;
 }
 
-function evaluateCandidateAgainstBaseline(
-  build: ResolvedBuild,
+function evaluateScratchAgainstBaseline(
+  nextBuild: ResolvedBuild,
   slot: PartCategory,
-  candidate: CatalogPart,
   baselineSignatures: ReadonlySet<string>,
 ): CandidateCheckResult {
-  const nextBuild = withCandidate(build, slot, candidate);
   const slotIssues = evaluateSlotIssues(nextBuild, slot);
 
   const relevantIssues: Issue[] = [];
   let hasError = false;
   let hasPrimaryUnverified = false;
 
-  for (const issue of slotIssues) {
+  for (let i = 0; i < slotIssues.length; i += 1) {
+    const issue = slotIssues[i];
+    if (!issue) continue;
     if (issue.slots.includes(slot) || !baselineSignatures.has(issueSignature(issue))) {
       relevantIssues.push(issue);
       if (issue.severity === "error") hasError = true;
@@ -187,7 +184,9 @@ export function checkCandidate(
   candidate: CatalogPart,
 ): CandidateCheckResult {
   const baselineSigs = new Set(evaluateSlotIssues(build, slot).map(issueSignature));
-  return evaluateCandidateAgainstBaseline(build, slot, candidate, baselineSigs);
+  const scratch: ResolvedBuild = { ...build };
+  setSlotOnScratch(scratch, build, slot, candidate);
+  return evaluateScratchAgainstBaseline(scratch, slot, baselineSigs);
 }
 
 /**
@@ -199,13 +198,19 @@ export function filterCompatibleParts<P extends CatalogPart>(
   candidates: readonly P[],
 ): CandidateVerdict<P>[] {
   const baselineSigs = new Set(evaluateSlotIssues(build, category).map(issueSignature));
+  const scratch: ResolvedBuild = { ...build };
+  const results = new Array<CandidateVerdict<P>>(candidates.length);
 
-  return candidates.map((part) => {
-    const res = evaluateCandidateAgainstBaseline(build, category, part, baselineSigs);
-    return {
+  for (let i = 0; i < candidates.length; i += 1) {
+    const part = candidates[i] as P;
+    setSlotOnScratch(scratch, build, category, part);
+    const res = evaluateScratchAgainstBaseline(scratch, category, baselineSigs);
+    results[i] = {
       part,
       verdict: res.verdict,
       issues: res.issues,
     };
-  });
+  }
+
+  return results;
 }
