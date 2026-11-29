@@ -1,6 +1,8 @@
 import { brands, getDb, partOffersCurrent, parts, retailers } from "@rig/db";
+import { filterVisibleOffers, isOfferUsableForOptimization } from "@rig/pricing";
 import { CatalogPartSchema } from "@rig/schema";
 import { asc, eq } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import type {
   CatalogOffer,
   CatalogRetailerInfo,
@@ -9,9 +11,8 @@ import type {
 } from "./catalog-types";
 import { getNow, isDemoMode } from "./now";
 
-export async function buildCatalogSnapshot(): Promise<CatalogSnapshot> {
+async function queryCatalogSnapshot(demo: boolean): Promise<CatalogSnapshot> {
   const db = getDb();
-  const demo = isDemoMode();
   const now = getNow();
 
   const [brandRows, retailerRows, partRows, offerRows] = await Promise.all([
@@ -62,20 +63,21 @@ export async function buildCatalogSnapshot(): Promise<CatalogSnapshot> {
       specs: row.specs,
     });
 
-    const partOffers = (offersByPart.get(row.id) ?? []).sort((a, b) => {
+    const visibleOffers = filterVisibleOffers(offersByPart.get(row.id) ?? [], now).sort((a, b) => {
+      if (a.freshness !== b.freshness) return a.freshness === "live" ? -1 : 1;
       if (a.stock === "in_stock" && b.stock !== "in_stock") return -1;
       if (a.stock !== "in_stock" && b.stock === "in_stock") return 1;
       if (a.priceInr !== b.priceInr) return a.priceInr - b.priceInr;
       return a.retailerId.localeCompare(b.retailerId);
     });
 
-    const bestInStock = partOffers.find((o) => o.stock === "in_stock") ?? null;
+    const bestInStock = visibleOffers.find((o) => isOfferUsableForOptimization(o, now)) ?? null;
 
     snapshotParts.push({
       ...parsed,
       brand: brandNameById.get(row.brandId) ?? row.brandId,
       best: bestInStock,
-      offers: partOffers,
+      offers: visibleOffers,
     });
   }
 
@@ -85,4 +87,20 @@ export async function buildCatalogSnapshot(): Promise<CatalogSnapshot> {
     retailers: retailerMap,
     parts: snapshotParts,
   };
+}
+
+export async function buildCatalogSnapshot(): Promise<CatalogSnapshot> {
+  const demo = isDemoMode();
+  const clockKey = process.env.APP_NOW ?? "live";
+  try {
+    const cached = unstable_cache(
+      () => queryCatalogSnapshot(demo),
+      ["rig-catalog-snapshot", String(demo), clockKey],
+      { tags: ["catalog", "prices"], revalidate: 3600 },
+    );
+    return await cached();
+  } catch {
+    // Fallback outside Next.js request/incremental-cache context (e.g. direct unit calls)
+    return queryCatalogSnapshot(demo);
+  }
 }

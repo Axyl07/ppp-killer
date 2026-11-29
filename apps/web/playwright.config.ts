@@ -43,6 +43,7 @@ export default defineConfig({
           TZ: "Asia/Kolkata",
           APP_NOW: FROZEN_NOW,
           DEMO_MODE: process.env.DEMO_MODE ?? "1",
+          REVALIDATE_SECRET: process.env.REVALIDATE_SECRET ?? "ci-revalidate-secret",
           DATABASE_URL:
             process.env.DATABASE_URL ?? "postgresql://postgres@127.0.0.1:54329/rigcraft",
         },

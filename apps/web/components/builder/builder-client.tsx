@@ -2,6 +2,12 @@
 
 import { evaluateBuild, resolveBuild } from "@rig/engine";
 import {
+  type CartItem,
+  type OptimizerMode,
+  optimizeAllModes,
+  type PricedOffer,
+} from "@rig/pricing";
+import {
   type BuildV1,
   CATEGORY_LABELS,
   CORE_CATEGORIES,
@@ -12,7 +18,7 @@ import {
   type PartCategory,
   SECONDARY_CATEGORIES,
 } from "@rig/schema";
-import { Check, ChevronDown, Link2, Plus, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, Link2, Plus, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -42,6 +48,7 @@ export function BuilderClient() {
   const clearBuild = useBuildStore((s) => s.clearBuild);
 
   const [copiedLink, setCopiedLink] = useState(false);
+  const [optMode, setOptMode] = useState<OptimizerMode>("split");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<{
     build: BuildV1;
@@ -124,34 +131,37 @@ export function BuilderClient() {
     return (build.items.ups ? 1 : 0) + (build.items.monitor.length > 0 ? 1 : 0);
   }, [build]);
 
-  const totalPriceInr = useMemo(() => {
-    let total = 0;
-    const addSingle = (id: string | undefined) => {
-      if (!id) return;
-      const part = catalogById.get(id);
-      if (part?.best) total += part.best.priceInr;
+  const cartItems = useMemo<CartItem[]>(() => {
+    const out: CartItem[] = [];
+    const pushSingle = (id: string | undefined) => {
+      if (id) out.push({ partId: id, qty: 1 });
     };
-    addSingle(build.items.cpu);
-    addSingle(build.items.cpu_cooler);
-    addSingle(build.items.motherboard);
-    addSingle(build.items.gpu);
-    addSingle(build.items.case);
-    addSingle(build.items.psu);
-    addSingle(build.items.ups);
-    for (const m of build.items.memory) {
-      const part = catalogById.get(m.id);
-      if (part?.best) total += part.best.priceInr * m.qty;
+    pushSingle(build.items.cpu);
+    pushSingle(build.items.cpu_cooler);
+    pushSingle(build.items.motherboard);
+    pushSingle(build.items.gpu);
+    pushSingle(build.items.case);
+    pushSingle(build.items.psu);
+    pushSingle(build.items.ups);
+    for (const m of build.items.memory) out.push({ partId: m.id, qty: m.qty });
+    for (const s of build.items.storage) out.push({ partId: s.id, qty: s.qty });
+    for (const d of build.items.monitor) out.push({ partId: d.id, qty: d.qty });
+    return out;
+  }, [build]);
+
+  const optimizedByMode = useMemo(() => {
+    const offersMap = new Map<string, readonly PricedOffer[]>();
+    if (catalog) {
+      for (const part of catalog.parts) {
+        offersMap.set(part.id, part.offers);
+      }
     }
-    for (const s of build.items.storage) {
-      const part = catalogById.get(s.id);
-      if (part?.best) total += part.best.priceInr * s.qty;
-    }
-    for (const d of build.items.monitor) {
-      const part = catalogById.get(d.id);
-      if (part?.best) total += part.best.priceInr * d.qty;
-    }
-    return total;
-  }, [build, catalogById]);
+    const snapshotNow = catalog ? new Date(catalog.generatedAt) : new Date();
+    return optimizeAllModes(cartItems, offersMap, snapshotNow);
+  }, [cartItems, catalog]);
+
+  const activeOpt = optimizedByMode[optMode];
+  const totalPriceInr = activeOpt.totalInr;
 
   const encodedParam = useMemo(() => {
     if (!hasAnySelectedParts(build) || idToShortId.size === 0) return "";
@@ -245,9 +255,18 @@ export function BuilderClient() {
     if (isSingleSlot(category)) {
       const selectedId = build.items[category as SingleSlot];
       const part = selectedId ? catalogById.get(selectedId) : undefined;
-      const storeName = part?.best
-        ? (catalog?.retailers[part.best.retailerId]?.name ?? part.best.retailerId)
-        : "—";
+      const assigned = selectedId ? activeOpt.assignments[selectedId] : undefined;
+      const isUncovered = Boolean(
+        catalog && selectedId && activeOpt.uncoveredPartIds.includes(selectedId),
+      );
+      const displayPrice = assigned ? assigned.lineTotalInr : null;
+      const storeId = assigned?.retailerId;
+      const storeUrl = assigned?.url;
+      const storeName = isUncovered
+        ? "Unavailable"
+        : storeId
+          ? (catalog?.retailers[storeId]?.name ?? storeId)
+          : "—";
 
       return (
         <div
@@ -258,14 +277,31 @@ export function BuilderClient() {
         >
           <div className="text-sm font-medium text-[var(--text)]">{CATEGORY_LABELS[category]}</div>
 
-          <div data-price className="tabular-nums text-right text-sm text-[var(--text)] md:order-4">
-            {part?.best ? formatINR(part.best.priceInr) : formatINR(0)}
-          </div>
+          {part && isUncovered ? (
+            <div
+              data-testid={`row-price-unavailable-${category}`}
+              className="text-right font-mono-spec text-xs text-[var(--status-warn)] md:order-4"
+            >
+              —
+            </div>
+          ) : (
+            <div
+              data-price
+              className="tabular-nums text-right text-sm text-[var(--text)] md:order-4"
+            >
+              {part ? formatINR(displayPrice ?? 0) : formatINR(0)}
+            </div>
+          )}
 
           <div className="min-w-0 text-xs md:order-2 md:text-sm" data-clip-check>
             {part ? (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-medium text-[var(--text)]">{part.name}</span>
+                <Link
+                  href={`/parts/${category}/${part.id}`}
+                  className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                >
+                  {part.name}
+                </Link>
                 {part.specConfidence === "unverified" ? (
                   <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
                     Unverified specs
@@ -281,7 +317,21 @@ export function BuilderClient() {
             {part ? formatKeySpec(part) : "—"}
           </div>
 
-          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">{storeName}</div>
+          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">
+            {storeUrl ? (
+              <a
+                href={storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+              >
+                <span className="truncate">{storeName}</span>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+            ) : (
+              storeName
+            )}
+          </div>
 
           <div className="flex items-center justify-end gap-1.5 md:order-6">
             <Link
@@ -356,10 +406,16 @@ export function BuilderClient() {
 
     return entries.map((entry, idx) => {
       const part = catalogById.get(entry.id);
-      const linePrice = part?.best ? part.best.priceInr * entry.qty : 0;
-      const storeName = part?.best
-        ? (catalog?.retailers[part.best.retailerId]?.name ?? part.best.retailerId)
-        : "—";
+      const assigned = activeOpt.assignments[entry.id];
+      const isUncovered = Boolean(catalog && activeOpt.uncoveredPartIds.includes(entry.id));
+      const linePrice = assigned ? assigned.lineTotalInr : null;
+      const storeId = assigned?.retailerId;
+      const storeUrl = assigned?.url;
+      const storeName = isUncovered
+        ? "Unavailable"
+        : storeId
+          ? (catalog?.retailers[storeId]?.name ?? storeId)
+          : "—";
 
       return (
         <div
@@ -372,13 +428,34 @@ export function BuilderClient() {
             {idx === 0 ? CATEGORY_LABELS[category] : ""}
           </div>
 
-          <div data-price className="tabular-nums text-right text-sm text-[var(--text)] md:order-4">
-            {formatINR(linePrice)}
-          </div>
+          {isUncovered ? (
+            <div
+              data-testid={`row-price-unavailable-${category}-${entry.id}`}
+              className="text-right font-mono-spec text-xs text-[var(--status-warn)] md:order-4"
+            >
+              —
+            </div>
+          ) : (
+            <div
+              data-price
+              className="tabular-nums text-right text-sm text-[var(--text)] md:order-4"
+            >
+              {formatINR(linePrice ?? 0)}
+            </div>
+          )}
 
           <div className="min-w-0 text-xs md:order-2 md:text-sm" data-clip-check>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium text-[var(--text)]">{part?.name ?? entry.id}</span>
+              {part ? (
+                <Link
+                  href={`/parts/${category}/${part.id}`}
+                  className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                >
+                  {part.name}
+                </Link>
+              ) : (
+                <span className="font-medium text-[var(--text)]">{entry.id}</span>
+              )}
               <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--text-secondary)]">
                 <button
                   type="button"
@@ -405,7 +482,21 @@ export function BuilderClient() {
             {part ? formatKeySpec(part) : "—"}
           </div>
 
-          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">{storeName}</div>
+          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">
+            {storeUrl ? (
+              <a
+                href={storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+              >
+                <span className="truncate">{storeName}</span>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+            ) : (
+              storeName
+            )}
+          </div>
 
           <div className="flex items-center justify-end gap-1.5 md:order-6">
             {idx === entries.length - 1 ? (
@@ -672,11 +763,61 @@ export function BuilderClient() {
             ) : null}
           </div>
 
-          <p className="border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
-            {loading
-              ? "Loading Indian catalog snapshot..."
-              : "Prices reflect lowest in-stock Indian retailer offers. Store comparison lands in M5."}
-          </p>
+          {cartItems.length > 0 ? (
+            <div className="space-y-2 border-t border-[var(--border)] pt-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[var(--muted)]">Cart Optimizer</span>
+                <span
+                  data-testid="optimizer-stores-count"
+                  className="font-mono-spec text-[11px] text-[var(--text-secondary)]"
+                >
+                  {activeOpt.storesUsed.length}{" "}
+                  {activeOpt.storesUsed.length === 1 ? "store" : "stores"}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
+                {(
+                  [
+                    ["split", "Split"],
+                    ["best_two", "Best 2"],
+                    ["single_store", "Single"],
+                  ] as const
+                ).map(([modeKey, label]) => (
+                  <button
+                    key={modeKey}
+                    type="button"
+                    onClick={() => setOptMode(modeKey)}
+                    data-testid={`opt-mode-${modeKey}`}
+                    aria-pressed={optMode === modeKey}
+                    className={`rounded px-1.5 py-1 font-medium ${
+                      optMode === modeKey
+                        ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "text-[var(--muted)] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {activeOpt.uncoveredPartIds.length > 0 ? (
+                <p
+                  data-testid="optimizer-uncovered"
+                  className="font-mono-spec text-[11px] text-[var(--status-warn)]"
+                >
+                  {activeOpt.uncoveredPartIds.length} item(s) unavailable in this mode.
+                </p>
+              ) : null}
+              <p className="text-[11px] text-[var(--muted)]">
+                Shipping not included · live in-stock offers only.
+              </p>
+            </div>
+          ) : (
+            <p className="border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
+              {loading
+                ? "Loading Indian catalog snapshot..."
+                : "Prices reflect lowest in-stock Indian retailer offers. Store comparison lands in M5."}
+            </p>
+          )}
         </aside>
       </div>
     </div>

@@ -476,7 +476,12 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-medium text-[var(--text)]">{part.name}</span>
+                      <Link
+                        href={`/parts/${category}/${part.id}`}
+                        className="text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                      >
+                        {part.name}
+                      </Link>
                       {verdict === "unverified" || part.specConfidence === "unverified" ? (
                         <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
                           Unverified
