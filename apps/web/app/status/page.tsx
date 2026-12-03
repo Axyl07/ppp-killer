@@ -1,10 +1,16 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { getDb, retailers, scrapeRuns } from "@rig/db";
 import { desc } from "drizzle-orm";
+import type { Metadata } from "next";
 import { formatISTDateTime, getNow } from "@/lib/now";
+import staticRetailers from "../../../../data/retailers.json";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Retailer Sync Status",
+  description:
+    "Live sync telemetry, IST timestamps, and match coverage for Indian PC hardware retailers.",
+};
 
 interface StoreStatusRow {
   id: string;
@@ -66,20 +72,12 @@ async function loadRetailerStatus(): Promise<{
       };
     }
   } catch {
-    // Fallback to static retailers.json when DB is not seeded yet
+    // Fallback to static retailers.json when DB is unavailable
   }
 
-  const raw = readFileSync(join(process.cwd(), "../../data/retailers.json"), "utf8");
-  const parsed = JSON.parse(raw) as Array<{
-    id: string;
-    name: string;
-    platform: string;
-    enabled: boolean;
-    notes?: string;
-  }>;
   return {
     source: "fallback",
-    rows: parsed.map((r) => ({
+    rows: staticRetailers.map((r) => ({
       id: r.id,
       name: r.name,
       platform: r.platform,
@@ -184,7 +182,7 @@ export default async function StatusPage() {
                     ? `${run.listingsParsed} parsed · ${run.listingsMatched} matched (${matchPct}%)`
                     : store.enabled
                       ? "Scheduled daily (02:47 IST)"
-                      : "Deferred to M8"}
+                      : "Deferred (throttled / v1.1)"}
                 </div>
               </div>
             );

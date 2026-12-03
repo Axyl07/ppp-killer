@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       store:
-        description: "Optional single store id (primeabgb, mdcomputers)"
+        description: "Optional single store id (primeabgb, mdcomputers, vedant)"
         required: false
         default: ""
       dry_run:

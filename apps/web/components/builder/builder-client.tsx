@@ -20,7 +20,7 @@ import {
 } from "@rig/schema";
 import { Check, ChevronDown, ExternalLink, Link2, Plus, Share2, Trash2, X } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CompatPanel } from "@/components/compat/compat-panel";
 import { useCatalog } from "@/lib/catalog-client";
@@ -34,10 +34,13 @@ import {
   useBuildStore,
 } from "@/lib/store";
 
-export function BuilderClient() {
+export function BuilderClient({
+  initialEncodedLink = null,
+}: {
+  initialEncodedLink?: string | null;
+}) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const { catalog, loading } = useCatalog();
+  const { catalog } = useCatalog();
 
   const build = useBuildStore((s) => s.build);
   const hydrated = useBuildStore((s) => s.hydrated);
@@ -83,7 +86,7 @@ export function BuilderClient() {
   }, [catalog]);
 
   // Handle `/build?l=...` import cleanly once catalog & store are hydrated
-  const linkParam = searchParams.get("l");
+  const linkParam = initialEncodedLink;
   useEffect(() => {
     if (!linkParam || !catalog || !hydrated) return;
     if (processedParamRef.current === linkParam) return;
@@ -846,9 +849,8 @@ export function BuilderClient() {
             </div>
           ) : (
             <p className="border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
-              {loading
-                ? "Loading Indian catalog snapshot..."
-                : "Prices reflect lowest in-stock Indian retailer offers. Store comparison lands in M5."}
+              Prices reflect lowest in-stock Indian retailer offers across split, best-2, or
+              single-store carts.
             </p>
           )}
         </aside>

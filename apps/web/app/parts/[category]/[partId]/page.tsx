@@ -222,7 +222,12 @@ export default async function PartDetailPage({
         </p>
       </div>
 
-      <PartDetailClient data={detail} />
+      <PartDetailClient
+        data={{
+          ...detail,
+          history: { ...detail.history, perRetailer: [] },
+        }}
+      />
 
       <section
         data-layout-check

@@ -53,6 +53,14 @@
     <p><strong>Decision:</strong> Add and enable <code>vedantAdapter</code> reusing the shared OpenCart parser on robots-allowed base category paths only (zero disallowed query params). Keep <code>elitehubs</code> and <code>vishalperipherals</code> disabled (<code>enabled: false</code>) until GitHub Actions runner recon (H1) confirms unthrottled access.</p>
     <p><strong>Consequence:</strong> Three active Indian store adapters run cleanly with zero robots.txt or anti-bot violations; catalog snapshot remains well under the 250 KB gzip cap (no per-category split needed).</p>
   </div>
+
+  <div class="adr">
+    <div class="meta">ADR-005 · 2026-11-29 · M9</div>
+    <h2>Production deploy-readiness verified locally under <code>DEMO_MODE=0</code>; external cloud deploy gated on H1–H5</h2>
+    <p><strong>Context:</strong> Section 17 M9 requires production verification with <code>DEMO_MODE=0</code>, seed purge, scrape ingestion, <code>E2E_BASE_URL</code> smoke/share/card verification, and 3-run mobile Lighthouse medians (Performance ≥ 90, Accessibility 100, CLS &lt; 0.05, LCP &lt; 2.5 s). External accounts for GitHub (H1), Neon (H2), Vercel (H3), manufacturer spot-check sign-off (H4), and store ToS review (H5) remain user-owned human gates.</p>
+    <p><strong>Decision:</strong> Ship full production hardening (dynamic <code>/sitemap.xml</code> covering all 170 active parts, dynamic <code>/robots.txt</code>, calm 404/500/global error boundaries, real-data-only home price drops, zero-warning Turbopack build with static JSON imports, and Critical FOFT typography — inlining the 16 KB ASCII+INR <code>Inter-Regular</code> WOFF2 in CSS while loading secondary weights and <code>JetBrainsMono</code> post-hydration via <code>FontLoader</code> with immutable cache headers and <code>&lt;noscript&gt;</code> fallback), verify the full <code>DEMO_MODE=0</code> + fixture scrape + <code>E2E_BASE_URL</code> pipeline against a live local production server, and pass 3-run mobile Lighthouse audits via <code>scripts/lighthouse-audit.mjs</code>.</p>
+    <p><strong>Consequence:</strong> The repository is 100% ready for one-click push and deployment as soon as the user completes Human Gates H1–H5, with zero unverified shortcuts.</p>
+  </div>
 </div>
 </body>
 </html>

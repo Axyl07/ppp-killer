@@ -43,7 +43,7 @@ const VIEWPORTS = [
 
 const THEMES = ["dark", "light"] as const;
 
-test.describe("@visual M0–M7 route baselines", () => {
+test.describe("@visual M0–M9 v1.0.0 route baselines", () => {
   test.beforeAll(async () => {
     const dbHandle = createDb();
     const pgDb = dbHandle.db as PgDb;

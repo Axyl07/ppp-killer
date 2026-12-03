@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RigCraft IN — Milestone M9 &amp; v1.0.0 Release Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.55; color: #e2e8f0; background: #0f172a; }
+    h1, h2 { color: #f8fafc; }
+    code { background: #1e293b; padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #334155; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #1e293b; }
+    .pass { color: #4ade80; font-weight: 600; }
+    .pending { color: #fbbf24; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Milestone M9 — Production Hardening, Performance &amp; v1.0.0 Release</h1>
+  <p><strong>Status:</strong> <span class="pass">PASS (Test Thread Runs #17 &amp; #18)</span> · <strong>Release Tag:</strong> <code>v1.0.0</code></p>
+
+  <h2>What Shipped in M9</h2>
+  <ul>
+    <li><strong>Mobile Performance &amp; Critical FOFT Typography:</strong> Replaced 176 KB external variable Google Fonts with ASCII+INR subsetted local WOFF2 fonts: 16 KB <code>Inter-Regular</code> inlined in <code>apps/web/app/inter-regular.css</code> for zero-RTT first paint, and secondary weights (<code>Inter-Medium</code>, <code>Inter-SemiBold</code>, <code>JetBrainsMono-Regular</code>) deferred post-hydration via <code>apps/web/components/layout/font-loader.tsx</code> loading <code>/fonts/secondary.css</code> (with <code>&lt;noscript&gt;</code> fallback and immutable 1-year <code>Cache-Control</code> headers in <code>apps/web/next.config.ts</code>). Removed <code>&lt;Suspense&gt;</code> + <code>useSearchParams()</code> from <code>/build</code> (server-passed <code>initialEncodedLink</code>) to eliminate hydration CLS, and trimmed unused <code>history.perRetailer</code> from SSR props on part detail pages (keeping full <code>perRetailer</code> on <code>/api/parts/[id]/history</code>).</li>
+    <li><strong>SEO &amp; Error Boundaries:</strong> Added dynamic <code>/sitemap.xml</code> (<code>apps/web/app/sitemap.ts</code> covering core routes, 10 categories, 8 featured builds, and all 170 active part detail URLs), dynamic <code>/robots.txt</code> (<code>apps/web/app/robots.ts</code> respecting runtime <code>APP_URL</code>), and calm 404 / 500 / global error boundaries (<code>not-found.tsx</code>, <code>error.tsx</code>, <code>global-error.tsx</code>).</li>
+    <li><strong>Real-Data Home Price Drops &amp; UI Polish:</strong> Added <code>apps/web/lib/drops-server.ts</code> so Home <code>/</code> displays live scraped price drops (<code>source='scrape'</code>, <code>&lt;= 36h</code>, <code>&gt;= 5%</code> off MRP) or an honest empty state under demo mode. Added <code>Methodology</code> footer link, updated demo ribbon and deferred store badge copy, statically imported <code>data/retailers.json</code> on <code>/status</code> (0 Turbopack warnings), added <code>vedant</code> to <code>.github/workflows/scrape.yml</code> dispatch inputs, and added <code>apps/web/e2e/hardening.spec.ts</code>.</li>
+    <li><strong>Launch Documentation &amp; Audit Harness:</strong> Completed <code>README.md</code> (architecture Mermaid diagram, embedded screenshots, setup &amp; verification commands, free-tier notes), added <code>ADR-005</code> in <code>docs/decisions.html</code>, and added <code>scripts/lighthouse-audit.mjs</code> for reproducible 3-run mobile Lighthouse verification over Playwright Chromium CDP.</li>
+  </ul>
+
+  <h2>Independent Verification Evidence (Test Thread Runs #17 &amp; #18)</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Measured Result</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>pnpm verify</code> (10 stages)</td><td>Biome clean, <code>calm-check</code> 0 violations, 7/7 typecheck clean, <strong>173/173</strong> unit tests across 19 files (<code>@rig/engine</code> 99.01% L / 92.51% B, <code>@rig/pricing</code> 99.05% L / 92.30% B, <code>@rig/recommender</code> 99.76% L / 90.90% B), <code>data:validate</code> 170 parts / 99.2% Core 8 fill, <code>match:eval</code> 530 rows / <strong>100.00%</strong> P / <strong>98.17%</strong> R / 0 HG violations, ratchet pass, Next.js 16.4.6 build 0 warnings, <code>/build</code> JS <strong>63.1 KB gz</strong> (&le; 250 KB), DB <strong>13 MB</strong> (&lt; 50 MB), <strong>39/39</strong> E2E.</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td><code>pnpm e2e:visual</code></td><td><strong>44/44</strong> visual baselines approved across all 11 routes &times; 2 viewports &times; 2 themes (desktop/mobile &times; dark/light) with crisp Inter + JetBrains Mono typography and tabular <code>₹</code>.</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>Mobile Lighthouse (Pass 1 — Test Thread #18)</td><td><code>/build</code>: Perf <strong>97</strong>, A11y <strong>100</strong>, CLS <strong>0.0012</strong>, LCP <strong>1876 ms</strong>.<br/><code>/parts/gpu/gpu-msi-rtx-5070-ventus-2x-oc-12g</code>: Perf <strong>94</strong>, A11y <strong>100</strong>, CLS <strong>0.0064</strong>, LCP <strong>2340 ms</strong>.</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td>Mobile Lighthouse (Pass 2 — Test Thread #18)</td><td><code>/build</code>: Perf <strong>94</strong>, A11y <strong>100</strong>, CLS <strong>0.0012</strong>, LCP <strong>1990 ms</strong>.<br/><code>/parts/gpu/gpu-msi-rtx-5070-ventus-2x-oc-12g</code>: Perf <strong>96</strong>, A11y <strong>100</strong>, CLS <strong>0.0068</strong>, LCP <strong>1871 ms</strong>.</td><td><span class="pass">PASS</span></td></tr>
+      <tr><td><code>DEMO_MODE=0</code> End-to-End Simulation (Test Thread #17)</td><td><code>db:purge-seed</code> left 0 seed rows; <code>pnpm scrape --all --fixtures</code> ingested <code>primeabgb</code> (24/20), <code>mdcomputers</code> (23/16), <code>vedant</code> (24/21) all <code>ok</code>; <code>/api/catalog</code> returned <code>demo: false</code>, 0 seed offers, 57 live scraped offers (16.31 KiB gz); <code>/</code> hid demo ribbon and rendered 4 real scraped drops; <code>POST /api/share</code> + <code>/b/[slug]/card.png</code> returned <code>200 image/png</code> <code>1200&times;630</code>; <code>E2E_BASE_URL</code> subset passed <strong>17/17</strong>; clean seeded dev DB restored via <code>db:reset</code>.</td><td><span class="pass">PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>User-Owned Human Gates for Public Production Launch</h2>
+  <table>
+    <thead><tr><th>Gate</th><th>Owner Action Required</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>H1</code></td><td>Create public GitHub repo, push <code>main</code> &amp; tags (<code>v1.0.0</code>), configure Actions secrets (<code>DATABASE_URL</code>, <code>APP_URL</code>, <code>REVALIDATE_SECRET</code>).</td><td><span class="pending">PENDING USER</span></td></tr>
+      <tr><td><code>H2</code></td><td>Provision Neon Free Tier PostgreSQL database, run <code>pnpm db:migrate</code> against Neon, verify pooled connection string.</td><td><span class="pending">PENDING USER</span></td></tr>
+      <tr><td><code>H3</code></td><td>Link repo to Vercel Hobby, set production env vars (<code>DATABASE_URL</code>, <code>APP_URL</code>, <code>REVALIDATE_SECRET</code>, <code>DEMO_MODE=0</code>), deploy, and trigger initial live <code>scrape.yml</code> run.</td><td><span class="pending">PENDING USER</span></td></tr>
+      <tr><td><code>H4</code></td><td>Human spot-check of 20 random catalog parts against manufacturer datasheets before public announcement.</td><td><span class="pending">PENDING USER</span></td></tr>
+      <tr><td><code>H5</code></td><td>Final user sign-off on Indian retailer ToS &amp; polite scraping cadence for enabled stores (PrimeABGB, MDComputers, Vedant Computers).</td><td><span class="pending">PENDING USER</span></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

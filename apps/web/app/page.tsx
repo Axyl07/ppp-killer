@@ -1,6 +1,7 @@
-import { APP_NAME, formatINR } from "@rig/schema";
-import { ArrowRight, Compass, Cpu, Layers } from "lucide-react";
+import { APP_NAME, CATEGORY_LABELS, formatINR } from "@rig/schema";
+import { ArrowRight, Compass, Cpu, Layers, TrendingDown } from "lucide-react";
 import Link from "next/link";
+import { getRecentRealPriceDrops } from "@/lib/drops-server";
 import { formatISTDateTime, getNow } from "@/lib/now";
 
 export const dynamic = "force-dynamic";
@@ -32,8 +33,9 @@ const ENTRY_CARDS = [
   },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
   const stampedAt = formatISTDateTime(getNow());
+  const drops = await getRecentRealPriceDrops(4);
 
   return (
     <div className="space-y-8">
@@ -74,6 +76,55 @@ export default function HomePage() {
             </Link>
           );
         })}
+      </section>
+
+      <section
+        data-layout-check
+        aria-label="Recent live price drops"
+        className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div className="flex items-center gap-2">
+            <TrendingDown className="h-4 w-4 text-[var(--status-ok)]" aria-hidden="true" />
+            <h2 className="text-sm font-semibold text-[var(--text)]">Recent Live Price Drops</h2>
+          </div>
+          <span className="font-mono-spec text-[11px] text-[var(--muted)]">
+            Verified scraped offers only
+          </span>
+        </div>
+
+        {drops.length > 0 ? (
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {drops.map((drop) => (
+              <Link
+                key={drop.partId}
+                href={`/parts/${drop.category}/${drop.partId}`}
+                className="flex items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 hover:border-[var(--accent)]"
+              >
+                <div className="min-w-0">
+                  <div className="font-mono-spec text-[10px] uppercase text-[var(--muted)]">
+                    {CATEGORY_LABELS[drop.category]} · {drop.retailerName}
+                  </div>
+                  <div className="truncate text-xs font-medium text-[var(--text)]">{drop.name}</div>
+                </div>
+                <div className="shrink-0 text-right">
+                  <div data-price className="tabular-nums text-xs font-semibold text-[var(--text)]">
+                    {formatINR(drop.priceInr)}
+                  </div>
+                  <div className="font-mono-spec text-[10px] text-[var(--status-ok)]">
+                    -{drop.dropPct}% vs MRP
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <p data-testid="home-drops-empty" className="mt-3 text-xs text-[var(--muted)]">
+            No live scraped price drops recorded yet. Real Indian store drops appear here
+            automatically after scheduled daily syncs (synthetic demo data is never shown as a live
+            drop).
+          </p>
+        )}
       </section>
 
       <section
