@@ -5,8 +5,8 @@ const MAX_BYTES = 50 * 1024 * 1024; // 50 MB CI cap per execution-plan.html §7
 
 async function main() {
   const url = resolveDatabaseUrl();
-  if (detectDriverKind(url) !== "pg") {
-    console.log("db:size check runs against node-postgres targets; skipping non-pg driver.");
+  if (detectDriverKind(url) === "pglite") {
+    console.log("db:size check runs against postgres targets; skipping pglite driver.");
     return;
   }
 

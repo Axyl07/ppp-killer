@@ -19,12 +19,12 @@ const VEDANT_CATEGORIES: StoreCategoryRoute[] = [
   },
   {
     category: "gpu",
-    url: "https://www.vedantcomputers.com/pc-components/graphics-cards",
+    url: "https://www.vedantcomputers.com/pc-components/gpu",
     fixtureFiles: ["gpu-page-1.html"],
   },
   {
     category: "psu",
-    url: "https://www.vedantcomputers.com/pc-components/power-supply-units",
+    url: "https://www.vedantcomputers.com/pc-components/smps",
     fixtureFiles: ["psu-page-1.html"],
   },
 ];

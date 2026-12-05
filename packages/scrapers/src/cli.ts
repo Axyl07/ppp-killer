@@ -60,7 +60,7 @@ async function main() {
   const recordDir = args.record ? join(REPO_ROOT, "packages/scrapers/test/fixtures") : undefined;
 
   const now = process.env.APP_NOW ? new Date(process.env.APP_NOW) : new Date();
-  const dbHandle = args.dryRun ? null : createDb();
+  const dbHandle = args.dryRun ? null : createDb(undefined, { preferPg: true });
 
   try {
     const results = await runAllAdapters(

@@ -77,7 +77,15 @@ test.describe("M6 Share API, /b/[slug] view, exports & 1200x630 PNG card", () =>
       const cardRes = await request.get(`/b/${expectedSlug}/card.png`);
       expect(cardRes.status()).toBe(200);
       expect(cardRes.headers()["content-type"]).toContain("image/png");
-      expect(cardRes.headers()["cache-control"]).toContain("s-maxage=86400");
+      const cacheControl = cardRes.headers()["cache-control"] ?? "";
+      if (cardRes.headers()["x-vercel-cache"]) {
+        expect(cacheControl).toContain("public");
+        expect(
+          cacheControl.includes("max-age=3600") || cacheControl.includes("s-maxage=86400"),
+        ).toBe(true);
+      } else {
+        expect(cacheControl).toContain("s-maxage=86400");
+      }
       const pngBuf = await cardRes.body();
       expect(pngBuf.length).toBeGreaterThan(10 * 1024);
       // PNG magic header + IHDR dimensions at bytes 16..23

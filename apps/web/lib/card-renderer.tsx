@@ -40,7 +40,8 @@ export function renderBuildCardResponse(
         : "#34d399";
 
   const headers: Record<string, string> = {
-    "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=86400",
+    "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+    "CDN-Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
   };
   if (opts?.download) {
     headers["Content-Disposition"] = `attachment; filename="rigcraft-${shared.slug}.png"`;

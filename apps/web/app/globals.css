@@ -14,8 +14,8 @@
   --accent-soft: rgba(3, 105, 161, 0.1);
   --status-ok: #047857;
   --status-ok-bg: rgba(4, 120, 87, 0.1);
-  --status-warn: #b45309;
-  --status-warn-bg: rgba(180, 83, 9, 0.1);
+  --status-warn: #92400e;
+  --status-warn-bg: rgba(146, 64, 14, 0.1);
   --status-err: #b91c1c;
   --status-err-bg: rgba(185, 28, 28, 0.1);
   --status-info: #0369a1;

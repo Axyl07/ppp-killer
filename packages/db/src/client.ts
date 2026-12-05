@@ -27,7 +27,14 @@ let cachedUrl: string | null = null;
 let cachedDb: AppDb | null = null;
 let cachedPool: Pool | null = null;
 
-export function createDb(url?: string): {
+export interface CreateDbOptions {
+  preferPg?: boolean;
+}
+
+export function createDb(
+  url?: string,
+  options?: CreateDbOptions,
+): {
   db: AppDb;
   driver: "neon-http" | "pg";
   close: () => Promise<void>;
@@ -39,7 +46,7 @@ export function createDb(url?: string): {
     throw new Error("Use createPgliteDb() from @rig/db/pglite (or test helper) for pglite: URLs.");
   }
 
-  if (kind === "neon-http") {
+  if (kind === "neon-http" && !options?.preferPg) {
     const client = neon(resolved);
     const db = drizzleNeon(client, { schema });
     return { db, driver: "neon-http", close: async () => {} };

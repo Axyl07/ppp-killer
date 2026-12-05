@@ -1,6 +1,6 @@
 import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
-import { detectDriverKind } from "../src/client.ts";
+import { createDb, detectDriverKind } from "../src/client.ts";
 import { applyMigrations, type SqlExecutor } from "../src/migrate.ts";
 
 function makePgliteExecutor(pg: PGlite): SqlExecutor {
@@ -22,6 +22,17 @@ describe("@rig/db driver selection", () => {
       detectDriverKind("postgresql://u:p@ep-cool-123.ap-southeast-1.aws.neon.tech/neondb"),
     ).toBe("neon-http");
     expect(detectDriverKind("postgresql://postgres@127.0.0.1:54329/rigcraft")).toBe("pg");
+  });
+
+  it("uses node-postgres for Neon URLs when preferPg is true", async () => {
+    const neonUrl = "postgresql://u:p@ep-cool-123.ap-southeast-1.aws.neon.tech/neondb";
+    const defaultHandle = createDb(neonUrl);
+    expect(defaultHandle.driver).toBe("neon-http");
+    await defaultHandle.close();
+
+    const pgHandle = createDb(neonUrl, { preferPg: true });
+    expect(pgHandle.driver).toBe("pg");
+    await pgHandle.close();
   });
 });
 
