@@ -1,0 +1,436 @@
+{
+  "products": [
+    {
+      "id": 920001,
+      "title": "AMD Ryzen 5 7600 6-Core AM5 Desktop Processor",
+      "handle": "amd-ryzen-5-7600-processor",
+      "vendor": "AMD",
+      "product_type": "CPU",
+      "tags": "AMD, AM5, Processor",
+      "variants": [
+        {
+          "id": 552000101,
+          "title": "Default Title",
+          "sku": "100-100001015BOX",
+          "available": true,
+          "price": "18199.00",
+          "compare_at_price": "22499.00"
+        }
+      ]
+    },
+    {
+      "id": 920002,
+      "title": "AMD Ryzen 5 5600X AM4 Desktop Processor",
+      "handle": "amd-ryzen-5-5600x-processor",
+      "vendor": "AMD",
+      "product_type": "CPU",
+      "tags": "AMD, AM4",
+      "variants": [
+        {
+          "id": 552000201,
+          "title": "Default Title",
+          "sku": "100-100000065BOX",
+          "available": true,
+          "price": "11699.00",
+          "compare_at_price": "15999.00"
+        }
+      ]
+    },
+    {
+      "id": 920003,
+      "title": "AMD Ryzen 9 7900 12-Core AM5 Desktop Processor",
+      "handle": "amd-ryzen-9-7900-processor",
+      "vendor": "AMD",
+      "product_type": "CPU",
+      "tags": "AMD, AM5",
+      "variants": [
+        {
+          "id": 552000301,
+          "title": "Default Title",
+          "sku": "100-100000590BOX",
+          "available": true,
+          "price": "34299.00",
+          "compare_at_price": "42999.00"
+        }
+      ]
+    },
+    {
+      "id": 920004,
+      "title": "Intel Core i7-14700K 14th Gen Unlocked Desktop Processor",
+      "handle": "intel-core-i7-14700k-processor",
+      "vendor": "Intel",
+      "product_type": "CPU",
+      "tags": ["Intel", "LGA1700"],
+      "variants": [
+        {
+          "id": 552000401,
+          "title": "Default Title",
+          "sku": "BX8071514700K",
+          "available": true,
+          "price": "35499.00",
+          "compare_at_price": "41999.00"
+        }
+      ]
+    },
+    {
+      "id": 920005,
+      "title": "AMD Ryzen 7 5700X AM4 Desktop Processor",
+      "handle": "amd-ryzen-7-5700x-processor",
+      "vendor": "AMD",
+      "product_type": "CPU",
+      "tags": ["AMD", "AM4"],
+      "variants": [
+        {
+          "id": 552000501,
+          "title": "Default Title",
+          "sku": "100-100000926WOF",
+          "available": false,
+          "price": "14899.00",
+          "compare_at_price": "18999.00"
+        }
+      ]
+    },
+    {
+      "id": 920006,
+      "title": "Inno3D GeForce RTX 3060 Twin X2 12GB GDDR6 Graphics Card",
+      "handle": "inno3d-rtx-3060-twin-x2-12gb",
+      "vendor": "Inno3D",
+      "product_type": "GPU",
+      "tags": ["NVIDIA", "RTX 3060"],
+      "variants": [
+        {
+          "id": 552000601,
+          "title": "Default Title",
+          "sku": "N30602-12D6-119032AH",
+          "available": true,
+          "price": "24499.00",
+          "compare_at_price": "29999.00"
+        }
+      ]
+    },
+    {
+      "id": 920007,
+      "title": "Gigabyte GeForce RTX 4060 Windforce OC 8GB GDDR6",
+      "handle": "gigabyte-rtx-4060-windforce-oc-8gb",
+      "vendor": "Gigabyte",
+      "product_type": "GPU",
+      "tags": ["NVIDIA", "RTX 4060"],
+      "variants": [
+        {
+          "id": 552000701,
+          "title": "Default Title",
+          "sku": "GV-N4060WF2OC-8GD",
+          "available": true,
+          "price": "28499.00",
+          "compare_at_price": "33500.00"
+        }
+      ]
+    },
+    {
+      "id": 920008,
+      "title": "ASUS Dual GeForce RTX 4070 Super EVO OC 12GB GDDR6X",
+      "handle": "asus-dual-rtx-4070-super-evo-oc-12gb",
+      "vendor": "ASUS",
+      "product_type": "GPU",
+      "tags": ["ASUS", "RTX 4070 Super"],
+      "variants": [
+        {
+          "id": 552000801,
+          "title": "Default Title",
+          "sku": "DUAL-RTX4070S-O12G-EVO",
+          "available": true,
+          "price": "57999.00",
+          "compare_at_price": "64999.00"
+        }
+      ]
+    },
+    {
+      "id": 920009,
+      "title": "Gigabyte Radeon RX 7700 XT Gaming OC 12GB GDDR6 Graphics Card",
+      "handle": "gigabyte-rx-7700-xt-gaming-oc-12gb",
+      "vendor": "Gigabyte",
+      "product_type": "GPU",
+      "tags": ["AMD", "RX 7700 XT"],
+      "variants": [
+        {
+          "id": 552000901,
+          "title": "Default Title",
+          "sku": "GV-R77XTGAMING OC-12GD",
+          "available": true,
+          "price": "39999.00",
+          "compare_at_price": "46999.00"
+        }
+      ]
+    },
+    {
+      "id": 920010,
+      "title": "MSI GeForce RTX 5080 Ventus 3X OC 16GB GDDR7",
+      "handle": "msi-rtx-5080-ventus-3x-oc-16gb",
+      "vendor": "MSI",
+      "product_type": "GPU",
+      "tags": ["MSI", "RTX 5080"],
+      "variants": [
+        {
+          "id": 552001001,
+          "title": "Default Title",
+          "sku": "G5080-16V3C",
+          "available": true,
+          "price": "111499.00",
+          "compare_at_price": "124999.00"
+        }
+      ]
+    },
+    {
+      "id": 920011,
+      "title": "Cooler Master MWE 650 Bronze V2 650W Power Supply",
+      "handle": "cooler-master-mwe-650-bronze-v2",
+      "vendor": "Cooler Master",
+      "product_type": "SMPS",
+      "tags": ["PSU", "650W"],
+      "variants": [
+        {
+          "id": 552001101,
+          "title": "Default Title",
+          "sku": "MPE-6501-ACABW-IN",
+          "available": true,
+          "price": "5199.00",
+          "compare_at_price": "6299.00"
+        }
+      ]
+    },
+    {
+      "id": 920012,
+      "title": "Corsair SF750 (2024) 750W 80 Plus Platinum SFX ATX 3.1 PSU",
+      "handle": "corsair-sf750-2024-platinum-sfx",
+      "vendor": "Corsair",
+      "product_type": "SMPS",
+      "tags": ["Corsair", "SFX", "750W"],
+      "variants": [
+        {
+          "id": 552001201,
+          "title": "Default Title",
+          "sku": "CP-9020284-IN",
+          "available": false,
+          "price": "15999.00",
+          "compare_at_price": "18499.00"
+        }
+      ]
+    },
+    {
+      "id": 920013,
+      "title": "Cooler Master MWE 750 Gold V2 750W Fully Modular PSU",
+      "handle": "cooler-master-mwe-750-gold-v2",
+      "vendor": "Cooler Master",
+      "product_type": "SMPS",
+      "tags": ["PSU", "750W"],
+      "variants": [
+        {
+          "id": 552001301,
+          "title": "Default Title",
+          "sku": "MPE-7501-AFAAG-IN",
+          "available": true,
+          "price": "8499.00",
+          "compare_at_price": "10499.00"
+        }
+      ]
+    },
+    {
+      "id": 920014,
+      "title": "MSI PRO B760M-A WiFi DDR4 LGA1700 Motherboard",
+      "handle": "msi-pro-b760m-a-wifi-ddr4",
+      "vendor": "MSI",
+      "product_type": "Motherboard",
+      "tags": ["MSI", "LGA1700"],
+      "variants": [
+        {
+          "id": 552001401,
+          "title": "Default Title",
+          "sku": "7D99-002R",
+          "available": true,
+          "price": "13999.00",
+          "compare_at_price": "16999.00"
+        }
+      ]
+    },
+    {
+      "id": 920015,
+      "title": "ASUS TUF Gaming B550-PLUS WiFi II AM4 ATX Motherboard",
+      "handle": "asus-tuf-gaming-b550-plus-wifi-ii",
+      "vendor": "ASUS",
+      "product_type": "Motherboard",
+      "tags": ["ASUS", "AM4"],
+      "variants": [
+        {
+          "id": 552001501,
+          "title": "Default Title",
+          "sku": "90MB19U0-M0IAY0",
+          "available": true,
+          "price": "14999.00",
+          "compare_at_price": "17999.00"
+        }
+      ]
+    },
+    {
+      "id": 920016,
+      "title": "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz CL16 RAM",
+      "handle": "corsair-vengeance-lpx-16gb-ddr4-3200",
+      "vendor": "Corsair",
+      "product_type": "Memory",
+      "tags": ["Corsair", "DDR4"],
+      "variants": [
+        {
+          "id": 552001601,
+          "title": "Black",
+          "sku": "CMK16GX4M2E3200C16",
+          "available": true,
+          "price": "3499.00",
+          "compare_at_price": "4499.00"
+        }
+      ]
+    },
+    {
+      "id": 920017,
+      "title": "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz CL36 Memory Kit",
+      "handle": "corsair-vengeance-32gb-ddr5-6000-cl36",
+      "vendor": "Corsair",
+      "product_type": "Memory",
+      "tags": ["Corsair", "DDR5"],
+      "variants": [
+        {
+          "id": 552001701,
+          "title": "Default Title",
+          "sku": "CMK32GX5M2E6000C36",
+          "available": true,
+          "price": "9199.00",
+          "compare_at_price": "11499.00"
+        }
+      ]
+    },
+    {
+      "id": 920018,
+      "title": "WD Black SN770 1TB M.2 NVMe Gen4 Gaming SSD",
+      "handle": "wd-black-sn770-1tb-nvme",
+      "vendor": "WD",
+      "product_type": "Storage",
+      "tags": ["WD", "SSD", "NVMe"],
+      "variants": [
+        {
+          "id": 552001801,
+          "title": "Default Title",
+          "sku": "WDS100T3X0E",
+          "available": true,
+          "price": "6299.00",
+          "compare_at_price": "8499.00"
+        }
+      ]
+    },
+    {
+      "id": 920019,
+      "title": "Crucial P3 Plus 2TB PCIe Gen4 NVMe M.2 SSD",
+      "handle": "crucial-p3-plus-2tb-nvme",
+      "vendor": "Crucial",
+      "product_type": "Storage",
+      "tags": ["Crucial", "SSD", "NVMe"],
+      "variants": [
+        {
+          "id": 552001901,
+          "title": "Default Title",
+          "sku": "CT2000P3PSSD8",
+          "available": true,
+          "price": "10499.00",
+          "compare_at_price": "13499.00"
+        }
+      ]
+    },
+    {
+      "id": 920020,
+      "title": "DeepCool AG620 Dual Tower CPU Air Cooler",
+      "handle": "deepcool-ag620-dual-tower-cooler",
+      "vendor": "DeepCool",
+      "product_type": "CPU Cooler",
+      "tags": ["DeepCool", "Cooler"],
+      "variants": [
+        {
+          "id": 552002001,
+          "title": "Default Title",
+          "sku": "R-AG620-BKNNMN-G-1",
+          "available": true,
+          "price": "3899.00",
+          "compare_at_price": "4799.00"
+        }
+      ]
+    },
+    {
+      "id": 920021,
+      "title": "DeepCool CC560 V2 ATX Mid-Tower Gaming Cabinet",
+      "handle": "deepcool-cc560-v2-atx-cabinet",
+      "vendor": "DeepCool",
+      "product_type": "PC Case",
+      "tags": ["DeepCool", "ATX", "Cabinet"],
+      "variants": [
+        {
+          "id": 552002101,
+          "title": "Default Title",
+          "sku": "R-CC560-BKGAA4-G-2",
+          "available": true,
+          "price": "3999.00",
+          "compare_at_price": "4899.00"
+        }
+      ]
+    },
+    {
+      "id": 920022,
+      "title": "MSI G244F E2 24 Inch 1080p 180Hz Rapid IPS Gaming Monitor",
+      "handle": "msi-g244f-e2-24-inch-monitor",
+      "vendor": "MSI",
+      "product_type": "Gaming Monitor",
+      "tags": ["MSI", "180Hz", "Monitor"],
+      "variants": [
+        {
+          "id": 552002201,
+          "title": "Default Title",
+          "sku": "G244F-E2",
+          "available": true,
+          "price": "10499.00",
+          "compare_at_price": "14499.00"
+        }
+      ]
+    },
+    {
+      "id": 920023,
+      "title": "CyberPower UT1500E 1500VA / 900W Line-Interactive UPS",
+      "handle": "cyberpower-ut1500e-1500va-ups",
+      "vendor": "CyberPower",
+      "product_type": "Power Backup",
+      "tags": ["CyberPower", "UPS"],
+      "variants": [
+        {
+          "id": 552002301,
+          "title": "Default Title",
+          "sku": "UT1500E",
+          "available": true,
+          "price": "7999.00",
+          "compare_at_price": "9999.00"
+        }
+      ]
+    },
+    {
+      "id": 920024,
+      "title": "Keychron K2 Mechanical Gaming Keyboard",
+      "handle": "keychron-k2-mechanical-keyboard",
+      "vendor": "Keychron",
+      "product_type": "Keyboard",
+      "tags": ["Peripherals", "Keyboard"],
+      "variants": [
+        {
+          "id": 552002401,
+          "title": "Red Switch",
+          "sku": "K2-A1",
+          "available": true,
+          "price": "7999.00",
+          "compare_at_price": "9499.00"
+        }
+      ]
+    }
+  ]
+}

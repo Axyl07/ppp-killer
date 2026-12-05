@@ -31,3 +31,13 @@ export function loadMatchOverrides(rootDir = REPO_ROOT): MatchOverridesMap {
   }
   return out;
 }
+
+export function loadEnabledRetailerIds(rootDir = REPO_ROOT): Set<string> {
+  const filePath = join(rootDir, "data/retailers.json");
+  if (!existsSync(filePath)) return new Set();
+  const raw = JSON.parse(readFileSync(filePath, "utf8")) as Array<{
+    id: string;
+    enabled?: boolean;
+  }>;
+  return new Set(raw.filter((r) => r.enabled === true).map((r) => r.id));
+}

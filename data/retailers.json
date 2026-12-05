@@ -4,18 +4,18 @@
     "name": "PrimeABGB",
     "baseUrl": "https://www.primeabgb.com",
     "platform": "woocommerce",
-    "enabled": true,
+    "enabled": false,
     "minDelayMs": 3000,
-    "notes": "v1 Adapter #1: WooCommerce Store API (/wp-json/wc/store/v1/products) returns JSON with MPN SKU."
+    "notes": "Disabled on GitHub Actions after H5 runner recon (Run #47517515555): Cloudflare returned HTTP 403 from runner IP. Adapter retained for manual runs."
   },
   {
     "id": "mdcomputers",
     "name": "MDComputers",
     "baseUrl": "https://mdcomputers.in",
     "platform": "opencart",
-    "enabled": true,
+    "enabled": false,
     "minDelayMs": 3500,
-    "notes": "v1 Adapter #2: OpenCart category HTML + JSON-LD."
+    "notes": "Disabled on GitHub Actions after H5 runner recon (Run #47517515555): Cloudflare returned HTTP 403 from runner IP. Adapter retained for manual runs."
   },
   {
     "id": "vedant",
@@ -24,25 +24,25 @@
     "platform": "opencart",
     "enabled": true,
     "minDelayMs": 4000,
-    "notes": "M8 Adapter #3: OpenCart HTML + JSON-LD (clean category URLs only; honors robots.txt disallow on ?page=, ?sort=, ?order=, ?limit=, ?filter_*)."
+    "notes": "Active Adapter #1: OpenCart HTML + JSON-LD (clean category URLs only; honors robots.txt disallow on ?page=, ?sort=, ?order=, ?limit=, ?filter_*). Verified HTTP 200 in GitHub Actions Run #47517515555."
   },
   {
     "id": "elitehubs",
     "name": "EliteHubs",
     "baseUrl": "https://elitehubs.com",
     "platform": "shopify",
-    "enabled": false,
+    "enabled": true,
     "minDelayMs": 4000,
-    "notes": "M8 candidate only if runner recon passes; /products.json returned 429 local_rate_limited."
+    "notes": "Active Adapter #3 (H5 substitution): Shopify /products.json API verified HTTP 200 on GitHub Actions runner (Run #47517515555)."
   },
   {
     "id": "vishalperipherals",
     "name": "Vishal Peripherals",
     "baseUrl": "https://vishalperipherals.com",
     "platform": "shopify",
-    "enabled": false,
+    "enabled": true,
     "minDelayMs": 4000,
-    "notes": "M8 candidate only if runner recon passes; /products.json returned 429 local_rate_limited."
+    "notes": "Active Adapter #2 (H5 substitution): Shopify /products.json API verified HTTP 200 on GitHub Actions runner (Run #47517515555)."
   },
   {
     "id": "clarion",

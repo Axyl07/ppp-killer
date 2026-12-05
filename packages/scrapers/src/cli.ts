@@ -1,7 +1,12 @@
 import { join } from "node:path";
 import { createDb, type PgDb } from "@rig/db";
 import { getAdapterById, V1_ADAPTERS } from "./adapters/index.ts";
-import { loadCuratedCatalog, loadMatchOverrides, REPO_ROOT } from "./catalog-loader.ts";
+import {
+  loadCuratedCatalog,
+  loadEnabledRetailerIds,
+  loadMatchOverrides,
+  REPO_ROOT,
+} from "./catalog-loader.ts";
 import { formatDryRunSummary, runAllAdapters } from "./ingest.ts";
 import { PoliteHttp } from "./polite-http.ts";
 import type { RetailerId, StoreAdapter } from "./types.ts";
@@ -33,7 +38,8 @@ async function main() {
   let adapters: StoreAdapter[] = [];
 
   if (args.all) {
-    adapters = [...V1_ADAPTERS];
+    const enabledIds = loadEnabledRetailerIds();
+    adapters = V1_ADAPTERS.filter((a) => enabledIds.has(a.id));
   } else if (args.store) {
     const found = getAdapterById(args.store as RetailerId);
     if (!found) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RigCraft IN — Store Reconnaissance Report (M0)</title>
+<title>RigCraft IN — Store Reconnaissance Report (M0 + H5 Runner Recon)</title>
 <style>
   :root{--bg:#0b0d12;--surface:#121620;--surface-2:#181e2c;--border:#242c3e;--text:#e6ebf5;--muted:#94a0b8;--accent:#38bdf8;--green:#34d399;--amber:#fbbf24;--red:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
   *{box-sizing:border-box}
@@ -18,6 +18,7 @@
   .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase}
   .ok{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3)}
   .warn{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+  .err{background:rgba(248,113,113,.14);color:var(--red);border:1px solid rgba(248,113,113,.3)}
   .unk{background:rgba(148,160,184,.14);color:var(--muted);border:1px solid rgba(148,160,184,.3)}
 </style>
 </head>
@@ -25,9 +26,9 @@
 <div class="container">
   <h1>RigCraft IN — Store Reconnaissance Report</h1>
   <p><strong>Local Probe Date:</strong> 29 Nov 2026 (Indian residential IP via Delhi Cloudflare edge, honest User-Agent, ≥ 2 s spacing, zero bypasses).<br />
-  <strong>GitHub Actions Runner Probe:</strong> Pending Human Gate <code>H1</code> (trigger <code>.github/workflows/recon.yml</code> once repository is pushed).</p>
+  <strong>GitHub Actions Runner Probe:</strong> Completed in Run <code>#47517515555</code> via <code>.github/workflows/recon.yml</code> (<code>ubuntu-latest</code> runner IP, honest User-Agent, zero bypasses). See <code>ADR-006</code> in <code>docs/decisions.html</code> for the H5 store substitution decision.</p>
 
-  <h2>Per-Store Evidence &amp; v1 Eligibility</h2>
+  <h2>Per-Store Evidence &amp; Active Eligibility</h2>
   <table>
     <thead>
       <tr>
@@ -35,64 +36,64 @@
         <th>Platform</th>
         <th>Local Probe (29 Nov 2026)</th>
         <th>robots.txt &amp; Structured Source</th>
-        <th>GitHub Runner Probe</th>
+        <th>GitHub Runner Probe (Run #47517515555)</th>
         <th>Verdict</th>
       </tr>
     </thead>
     <tbody>
       <tr>
+        <td><strong>Vedant Computers</strong><br /><code>www.vedantcomputers.com</code></td>
+        <td>OpenCart</td>
+        <td>HTTP/2 200 (after 301), Cloudflare (<code>__cf_bm</code>), 2.3 MB, 3× JSON-LD</td>
+        <td>Disallows <code>?page=$</code>, <code>?sort=</code>, <code>?order=</code>, <code>?limit=</code>, <code>?filter_*</code>. Clean base category URLs allowed.</td>
+        <td>HTTP 200 OK — clean HTML + JSON-LD on base category URLs</td>
+        <td><span class="badge ok">Enabled (#1)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Vishal Peripherals</strong><br /><code>vishalperipherals.com</code></td>
+        <td>Shopify</td>
+        <td>Homepage HTTP/2 200 (720 KB); <code>/products.json?limit=1</code> returned HTTP 429 <code>local_rate_limited</code> on local IP</td>
+        <td>Standard Shopify <code>robots.txt</code>; public <code>/products.json?limit=250</code> JSON catalog feed allowed.</td>
+        <td>HTTP 200 OK — <code>/products.json</code> unthrottled on Actions runner IP</td>
+        <td><span class="badge ok">Enabled (#2)</span></td>
+      </tr>
+      <tr>
+        <td><strong>EliteHubs</strong><br /><code>elitehubs.com</code></td>
+        <td>Shopify</td>
+        <td>Homepage HTTP/2 200 (464 KB); <code>/products.json?limit=1</code> returned HTTP 429 <code>local_rate_limited</code> on local IP</td>
+        <td>Standard Shopify <code>robots.txt</code>; public <code>/products.json?limit=250</code> JSON catalog feed allowed.</td>
+        <td>HTTP 200 OK — <code>/products.json</code> unthrottled on Actions runner IP</td>
+        <td><span class="badge ok">Enabled (#3)</span></td>
+      </tr>
+      <tr>
         <td><strong>PrimeABGB</strong><br /><code>www.primeabgb.com</code></td>
         <td>WooCommerce (PHP 8.5)</td>
-        <td>HTTP/2 200 (after 301), Cloudflare, 387 KB; <code>/wp-json/wc/store/v1/products?per_page=1</code> returned JSON with MPN <code>sku</code> (<code>920-011014</code>)</td>
+        <td>HTTP/2 200 (after 301), Cloudflare, 387 KB; <code>/wp-json/wc/store/v1/products?per_page=1</code> returned JSON with MPN <code>sku</code></td>
         <td>Disallows named AI crawlers; <code>*</code> allowed. Public WooCommerce Store API JSON + JSON-LD.</td>
-        <td>Pending H1</td>
-        <td><span class="badge ok">v1 Adapter #1</span></td>
+        <td><strong>HTTP 403</strong> (Cloudflare block on GitHub Actions runner IP)</td>
+        <td><span class="badge err">Disabled (CF 403)</span></td>
       </tr>
       <tr>
         <td><strong>MDComputers</strong><br /><code>mdcomputers.in</code></td>
         <td>OpenCart</td>
         <td>HTTP/2 200, Cloudflare (<code>cf-cache-status: HIT</code>, <code>challenge-platform</code> script present), 175 KB, 2× JSON-LD</td>
         <td>Disallows search route &amp; <code>build_your_pc</code> ajax; category pages allowed. HTML + JSON-LD.</td>
-        <td>Pending H1</td>
-        <td><span class="badge ok">v1 Adapter #2</span></td>
-      </tr>
-      <tr>
-        <td><strong>Vedant Computers</strong><br /><code>www.vedantcomputers.com</code></td>
-        <td>OpenCart</td>
-        <td>HTTP/2 200 (after 301), Cloudflare (<code>__cf_bm</code>), 2.3 MB, 3× JSON-LD</td>
-        <td>Disallows <code>?page=$</code>, <code>?sort=</code>, <code>?order=</code>, <code>?limit=</code>, <code>?filter_*</code>.</td>
-        <td>Pending H1</td>
-        <td><span class="badge ok">M8 Adapter #3</span></td>
-      </tr>
-      <tr>
-        <td><strong>EliteHubs</strong><br /><code>elitehubs.com</code></td>
-        <td>Shopify</td>
-        <td>Homepage HTTP/2 200 (464 KB); <code>/products.json?limit=1</code> returned <strong>HTTP 429 <code>local_rate_limited</code></strong> on first request</td>
-        <td>Standard Shopify <code>robots.txt</code>; JSON feed throttled immediately.</td>
-        <td>Pending H1</td>
-        <td><span class="badge warn">M8 If Unthrottled</span></td>
-      </tr>
-      <tr>
-        <td><strong>Vishal Peripherals</strong><br /><code>vishalperipherals.com</code></td>
-        <td>Shopify</td>
-        <td>Homepage HTTP/2 200 (720 KB); <code>/products.json?limit=1</code> returned <strong>HTTP 429 <code>local_rate_limited</code></strong> on first request</td>
-        <td>Standard Shopify <code>robots.txt</code>; JSON feed throttled immediately.</td>
-        <td>Pending H1</td>
-        <td><span class="badge warn">M8 If Unthrottled</span></td>
+        <td><strong>HTTP 403</strong> (Cloudflare block on GitHub Actions runner IP)</td>
+        <td><span class="badge err">Disabled (CF 403)</span></td>
       </tr>
       <tr>
         <td><strong>Clarion Computers</strong><br /><code>clarioncomputers.in</code></td>
         <td>LiteSpeed / PHP 8.3 (custom/shell)</td>
         <td>HTTP/2 200, 9,054 bytes, no e-commerce platform markers detected</td>
         <td>Empty <code>robots.txt</code>.</td>
-        <td>Pending H1</td>
+        <td>Not promoted (deferred v1.1)</td>
         <td><span class="badge unk">Deferred v1.1</span></td>
       </tr>
     </tbody>
   </table>
 
   <h2>Scraping Policy</h2>
-  <p>All adapters use <code>PoliteHttp</code>: strict <code>robots.txt</code> enforcement, honest User-Agent identifying RigCraft IN, 1 concurrent request per store, ≥ 3 s jittered delay, and immediate stop with status <code>blocked</code> on HTTP 403, challenge pages, or persistent 429s. No bypasses, stealth browsers, or proxy rotation.</p>
+  <p>All adapters use <code>PoliteHttp</code>: strict <code>robots.txt</code> enforcement, honest User-Agent identifying RigCraft IN, 1 concurrent request per store, ≥ 3–4 s jittered delay, and immediate stop with status <code>blocked</code> on HTTP 403, challenge pages, or persistent 429s. No bypasses, stealth browsers, or proxy rotation. Scheduled cron runs (<code>pnpm scrape --all</code>) execute only stores marked <code>"enabled": true</code> in <code>data/retailers.json</code>.</p>
 </div>
 </body>
 </html>

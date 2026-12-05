@@ -1,0 +1,454 @@
+{
+  "products": [
+    {
+      "id": 810001,
+      "title": "AMD Ryzen 5 7600 Desktop Processor AM5",
+      "handle": "amd-ryzen-5-7600-desktop-processor",
+      "vendor": "AMD",
+      "product_type": "Processor",
+      "tags": ["AMD", "AM5", "Processor"],
+      "variants": [
+        {
+          "id": 441000101,
+          "title": "Default Title",
+          "sku": "100-100001015BOX",
+          "available": true,
+          "price": "18350.00",
+          "compare_at_price": "22499.00"
+        }
+      ]
+    },
+    {
+      "id": 810002,
+      "title": "AMD Ryzen 5 5600 Desktop Processor AM4",
+      "handle": "amd-ryzen-5-5600-desktop-processor",
+      "vendor": "AMD",
+      "product_type": "Processor",
+      "tags": ["AMD", "AM4", "Processor"],
+      "variants": [
+        {
+          "id": 441000201,
+          "title": "Default Title",
+          "sku": "100-100000927BOX",
+          "available": true,
+          "price": "10299.00",
+          "compare_at_price": "14999.00"
+        }
+      ]
+    },
+    {
+      "id": 810003,
+      "title": "AMD Ryzen 7 7800X3D Gaming Processor AM5",
+      "handle": "amd-ryzen-7-7800x3d-gaming-processor",
+      "vendor": "AMD",
+      "product_type": "Processor",
+      "tags": ["AMD", "AM5", "X3D"],
+      "variants": [
+        {
+          "id": 441000301,
+          "title": "Default Title",
+          "sku": "100-100000910WOF",
+          "available": true,
+          "price": "38699.00",
+          "compare_at_price": "44999.00"
+        }
+      ]
+    },
+    {
+      "id": 810004,
+      "title": "AMD Ryzen 7 9800X3D Gaming Processor AM5",
+      "handle": "amd-ryzen-7-9800x3d-gaming-processor",
+      "vendor": "AMD",
+      "product_type": "Processor",
+      "tags": ["AMD", "AM5", "X3D"],
+      "variants": [
+        {
+          "id": 441000401,
+          "title": "Default Title",
+          "sku": "100-100001084WOF",
+          "available": false,
+          "price": "48799.00",
+          "compare_at_price": "52999.00"
+        }
+      ]
+    },
+    {
+      "id": 810005,
+      "title": "Intel Core i5-13400F 13th Gen Desktop Processor",
+      "handle": "intel-core-i5-13400f-processor",
+      "vendor": "Intel",
+      "product_type": "Processor",
+      "tags": ["Intel", "LGA1700"],
+      "variants": [
+        {
+          "id": 441000501,
+          "title": "Default Title",
+          "sku": "BX8071513400F",
+          "available": true,
+          "price": "13899.00",
+          "compare_at_price": "17500.00"
+        }
+      ]
+    },
+    {
+      "id": 810006,
+      "title": "Intel Core Ultra 7 265K Desktop Processor",
+      "handle": "intel-core-ultra-7-265k-processor",
+      "vendor": "Intel",
+      "product_type": "Processor",
+      "tags": ["Intel", "LGA1851"],
+      "variants": [
+        {
+          "id": 441000601,
+          "title": "Default Title",
+          "sku": "BX80768265K",
+          "available": true,
+          "price": "34999.00",
+          "compare_at_price": "39999.00"
+        }
+      ]
+    },
+    {
+      "id": 810007,
+      "title": "Sapphire Pulse Radeon RX 6600 8GB GDDR6 Graphics Card",
+      "handle": "sapphire-pulse-rx-6600-8gb",
+      "vendor": "Sapphire",
+      "product_type": "Graphics Card",
+      "tags": ["AMD", "Radeon", "GPU"],
+      "variants": [
+        {
+          "id": 441000701,
+          "title": "Default Title",
+          "sku": "11310-01-20G",
+          "available": true,
+          "price": "19499.00",
+          "compare_at_price": "24999.00"
+        }
+      ]
+    },
+    {
+      "id": 810008,
+      "title": "ASUS Dual Radeon RX 7600 V2 OC Edition 8GB GDDR6",
+      "handle": "asus-dual-rx-7600-v2-oc-8gb",
+      "vendor": "ASUS",
+      "product_type": "Graphics Card",
+      "tags": ["ASUS", "Radeon", "GPU"],
+      "variants": [
+        {
+          "id": 441000801,
+          "title": "Default Title",
+          "sku": "DUAL-RX7600-O8G-V2",
+          "available": true,
+          "price": "24799.00",
+          "compare_at_price": "29999.00"
+        }
+      ]
+    },
+    {
+      "id": 810009,
+      "title": "ZOTAC Gaming GeForce RTX 4060 Twin Edge 8GB GDDR6",
+      "handle": "zotac-gaming-rtx-4060-twin-edge-8gb",
+      "vendor": "ZOTAC",
+      "product_type": "Graphics Card",
+      "tags": ["NVIDIA", "RTX 4060"],
+      "variants": [
+        {
+          "id": 441000901,
+          "title": "Default Title",
+          "sku": "ZT-D40600E-10M",
+          "available": true,
+          "price": "27899.00",
+          "compare_at_price": "32999.00"
+        }
+      ]
+    },
+    {
+      "id": 810010,
+      "title": "ZOTAC Gaming GeForce RTX 5060 Ti Twin Edge 16GB GDDR7",
+      "handle": "zotac-rtx-5060-ti-twin-edge-16gb",
+      "vendor": "ZOTAC",
+      "product_type": "Graphics Card",
+      "tags": ["NVIDIA", "RTX 5060 Ti"],
+      "variants": [
+        {
+          "id": 441001001,
+          "title": "Default Title",
+          "sku": "ZT-B50620E-10M",
+          "available": true,
+          "price": "46499.00",
+          "compare_at_price": "51999.00"
+        }
+      ]
+    },
+    {
+      "id": 810011,
+      "title": "MSI GeForce RTX 5080 Ventus 3X OC 16GB GDDR7 Graphics Card",
+      "handle": "msi-rtx-5080-ventus-3x-oc-16gb",
+      "vendor": "MSI",
+      "product_type": "Graphics Card",
+      "tags": ["MSI", "RTX 5080"],
+      "variants": [
+        {
+          "id": 441001101,
+          "title": "Default Title",
+          "sku": "G5080-16V3C",
+          "available": false,
+          "price": "112499.00",
+          "compare_at_price": "124999.00"
+        }
+      ]
+    },
+    {
+      "id": 810012,
+      "title": "MSI MAG A650BN 650W 80 Plus Bronze Power Supply",
+      "handle": "msi-mag-a650bn-650w-bronze",
+      "vendor": "MSI",
+      "product_type": "Power Supply",
+      "tags": ["MSI", "SMPS", "650W"],
+      "variants": [
+        {
+          "id": 441001201,
+          "title": "Default Title",
+          "sku": "MAG-A650BN",
+          "available": true,
+          "price": "4399.00",
+          "compare_at_price": "5499.00"
+        }
+      ]
+    },
+    {
+      "id": 810013,
+      "title": "Corsair RM850e 850W 80 Plus Gold Fully Modular ATX 3.1 PSU",
+      "handle": "corsair-rm850e-850w-atx31",
+      "vendor": "Corsair",
+      "product_type": "Power Supply",
+      "tags": ["Corsair", "PSU", "850W"],
+      "variants": [
+        {
+          "id": 441001301,
+          "title": "Default Title",
+          "sku": "CP-9020296-IN",
+          "available": true,
+          "price": "10499.00",
+          "compare_at_price": "12999.00"
+        }
+      ]
+    },
+    {
+      "id": 810014,
+      "title": "MSI B550M PRO-VDH WiFi AM4 Micro-ATX Motherboard",
+      "handle": "msi-b550m-pro-vdh-wifi",
+      "vendor": "MSI",
+      "product_type": "Motherboard",
+      "tags": ["MSI", "AM4", "B550"],
+      "variants": [
+        {
+          "id": 441001401,
+          "title": "Default Title",
+          "sku": "7C95-001R",
+          "available": true,
+          "price": "9699.00",
+          "compare_at_price": "11999.00"
+        }
+      ]
+    },
+    {
+      "id": 810015,
+      "title": "Gigabyte B760M DS3H AX DDR5 LGA1700 Motherboard",
+      "handle": "gigabyte-b760m-ds3h-ax-ddr5",
+      "vendor": "Gigabyte",
+      "product_type": "Motherboard",
+      "tags": ["Gigabyte", "LGA1700", "DDR5"],
+      "variants": [
+        {
+          "id": 441001501,
+          "title": "Default Title",
+          "sku": "B760M-DS3H-AX",
+          "available": true,
+          "price": "13499.00",
+          "compare_at_price": "15999.00"
+        }
+      ]
+    },
+    {
+      "id": 810016,
+      "title": "G.Skill Ripjaws V 16GB (2x8GB) DDR4 3200MHz CL16 Desktop Memory",
+      "handle": "gskill-ripjaws-v-16gb-ddr4-3200",
+      "vendor": "G.Skill",
+      "product_type": "RAM",
+      "tags": ["G.Skill", "DDR4"],
+      "variants": [
+        {
+          "id": 441001601,
+          "title": "Black",
+          "sku": "F4-3200C16D-16GVKB",
+          "available": true,
+          "price": "3299.00",
+          "compare_at_price": "4299.00"
+        }
+      ]
+    },
+    {
+      "id": 810017,
+      "title": "Kingston Fury Beast 32GB (2x16GB) DDR5 6000MT/s CL30 Memory Kit",
+      "handle": "kingston-fury-beast-32gb-ddr5-6000-cl30",
+      "vendor": "Kingston",
+      "product_type": "RAM",
+      "tags": ["Kingston", "DDR5"],
+      "variants": [
+        {
+          "id": 441001701,
+          "title": "Default Title",
+          "sku": "KF560C30BBEK2-32",
+          "available": true,
+          "price": "10199.00",
+          "compare_at_price": "12499.00"
+        }
+      ]
+    },
+    {
+      "id": 810018,
+      "title": "WD Blue SN580 1TB M.2 NVMe Gen4 Internal SSD",
+      "handle": "wd-blue-sn580-1tb-nvme-ssd",
+      "vendor": "WD",
+      "product_type": "SSD",
+      "tags": ["WD", "NVMe", "1TB"],
+      "variants": [
+        {
+          "id": 441001801,
+          "title": "Default Title",
+          "sku": "WDS100T3B0E",
+          "available": true,
+          "price": "5799.00",
+          "compare_at_price": "7499.00"
+        }
+      ]
+    },
+    {
+      "id": 810019,
+      "title": "Samsung 990 EVO Plus 1TB PCIe Gen4 NVMe M.2 SSD",
+      "handle": "samsung-990-evo-plus-1tb-nvme",
+      "vendor": "Samsung",
+      "product_type": "SSD",
+      "tags": ["Samsung", "NVMe"],
+      "variants": [
+        {
+          "id": 441001901,
+          "title": "Default Title",
+          "sku": "MZ-V9S1T0BW",
+          "available": true,
+          "price": "7699.00",
+          "compare_at_price": "9999.00"
+        }
+      ]
+    },
+    {
+      "id": 810020,
+      "title": "DeepCool AK400 Single Tower CPU Air Cooler",
+      "handle": "deepcool-ak400-cpu-air-cooler",
+      "vendor": "DeepCool",
+      "product_type": "CPU Cooler",
+      "tags": ["DeepCool", "Air Cooler"],
+      "variants": [
+        {
+          "id": 441002001,
+          "title": "Default Title",
+          "sku": "R-AK400-BKNNMN-G-1",
+          "available": true,
+          "price": "2299.00",
+          "compare_at_price": "2999.00"
+        }
+      ]
+    },
+    {
+      "id": 810021,
+      "title": "DeepCool CH370 Micro-ATX Gaming Cabinet",
+      "handle": "deepcool-ch370-matx-cabinet",
+      "vendor": "DeepCool",
+      "product_type": "Cabinet",
+      "tags": ["DeepCool", "Case", "mATX"],
+      "variants": [
+        {
+          "id": 441002101,
+          "title": "Default Title",
+          "sku": "R-CH370-BKNAM1-G-1",
+          "available": true,
+          "price": "4199.00",
+          "compare_at_price": "4999.00"
+        }
+      ]
+    },
+    {
+      "id": 810022,
+      "title": "LG UltraGear 24GS60F 24 Inch Full HD 180Hz IPS Gaming Monitor",
+      "handle": "lg-ultragear-24gs60f-24-inch-monitor",
+      "vendor": "LG",
+      "product_type": "Monitor",
+      "tags": ["LG", "180Hz", "IPS"],
+      "variants": [
+        {
+          "id": 441002201,
+          "title": "Default Title",
+          "sku": "24GS60F-B",
+          "available": true,
+          "price": "10999.00",
+          "compare_at_price": "14999.00"
+        }
+      ]
+    },
+    {
+      "id": 810023,
+      "title": "APC Back-UPS BX1100C-IN 1100VA / 660W Line Interactive UPS",
+      "handle": "apc-back-ups-bx1100c-in-1100va",
+      "vendor": "APC",
+      "product_type": "UPS",
+      "tags": ["APC", "UPS"],
+      "variants": [
+        {
+          "id": 441002301,
+          "title": "Default Title",
+          "sku": "BX1100C-IN",
+          "available": true,
+          "price": "6399.00",
+          "compare_at_price": "7999.00"
+        }
+      ]
+    },
+    {
+      "id": 810024,
+      "title": "AMD Ryzen 5 7600 + B650M Motherboard Combo Bundle",
+      "handle": "ryzen-5-7600-b650m-combo",
+      "vendor": "AMD",
+      "product_type": "Processor",
+      "tags": ["Combo"],
+      "variants": [
+        {
+          "id": 441002401,
+          "title": "Default Title",
+          "sku": "VP-COMBO-7600",
+          "available": true,
+          "price": "28999.00",
+          "compare_at_price": "33999.00"
+        }
+      ]
+    },
+    {
+      "id": 810025,
+      "title": "Logitech G102 Lightsync RGB Gaming Mouse",
+      "handle": "logitech-g102-gaming-mouse",
+      "vendor": "Logitech",
+      "product_type": "Gaming Mouse",
+      "tags": ["Peripherals", "Mouse"],
+      "variants": [
+        {
+          "id": 441002501,
+          "title": "Default Title",
+          "sku": "910-005802",
+          "available": true,
+          "price": "1495.00",
+          "compare_at_price": "1995.00"
+        }
+      ]
+    }
+  ]
+}

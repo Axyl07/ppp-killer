@@ -19,6 +19,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { describe, expect, it } from "vitest";
 import {
   BlockedError,
+  elitehubsAdapter,
   ingestStoreRun,
   loadCuratedCatalog,
   mdcomputersAdapter,
@@ -28,6 +29,7 @@ import {
   runAllAdapters,
   type StoreAdapter,
   vedantAdapter,
+  vishalperipheralsAdapter,
 } from "../src/index.ts";
 
 const FIXTURES_DIR = join(REPO_ROOT, "packages/scrapers/test/fixtures");
@@ -317,4 +319,89 @@ describe("@rig/scrapers ingest pipeline on PGlite", () => {
       await client.close();
     }
   }, 20_000);
+
+  it("ingests Vishal Peripherals & EliteHubs Shopify fixtures end-to-end and trips health gate on broken layout", async () => {
+    const { client, db, catalog } = await createBootstrappedPglite();
+    try {
+      const http = new PoliteHttp({ fixturesDir: FIXTURES_DIR, disableSleep: true });
+
+      // 1) Vishal Peripherals initial ingest + idempotent rerun + broken-layout gate
+      const vp1 = await ingestStoreRun(db, vishalperipheralsAdapter, catalog, http, {
+        now: new Date("2026-11-01T06:00:00Z"),
+      });
+      expect(vp1.status).toBe("ok");
+      expect(vp1.listingsParsed).toBe(24);
+      expect(vp1.listingsMatched).toBeGreaterThanOrEqual(22);
+      expect(vp1.priceChanges).toBe(vp1.listingsMatched);
+
+      const vp2 = await ingestStoreRun(db, vishalperipheralsAdapter, catalog, http, {
+        now: new Date("2026-11-01T12:00:00Z"),
+      });
+      expect(vp2.status).toBe("ok");
+      expect(vp2.priceChanges).toBe(0);
+
+      const brokenVp: StoreAdapter = {
+        ...vishalperipheralsAdapter,
+        categories: [
+          {
+            category: "cpu",
+            url: "fixture://vishalperipherals/broken-layout.json",
+            fixtureFiles: ["broken-layout.json"],
+          },
+        ],
+      };
+      const obsBeforeVpBroken = (await db.select().from(priceObservations)).length;
+      const vpBroken = await ingestStoreRun(db, brokenVp, catalog, http, {
+        now: new Date("2026-11-02T06:00:00Z"),
+      });
+      expect(vpBroken.status).toBe("degraded");
+      expect(vpBroken.listingsParsed).toBe(0);
+      expect((await db.select().from(priceObservations)).length).toBe(obsBeforeVpBroken);
+
+      // 2) EliteHubs initial ingest + idempotent rerun + broken-layout gate
+      const eh1 = await ingestStoreRun(db, elitehubsAdapter, catalog, http, {
+        now: new Date("2026-11-01T06:05:00Z"),
+      });
+      expect(eh1.status).toBe("ok");
+      expect(eh1.listingsParsed).toBe(23);
+      expect(eh1.listingsMatched).toBeGreaterThanOrEqual(22);
+      expect(eh1.priceChanges).toBe(eh1.listingsMatched);
+
+      const eh2 = await ingestStoreRun(db, elitehubsAdapter, catalog, http, {
+        now: new Date("2026-11-01T12:05:00Z"),
+      });
+      expect(eh2.status).toBe("ok");
+      expect(eh2.priceChanges).toBe(0);
+
+      const brokenEh: StoreAdapter = {
+        ...elitehubsAdapter,
+        categories: [
+          {
+            category: "cpu",
+            url: "fixture://elitehubs/broken-layout.json",
+            fixtureFiles: ["broken-layout.json"],
+          },
+        ],
+      };
+      const obsBeforeEhBroken = (await db.select().from(priceObservations)).length;
+      const ehBroken = await ingestStoreRun(db, brokenEh, catalog, http, {
+        now: new Date("2026-11-02T06:05:00Z"),
+      });
+      expect(ehBroken.status).toBe("degraded");
+      expect(ehBroken.listingsParsed).toBe(0);
+      expect((await db.select().from(priceObservations)).length).toBe(obsBeforeEhBroken);
+
+      const runs = await db.select().from(scrapeRuns);
+      expect(runs.some((r) => r.retailerId === "vishalperipherals" && r.status === "ok")).toBe(
+        true,
+      );
+      expect(
+        runs.some((r) => r.retailerId === "vishalperipherals" && r.status === "degraded"),
+      ).toBe(true);
+      expect(runs.some((r) => r.retailerId === "elitehubs" && r.status === "ok")).toBe(true);
+      expect(runs.some((r) => r.retailerId === "elitehubs" && r.status === "degraded")).toBe(true);
+    } finally {
+      await client.close();
+    }
+  }, 25_000);
 });

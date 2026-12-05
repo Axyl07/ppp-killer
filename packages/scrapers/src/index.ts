@@ -1,5 +1,10 @@
 export * from "./adapters/index.ts";
-export { loadCuratedCatalog, loadMatchOverrides, REPO_ROOT } from "./catalog-loader.ts";
+export {
+  loadCuratedCatalog,
+  loadEnabledRetailerIds,
+  loadMatchOverrides,
+  REPO_ROOT,
+} from "./catalog-loader.ts";
 export {
   formatDryRunSummary,
   type IngestOptions,
