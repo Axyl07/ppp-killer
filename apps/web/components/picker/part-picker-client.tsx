@@ -146,7 +146,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const [brandFilter, setBrandFilter] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [facetValue, setFacetValue] = useState("");
-  const [inStockOnly, setInStockOnly] = useState(true);
+  const [inStockOnly, setInStockOnly] = useState(false);
   const userToggledCompatRef = useRef(false);
   const [compatOnly, setCompatOnly] = useState<boolean>(isPickMode || hasAnySelectedParts(build));
 
@@ -454,7 +454,8 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           </div>
         ) : visibleRows.length === 0 ? (
           <div className="px-4 py-8 text-center text-sm text-[var(--muted)]">
-            No matching parts found. Try relaxing a filter or toggling Compatible only off.
+            No matching parts found. Try relaxing a filter, or unchecking{" "}
+            {inStockOnly ? "In stock only" : "Compatible only"}.
           </div>
         ) : (
           <div className="divide-y divide-[var(--border)]">
