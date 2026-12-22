@@ -7,7 +7,7 @@ import {
   resolveBuild,
 } from "@rig/engine";
 import { CATEGORY_LABELS, formatINR, PART_CATEGORIES, type PartCategory } from "@rig/schema";
-import { ArrowLeft, Check, Search, X } from "lucide-react";
+import { ArrowLeft, Plus, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -15,6 +15,8 @@ import { useCatalog } from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import { formatConstraintChip, formatKeySpec, partMatchesConstraint } from "@/lib/format-spec";
 import { hasAnySelectedParts, useBuildStore } from "@/lib/store";
+
+type PickerSortMode = "relevance" | "popularity" | "price_asc" | "price_desc";
 
 const SHORT_TAB_LABELS: Record<PartCategory, string> = {
   cpu: "CPU",
@@ -146,6 +148,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const [brandFilter, setBrandFilter] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [facetValue, setFacetValue] = useState("");
+  const [sortBy, setSortBy] = useState<PickerSortMode>("relevance");
   const [inStockOnly, setInStockOnly] = useState(false);
   const userToggledCompatRef = useRef(false);
   const [compatOnly, setCompatOnly] = useState<boolean>(isPickMode || hasAnySelectedParts(build));
@@ -224,13 +227,38 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
         return true;
       })
       .sort((a, b) => {
-        // Compatible & unverified before incompatible when revealed, then cheapest in-stock price
+        // Compatible & unverified always before incompatible when revealed
         const aRank = a.verdict === "incompatible" ? 1 : 0;
         const bRank = b.verdict === "incompatible" ? 1 : 0;
         if (aRank !== bRank) return aRank - bRank;
-        const ap = a.part.best?.priceInr ?? Number.POSITIVE_INFINITY;
-        const bp = b.part.best?.priceInr ?? Number.POSITIVE_INFINITY;
-        if (ap !== bp) return ap - bp;
+
+        const ap = a.part.best?.priceInr;
+        const bp = b.part.best?.priceInr;
+
+        if (sortBy === "popularity") {
+          const aInStock = a.part.offers.filter((o) => o.stock === "in_stock").length;
+          const bInStock = b.part.offers.filter((o) => o.stock === "in_stock").length;
+          if (aInStock !== bInStock) return bInStock - aInStock;
+          if (a.part.offers.length !== b.part.offers.length) {
+            return b.part.offers.length - a.part.offers.length;
+          }
+          const aYear = a.part.releaseYear ?? 0;
+          const bYear = b.part.releaseYear ?? 0;
+          if (aYear !== bYear) return bYear - aYear;
+          return a.part.name.localeCompare(b.part.name);
+        }
+
+        if (sortBy === "price_desc") {
+          if (ap !== undefined && bp === undefined) return -1;
+          if (ap === undefined && bp !== undefined) return 1;
+          if (ap !== undefined && bp !== undefined && ap !== bp) return bp - ap;
+          return a.part.name.localeCompare(b.part.name);
+        }
+
+        // "relevance" and "price_asc": cheapest in-stock price first, unpriced after
+        const apVal = ap ?? Number.POSITIVE_INFINITY;
+        const bpVal = bp ?? Number.POSITIVE_INFINITY;
+        if (apVal !== bpVal) return apVal - bpVal;
         return a.part.name.localeCompare(b.part.name);
       });
   }, [
@@ -243,6 +271,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     facetConfig,
     facetValue,
     constraints,
+    sortBy,
   ]);
 
   const hiddenIncompatibleCount = useMemo(
@@ -411,6 +440,22 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
             </label>
           </div>
 
+          <label className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
+            <span className="font-medium">Sort</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as PickerSortMode)}
+              aria-label="Sort parts"
+              data-testid="picker-sort"
+              className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs text-[var(--text)]"
+            >
+              <option value="relevance">Relevance</option>
+              <option value="popularity">Popularity</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </label>
+
           {constraints.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2">
               {constraints.map((c, idx) => (
@@ -529,8 +574,8 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                       data-testid={`select-part-${part.id}`}
                       className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     >
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{isPickMode ? "Select" : "Add"}</span>
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Add</span>
                     </button>
                   </div>
                 </div>

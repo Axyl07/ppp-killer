@@ -18,14 +18,38 @@ const VEDANT_CATEGORIES: StoreCategoryRoute[] = [
     fixtureFiles: ["cpu-page-1.html"],
   },
   {
+    category: "motherboard",
+    url: "https://www.vedantcomputers.com/pc-components/motherboard",
+  },
+  {
+    category: "memory",
+    url: "https://www.vedantcomputers.com/pc-components/memory",
+  },
+  {
+    category: "storage",
+    url: "https://www.vedantcomputers.com/pc-components/storage/solid-state-drive",
+  },
+  {
     category: "gpu",
     url: "https://www.vedantcomputers.com/pc-components/gpu",
     fixtureFiles: ["gpu-page-1.html"],
   },
   {
+    category: "case",
+    url: "https://www.vedantcomputers.com/pc-components/cabinet",
+  },
+  {
     category: "psu",
     url: "https://www.vedantcomputers.com/pc-components/smps",
     fixtureFiles: ["psu-page-1.html"],
+  },
+  {
+    category: "cpu_cooler",
+    url: "https://www.vedantcomputers.com/pc-components/fans-and-cooling/cpu-cooler",
+  },
+  {
+    category: "monitor",
+    url: "https://www.vedantcomputers.com/pc-components/monitor",
   },
 ];
 

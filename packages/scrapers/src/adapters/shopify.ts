@@ -31,6 +31,12 @@ export interface ShopifyProductsPayload {
   products?: ShopifyProduct[];
 }
 
+export interface ShopifyCollectionRoute {
+  category: PartCategory;
+  handle: string;
+  maxPages?: number;
+}
+
 export interface ShopifyAdapterConfig {
   id: string;
   name: string;
@@ -40,6 +46,7 @@ export interface ShopifyAdapterConfig {
   maxPages?: number;
   pageLimit?: number;
   fixtureFiles?: string[];
+  collections?: ShopifyCollectionRoute[];
 }
 
 const DEFAULT_PAGE_LIMIT = 250;
@@ -182,7 +189,14 @@ export function parseShopifyPage(page: RawPage, baseUrl: string): RawListing[] {
     const handle = typeof product.handle === "string" ? product.handle.trim() : "";
     if (!baseTitle || !handle) continue;
 
-    const categoryHint = inferShopifyCategory(product.product_type, product.tags, baseTitle);
+    const isCollectionPage = page.url.includes("/collections/");
+    const categoryHint =
+      inferShopifyCategory(product.product_type, product.tags, baseTitle) ??
+      (isCollectionPage &&
+      !NON_COMPONENT_PRODUCT_TYPE_RE.test(product.product_type ?? "") &&
+      !NON_COMPONENT_TITLE_RE.test(baseTitle)
+        ? page.category
+        : null);
     if (!categoryHint) continue;
 
     const variants = Array.isArray(product.variants) ? product.variants : [];
@@ -238,13 +252,25 @@ export function createShopifyAdapter(config: ShopifyAdapterConfig): StoreAdapter
   const maxPages = config.maxPages ?? DEFAULT_MAX_PAGES;
   const fixtureFiles = config.fixtureFiles ?? ["products-page-1.json"];
 
-  const categories: StoreCategoryRoute[] = [
-    {
-      category: "cpu",
-      url: `${normalizedBase}/products.json?limit=${pageLimit}`,
-      fixtureFiles,
-    },
-  ];
+  const collectionMaxPages = new Map<string, number>();
+  const categories: StoreCategoryRoute[] =
+    config.collections && config.collections.length > 0
+      ? config.collections.map((col, idx) => {
+          const url = `${normalizedBase}/collections/${col.handle}/products.json?limit=${pageLimit}`;
+          if (col.maxPages !== undefined) collectionMaxPages.set(url, col.maxPages);
+          return {
+            category: col.category,
+            url,
+            ...(idx === 0 ? { fixtureFiles } : {}),
+          };
+        })
+      : [
+          {
+            category: "cpu",
+            url: `${normalizedBase}/products.json?limit=${pageLimit}`,
+            fixtureFiles,
+          },
+        ];
 
   return {
     id: config.id,
@@ -275,13 +301,17 @@ export function createShopifyAdapter(config: ShopifyAdapterConfig): StoreAdapter
         return;
       }
 
-      for (let pageNumber = 1; pageNumber <= maxPages; pageNumber += 1) {
+      const routeMaxPages = collectionMaxPages.get(route.url) ?? maxPages;
+      for (let pageNumber = 1; pageNumber <= routeMaxPages; pageNumber += 1) {
         const sep = route.url.includes("?") ? "&" : "?";
         const pageUrl = `${route.url}${sep}page=${pageNumber}`;
+        const slugPrefix = route.url.includes("/collections/")
+          ? `${route.url.split("/collections/")[1]?.split("/")[0] ?? route.category}-`
+          : "products-";
         const res = await http.get(pageUrl, {
           recordKey: {
             storeId: config.id,
-            filename: `products-page-${pageNumber}.json`,
+            filename: `${slugPrefix}page-${pageNumber}.json`,
           },
         });
 
