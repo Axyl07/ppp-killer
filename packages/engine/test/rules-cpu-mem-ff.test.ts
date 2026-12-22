@@ -37,10 +37,10 @@ describe("CPU & Motherboard rules (C01-C03)", () => {
     expect(c02?.detail).toContain("BIOS Flashback");
   });
 
-  it("C02 warn (no flashback): Ryzen 5000 on B550M DS3H without flashback", () => {
+  it("C02 warn (no flashback): Ryzen 5000 on MSI B450M-A PRO MAX II without flashback", () => {
     const b = createEmptyResolvedBuild();
     b.cpu = getPart("cpu-amd-r5-5600", "cpu");
-    b.motherboard = getPart("mobo-gigabyte-b550m-ds3h", "motherboard");
+    b.motherboard = getPart("mobo-msi-b450m-a-pro-max-ii", "motherboard");
     const c02 = evaluateBuild(b).issues.find((i) => i.ruleId === "C02");
     expect(c02?.severity).toBe("warning");
     expect(c02?.detail).toContain("lacks BIOS Flashback");

@@ -114,7 +114,7 @@ describe("Exhaustive per-rule atomic verification matrix (C01-U05)", () => {
   const airCoolerCasePairs: Array<[string, string, "ok" | "error" | "unverified"]> = [
     ["cooler-deepcool-ag400", "case-antec-nx292", "ok"],
     ["cooler-deepcool-ak620", "case-antec-nx292", "error"],
-    ["cooler-noctua-nh-d15", "case-deepcool-cc560-v2", "error"],
+    ["cooler-noctua-nh-d15", "case-msi-mag-forge-120a", "error"],
     ["cooler-noctua-nh-d15", "case-lianli-lancool-216", "ok"],
     ["cooler-noctua-nh-l9a-am5", "case-cm-nr200p", "ok"],
     ["cooler-deepcool-ak620", "case-cm-nr200p", "error"],

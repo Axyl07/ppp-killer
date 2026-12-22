@@ -9,12 +9,12 @@
     "mpns": ["9HLMLABQBI"],
     "releaseYear": 2024,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.benq.com/en-in/monitor/home/gw2490/spec.html",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -23,8 +23,8 @@
       "resolution": "1080p",
       "refresh_hz": 100,
       "panel": "ips",
-      "max_w": 20,
-      "typical_w": 14,
+      "max_w": 30,
+      "typical_w": 20,
       "adaptive_sync": false
     }
   },
@@ -38,12 +38,12 @@
     "mpns": ["24GS60FB"],
     "releaseYear": 2024,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.lg.com/in/monitors/gaming/24gs60f-b/",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -53,7 +53,7 @@
       "refresh_hz": 180,
       "panel": "ips",
       "max_w": 32,
-      "typical_w": 24,
+      "typical_w": 27,
       "adaptive_sync": true
     }
   },

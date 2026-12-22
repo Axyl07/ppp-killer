@@ -9,12 +9,12 @@
     "mpns": ["WDS500G3B0E"],
     "releaseYear": 2023,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.westerndigital.com/products/internal-drives/wd-blue-sn580-nvme-ssd",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -37,12 +37,12 @@
     "mpns": ["WDS100T3B0E"],
     "releaseYear": 2023,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.westerndigital.com/products/internal-drives/wd-blue-sn580-nvme-ssd",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",

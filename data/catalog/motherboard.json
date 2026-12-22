@@ -9,12 +9,12 @@
     "mpns": ["7C52019R"],
     "releaseYear": 2023,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.msi.com/Motherboard/B450M-A-PRO-MAX-II/Specification",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -60,12 +60,12 @@
     "mpns": ["B550MDS3H"],
     "releaseYear": 2020,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.gigabyte.com/Motherboard/B550M-DS3H-rev-1x/sp",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -84,7 +84,7 @@
         },
         {
           "lengths": ["2280"],
-          "pcie_gen": 4
+          "pcie_gen": 3
         }
       ],
       "sata_ports": 4,
@@ -102,7 +102,7 @@
           "min_bios": "F10"
         }
       ],
-      "bios_flashback": false
+      "bios_flashback": true
     }
   },
   {

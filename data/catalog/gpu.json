@@ -9,12 +9,12 @@
     "mpns": ["113100120G"],
     "releaseYear": 2021,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-8g-gddr6",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -24,7 +24,7 @@
       "length_mm": 193,
       "height_mm": 120,
       "slots": 2,
-      "tbp_w": 132,
+      "tbp_w": 140,
       "power_connectors": [
         {
           "type": "8pin",
@@ -65,12 +65,12 @@
     "mpns": ["DUALRX7600O8GV2"],
     "releaseYear": 2023,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx7600-o8g-v2/techspec/",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",

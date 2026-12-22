@@ -9,12 +9,12 @@
     "mpns": ["100100000457BOX"],
     "releaseYear": 2022,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.amd.com/en/products/specifications/processors.html",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -60,12 +60,12 @@
     "mpns": ["100100000927BOX"],
     "releaseYear": 2022,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.amd.com/en/products/specifications/processors.html",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -76,7 +76,7 @@
       "threads": 12,
       "boost_ghz": 4.4,
       "tdp_w": 65,
-      "peak_w": 88,
+      "peak_w": 76,
       "igpu": false,
       "memory_types": ["DDR4"],
       "max_memory_mt_s": {

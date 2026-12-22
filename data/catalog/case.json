@@ -89,12 +89,12 @@
     "mpns": ["RCC560BKGAA4G2"],
     "releaseYear": 2024,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.deepcool.com/products/Cases/CC560-V2-Mid-Tower-ATX-Case/2023/17513.shtml",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -105,7 +105,7 @@
       "max_gpu_length_front_rad_mm": 315,
       "max_gpu_slots": 3.5,
       "max_gpu_height_mm": 165,
-      "max_cooler_height_mm": 163,
+      "max_cooler_height_mm": 165,
       "max_psu_length_mm": 170,
       "max_psu_length_with_cage_mm": 170,
       "radiator_support": {
@@ -209,12 +209,12 @@
     "mpns": ["AIR903MAXB"],
     "releaseYear": 2023,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.montechpc.com/en/products_detail.php?nid=355",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",

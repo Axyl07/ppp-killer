@@ -9,12 +9,12 @@
     "mpns": ["BX600CIN"],
     "releaseYear": 2020,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.se.com/in/en/product/BX600C-IN/",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -45,12 +45,12 @@
     "mpns": ["MTKLEGEND1000"],
     "releaseYear": 2022,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.microtek.in/product/legend-1000",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -65,7 +65,7 @@
         "count": 2
       },
       "outlets": {
-        "indian_5a": 4,
+        "indian_5a": 3,
         "iec": 0
       },
       "avr": true

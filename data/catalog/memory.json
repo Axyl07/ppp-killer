@@ -9,12 +9,12 @@
     "mpns": ["CT16G4DFRA32A"],
     "releaseYear": 2021,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.crucial.in/memory/ddr4/ct16g4dfra32a",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -38,12 +38,12 @@
     "mpns": ["F43200C16D16GVKB"],
     "releaseYear": 2019,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.gskill.com/specification/165/184/1536110676/F4-3200C16D-16GVKB-Specification",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",

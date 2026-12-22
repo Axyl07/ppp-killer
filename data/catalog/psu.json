@@ -9,12 +9,12 @@
     "mpns": ["MAGA550BN"],
     "releaseYear": 2021,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.msi.com/Power-Supply/MAG-A550BN/Specification",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -44,12 +44,12 @@
     "mpns": ["RPK550DFA0BIN"],
     "releaseYear": 2022,
     "specVersion": 1,
-    "specConfidence": "sourced",
+    "specConfidence": "verified",
     "specSources": [
       {
         "url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PK550D-80-PLUS-Bronze-Power-Supply/2022/15872.shtml",
         "kind": "manufacturer",
-        "retrievedAt": "2026-11-29"
+        "retrievedAt": "2026-12-22"
       }
     ],
     "status": "active",
@@ -61,7 +61,7 @@
       "modular": "non",
       "atx_version": "2.x",
       "connectors": {
-        "eps_8pin": 1,
+        "eps_8pin": 2,
         "pcie_8pin": 2,
         "v12_2x6": 0,
         "sata": 6
