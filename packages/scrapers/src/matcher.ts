@@ -488,8 +488,10 @@ function jaccardAndBonusScore(title: string, part: CatalogPart): number {
   const partWhite = /\bwhite\b/i.test(part.name);
   if (titleWhite !== partWhite) score -= 0.04;
 
-  // Exact full model containment bonus (all significant tokens of part.name appear in title)
-  if (inter === b.size && b.size >= 2) {
+  // Exact full model containment bonus (all significant tokens of part.name appear in title).
+  // CPUs often have a single model token after stop-words (e.g. "5600", "7800x3d", "i5-12400f")
+  // and passesHardGate() already enforces exact CPU model + brand match.
+  if (inter === b.size && (b.size >= 2 || (part.category === "cpu" && b.size === 1))) {
     score = Math.max(score, 0.93);
   }
 

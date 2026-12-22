@@ -242,6 +242,12 @@ export async function ingestStoreRun(
 
     for (const { item, decision } of matchedEntries) {
       seenSkus.add(item.retailerSku);
+
+      // Skip persisting unmatched/excluded listings to prevent DB bloat & remote round-trip stalls
+      if (decision.status === "unmatched" || decision.status === "excluded") {
+        continue;
+      }
+
       const existing = existingBySku.get(item.retailerSku);
 
       let listingId: number;
