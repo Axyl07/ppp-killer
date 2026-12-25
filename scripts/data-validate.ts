@@ -27,6 +27,7 @@ const RetailerSeedSchema = z.object({
   baseUrl: z.string().url(),
   platform: z.enum(["woocommerce", "opencart", "shopify", "custom"]),
   enabled: z.boolean(),
+  runner: z.enum(["github", "local"]).optional(),
   minDelayMs: z.number().int().min(1000),
   notes: z.string().optional(),
 });

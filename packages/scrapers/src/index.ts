@@ -3,6 +3,7 @@ export {
   loadCuratedCatalog,
   loadEnabledRetailerIds,
   loadMatchOverrides,
+  loadRetailerIdsByRunner,
   REPO_ROOT,
 } from "./catalog-loader.ts";
 export {

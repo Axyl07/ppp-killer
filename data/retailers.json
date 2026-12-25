@@ -1,30 +1,13 @@
 [
   {
-    "id": "primeabgb",
-    "name": "PrimeABGB",
-    "baseUrl": "https://www.primeabgb.com",
-    "platform": "woocommerce",
-    "enabled": false,
-    "minDelayMs": 3000,
-    "notes": "Disabled on GitHub Actions after H5 runner recon (Run #47517515555): Cloudflare returned HTTP 403 from runner IP. Adapter retained for manual runs."
-  },
-  {
-    "id": "mdcomputers",
-    "name": "MDComputers",
-    "baseUrl": "https://mdcomputers.in",
-    "platform": "opencart",
-    "enabled": false,
-    "minDelayMs": 3500,
-    "notes": "Disabled on GitHub Actions after H5 runner recon (Run #47517515555): Cloudflare returned HTTP 403 from runner IP. Adapter retained for manual runs."
-  },
-  {
     "id": "vedant",
     "name": "Vedant Computers",
     "baseUrl": "https://www.vedantcomputers.com",
     "platform": "opencart",
     "enabled": true,
+    "runner": "github",
     "minDelayMs": 4000,
-    "notes": "Active Adapter #1: OpenCart HTML + JSON-LD (clean category URLs only; honors robots.txt disallow on ?page=, ?sort=, ?order=, ?limit=, ?filter_*). Verified HTTP 200 in GitHub Actions Run #47517515555."
+    "notes": "GitHub Actions matrix: OpenCart HTML + JSON-LD (clean category URLs only; honors robots.txt)."
   },
   {
     "id": "elitehubs",
@@ -32,8 +15,9 @@
     "baseUrl": "https://elitehubs.com",
     "platform": "shopify",
     "enabled": true,
-    "minDelayMs": 4000,
-    "notes": "Active Adapter #3 (H5 substitution): Shopify /products.json API verified HTTP 200 on GitHub Actions runner (Run #47517515555)."
+    "runner": "github",
+    "minDelayMs": 3500,
+    "notes": "GitHub Actions matrix: Shopify /collections/.../products.json verified HTTP 200."
   },
   {
     "id": "vishalperipherals",
@@ -41,8 +25,119 @@
     "baseUrl": "https://vishalperipherals.com",
     "platform": "shopify",
     "enabled": true,
-    "minDelayMs": 4000,
-    "notes": "Active Adapter #2 (H5 substitution): Shopify /products.json API verified HTTP 200 on GitHub Actions runner (Run #47517515555)."
+    "runner": "github",
+    "minDelayMs": 3500,
+    "notes": "GitHub Actions matrix: Shopify /collections/.../products.json verified HTTP 200."
+  },
+  {
+    "id": "tpstech",
+    "name": "TPSTech",
+    "baseUrl": "https://www.tpstech.in",
+    "platform": "shopify",
+    "enabled": true,
+    "runner": "github",
+    "minDelayMs": 3500,
+    "notes": "GitHub Actions matrix: Shopify /collections/.../products.json verified HTTP 200 in Run #51793965136."
+  },
+  {
+    "id": "networkitstore",
+    "name": "Network IT Store",
+    "baseUrl": "https://networkitstore.in",
+    "platform": "woocommerce",
+    "enabled": true,
+    "runner": "github",
+    "minDelayMs": 3000,
+    "notes": "GitHub Actions matrix: WooCommerce Store API verified HTTP 200 in Run #51793965136."
+  },
+  {
+    "id": "tlggaming",
+    "name": "TlgGaming",
+    "baseUrl": "https://tlggaming.com",
+    "platform": "opencart",
+    "enabled": true,
+    "runner": "github",
+    "minDelayMs": 3500,
+    "notes": "GitHub Actions matrix: OpenCart clean base category URLs verified HTTP 200 in Run #51793965136."
+  },
+  {
+    "id": "computechstore",
+    "name": "Computech Store",
+    "baseUrl": "https://computechstore.in",
+    "platform": "custom",
+    "enabled": true,
+    "runner": "github",
+    "minDelayMs": 3500,
+    "notes": "GitHub Actions matrix: SSR clean category URLs (honors robots.txt Disallow /*?*) verified HTTP 200 in Run #51793965136."
+  },
+  {
+    "id": "primeabgb",
+    "name": "PrimeABGB",
+    "baseUrl": "https://www.primeabgb.com",
+    "platform": "woocommerce",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3000,
+    "notes": "India-IP local runner: WooCommerce Store API returns HTTP 200 from Indian IP (geo-dropped on US GitHub Actions IP)."
+  },
+  {
+    "id": "mdcomputers",
+    "name": "MDComputers",
+    "baseUrl": "https://mdcomputers.in",
+    "platform": "opencart",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3500,
+    "notes": "India-IP local runner: OpenCart HTML + JSON-LD returns HTTP 200 from Indian IP (Cloudflare 403 on US GitHub Actions IP)."
+  },
+  {
+    "id": "pcstudio",
+    "name": "PCStudio",
+    "baseUrl": "https://www.pcstudio.in",
+    "platform": "woocommerce",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3000,
+    "notes": "India-IP local runner: WooCommerce Store API returns HTTP 200 from Indian IP (Cloudflare 403 on US GitHub Actions IP)."
+  },
+  {
+    "id": "sclgaming",
+    "name": "SCLGaming",
+    "baseUrl": "https://sclgaming.in",
+    "platform": "woocommerce",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3000,
+    "notes": "India-IP local runner: WooCommerce Store API returns HTTP 200 from Indian IP (Cloudflare 403 on US GitHub Actions IP)."
+  },
+  {
+    "id": "theitdepot",
+    "name": "The ITDepot",
+    "baseUrl": "https://www.theitdepot.com",
+    "platform": "opencart",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3500,
+    "notes": "India-IP local runner: OpenCart clean category URLs return HTTP 200 from Indian IP (geo-dropped on US GitHub Actions IP)."
+  },
+  {
+    "id": "gamesncomps",
+    "name": "Gamesncomps",
+    "baseUrl": "https://gamesncomps.com",
+    "platform": "woocommerce",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3500,
+    "notes": "India-IP local runner: WooCommerce HTML category parser returns HTTP 200 from Indian IP (Cloudflare 403 on US GitHub Actions IP)."
+  },
+  {
+    "id": "varietyinfotech",
+    "name": "Variety Infotech",
+    "baseUrl": "https://varietyinfotech.com",
+    "platform": "woocommerce",
+    "enabled": true,
+    "runner": "local",
+    "minDelayMs": 3500,
+    "notes": "India-IP local runner: WooCommerce HTML category parser returns HTTP 200 from Indian IP (Cloudflare 403 on US GitHub Actions IP)."
   },
   {
     "id": "clarion",
@@ -51,6 +146,6 @@
     "platform": "custom",
     "enabled": false,
     "minDelayMs": 4000,
-    "notes": "v1.1: 9 KB shell without clear platform markers in M0 recon."
+    "notes": "Deferred: 9 KB JS shell without public JSON-LD/API markers."
   }
 ]

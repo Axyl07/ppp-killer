@@ -7,14 +7,18 @@ import {
   elitehubsAdapter,
   mdcomputersAdapter,
   PoliteHttp,
+  parseComputechPage,
   parseElitehubsPage,
   parseMdcomputersPage,
+  parseOpenCartPage,
   parsePrimeabgbPage,
   parseVedantPage,
   parseVishalperipheralsPage,
+  parseWooHtmlPage,
   primeabgbAdapter,
   REPO_ROOT,
   RobotsDisallowedError,
+  V1_ADAPTERS,
   vedantAdapter,
   vishalperipheralsAdapter,
 } from "../src/index.ts";
@@ -394,5 +398,104 @@ describe("@rig/scrapers parsers & PoliteHttp", () => {
       BlockedError,
     );
     expect(calls).toBe(3);
+  });
+
+  it("parses WooCommerce HTML cards, Computech Tailwind cards, and OpenCart Rs. prices cleanly", () => {
+    const wooHtml = `
+      <ul class="products">
+        <li class="product type-product post-140669 instock">
+          <a href="https://gamesncomps.com/product/amd-ryzen-5-5600/" class="woocommerce-LoopProduct-link">
+            <h2 class="woocommerce-loop-product__title">AMD Ryzen 5 5600 Processor</h2>
+          </a>
+          <span class="price"><del><span class="woocommerce-Price-amount">₹19,999.00</span></del><ins><span class="woocommerce-Price-amount">₹12,499.00</span></ins></span>
+        </li>
+        <div class="wd-product product-grid-item product type-product post-64317 outofstock" data-id="64317">
+          <h3 class="wd-entities-title"><a href="https://varietyinfotech.com/product/amd-ryzen-5-7600/">AMD Ryzen 5 7600</a></h3>
+          <span class="price"><span class="woocommerce-Price-amount">₹18,200.00</span></span>
+        </div>
+      </ul>
+    `;
+    const wooParsed = parseWooHtmlPage(
+      {
+        url: "https://gamesncomps.com/product-category/cpu/",
+        category: "cpu",
+        pageNumber: 1,
+        contentType: "html",
+        body: wooHtml,
+        headers: {},
+      },
+      "https://gamesncomps.com",
+    );
+    expect(wooParsed).toHaveLength(2);
+    expect(wooParsed[0]).toMatchObject({
+      retailerSku: "140669",
+      priceInr: 12499,
+      mrpInr: 19999,
+      stock: "in_stock",
+    });
+    expect(wooParsed[1]).toMatchObject({
+      retailerSku: "64317",
+      priceInr: 18200,
+      stock: "out_of_stock",
+    });
+
+    const computechHtml = `
+      <div class="group bg-white p-3">
+        <a href="/product/amd-ryzen-5-7600/"><img alt="AMD Ryzen 5 7600 Desktop Processor" /></a>
+        <h3>AMD Ryzen 5 7600 Desktop Processor</h3>
+        <span>₹18499</span><span>₹24999</span><span>In Stock</span>
+      </div>
+      <div class="group bg-white p-3">
+        <a href="/product/amd-ryzen-7-7800x3d/">AMD Ryzen 7 7800X3D Processor</a>
+        <span>₹34999</span><span>Out of Stock</span>
+      </div>
+    `;
+    const compParsed = parseComputechPage({
+      url: "https://computechstore.in/product-category/processor/",
+      category: "cpu",
+      pageNumber: 1,
+      contentType: "html",
+      body: computechHtml,
+      headers: {},
+    });
+    expect(compParsed).toHaveLength(2);
+    expect(compParsed[0]).toMatchObject({
+      retailerSku: "amd-ryzen-5-7600",
+      priceInr: 18499,
+      mrpInr: 24999,
+      stock: "in_stock",
+    });
+    expect(compParsed[1]).toMatchObject({
+      retailerSku: "amd-ryzen-7-7800x3d",
+      priceInr: 34999,
+      stock: "out_of_stock",
+    });
+
+    const tlgHtml = `
+      <div class="product-layout">
+        <div class="name"><a href="https://tlggaming.com/processors/amd-ryzen-5-5600">AMD Ryzen 5 5600</a></div>
+        <div>Model: 100-100000927BOX</div>
+        <div class="price"><span class="price-normal">Rs. 13,199.00</span><span class="price-tax">Ex Tax:Rs. 11,185.59</span></div>
+      </div>
+    `;
+    const tlgParsed = parseOpenCartPage(
+      {
+        url: "https://tlggaming.com/processors",
+        category: "cpu",
+        pageNumber: 1,
+        contentType: "html",
+        body: tlgHtml,
+        headers: {},
+      },
+      "https://tlggaming.com",
+    );
+    expect(tlgParsed).toHaveLength(1);
+    expect(tlgParsed[0]).toMatchObject({
+      priceInr: 13199,
+      mpn: "100-100000927BOX",
+      stock: "in_stock",
+    });
+
+    expect(V1_ADAPTERS.length).toBe(14);
   });
 });

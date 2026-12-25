@@ -41,3 +41,19 @@ export function loadEnabledRetailerIds(rootDir = REPO_ROOT): Set<string> {
   }>;
   return new Set(raw.filter((r) => r.enabled === true).map((r) => r.id));
 }
+
+export function loadRetailerIdsByRunner(
+  runner: "github" | "local",
+  rootDir = REPO_ROOT,
+): Set<string> {
+  const filePath = join(rootDir, "data/retailers.json");
+  if (!existsSync(filePath)) return new Set();
+  const raw = JSON.parse(readFileSync(filePath, "utf8")) as Array<{
+    id: string;
+    enabled?: boolean;
+    runner?: "github" | "local";
+  }>;
+  return new Set(
+    raw.filter((r) => r.enabled === true && (r.runner ?? "github") === runner).map((r) => r.id),
+  );
+}

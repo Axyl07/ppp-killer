@@ -10,9 +10,9 @@ import type {
 
 function parseInrPriceText(raw: string | undefined): number | undefined {
   if (!raw) return undefined;
-  const cleaned = raw.replace(/[^0-9.]/g, "");
-  if (!cleaned) return undefined;
-  const parsed = Math.round(Number(cleaned));
+  const match = raw.match(/\d[\d,]*(?:\.\d+)?/);
+  if (!match) return undefined;
+  const parsed = Math.round(Number(match[0].replace(/,/g, "")));
   return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
 }
 
@@ -124,7 +124,9 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
 
     const ld = ldByUrl.get(url);
 
-    const priceNew = parseInrPriceText(card.find(".price-new").first().text());
+    const priceNew =
+      parseInrPriceText(card.find(".price-new").first().text()) ??
+      parseInrPriceText(card.find(".price-normal").first().text());
     const priceOld = parseInrPriceText(card.find(".price-old").first().text());
     const pricePlain =
       priceNew ??
@@ -157,7 +159,8 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
     }
 
     const dataSku = card.attr("data-sku") ?? card.attr("data-product-id") ?? ld?.sku;
-    const mpn = card.attr("data-mpn") ?? ld?.mpn;
+    const modelMatch = card.text().match(/\bModel:\s*([A-Za-z0-9._-]{4,40})\b/i);
+    const mpn = card.attr("data-mpn") ?? ld?.mpn ?? modelMatch?.[1];
     const retailerSku = extractSkuFromUrlOrAttr(url, dataSku);
 
     listings.push({
@@ -186,14 +189,42 @@ const MDCOMPUTERS_CATEGORIES: StoreCategoryRoute[] = [
     fixtureFiles: ["cpu-page-1.html"],
   },
   {
+    category: "motherboard",
+    url: "https://mdcomputers.in/motherboard",
+  },
+  {
+    category: "memory",
+    url: "https://mdcomputers.in/memory",
+  },
+  {
+    category: "storage",
+    url: "https://mdcomputers.in/storage",
+  },
+  {
     category: "gpu",
     url: "https://mdcomputers.in/graphics-card",
     fixtureFiles: ["gpu-page-1.html"],
   },
   {
+    category: "case",
+    url: "https://mdcomputers.in/cabinet",
+  },
+  {
     category: "psu",
     url: "https://mdcomputers.in/smps",
     fixtureFiles: ["psu-page-1.html"],
+  },
+  {
+    category: "cpu_cooler",
+    url: "https://mdcomputers.in/cooling-system",
+  },
+  {
+    category: "monitor",
+    url: "https://mdcomputers.in/monitor",
+  },
+  {
+    category: "ups",
+    url: "https://mdcomputers.in/ups",
   },
 ];
 
@@ -226,7 +257,7 @@ export const mdcomputersAdapter: StoreAdapter = {
       return;
     }
 
-    const maxPages = 8;
+    const maxPages = 3;
     for (let pageNumber = 1; pageNumber <= maxPages; pageNumber += 1) {
       const pageUrl = pageNumber === 1 ? route.url : `${route.url}?page=${pageNumber}`;
       const res = await http.get(pageUrl, {
