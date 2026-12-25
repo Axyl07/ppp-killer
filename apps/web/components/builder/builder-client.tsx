@@ -575,7 +575,7 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] md:gap-2.5"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] md:gap-2.5"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
             <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
@@ -679,7 +679,7 @@ export function BuilderClient({
                   onClick={() => removeSinglePart(category as SingleSlot)}
                   aria-label={`Remove ${CATEGORY_LABELS[category]}`}
                   data-testid={`remove-${category}`}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -700,7 +700,7 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] md:gap-2.5"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] md:gap-2.5"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
             <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
@@ -743,7 +743,7 @@ export function BuilderClient({
           key={`${category}-${entry.id}`}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] md:gap-2.5"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] md:gap-2.5"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
             {idx === 0 ? (
@@ -852,7 +852,7 @@ export function BuilderClient({
               onClick={() => removeMultiPart(slotKey, entry.id)}
               aria-label={`Remove ${part?.name ?? CATEGORY_LABELS[category]}`}
               data-testid={`remove-${category}-${entry.id}`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -1097,7 +1097,7 @@ export function BuilderClient({
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-            <div className="hidden grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
+            <div className="hidden grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
               <span>Component</span>
               <span>Selection</span>
               <span>Key Spec</span>
