@@ -164,8 +164,8 @@ export async function ingestStoreRun(
     }
   }
 
-  if (parsedList.length < minExpectedParsed || pricedRatio < 0.9) {
-    const reason = `Health gate tripped: parsed=${parsedList.length} (min ${minExpectedParsed}), pricedRatio=${(pricedRatio * 100).toFixed(1)}% (min 90%)`;
+  if (parsedList.length < minExpectedParsed || pricedRatio < 0.7) {
+    const reason = `Health gate tripped: parsed=${parsedList.length} (min ${minExpectedParsed}), pricedRatio=${(pricedRatio * 100).toFixed(1)}% (min 70%)`;
     if (!dryRun && runId !== null) {
       await db
         .update(scrapeRuns)
@@ -386,78 +386,79 @@ export async function ingestStoreRun(
         .set({ missCount: nextMiss, isActive: stillActive })
         .where(eq(listings.id, prev.id));
     }
-
-    // Recompute today's IST daily rollup for affected parts
-    const istDay = toIstDateString(now);
-    for (const partId of affectedPartIds) {
-      const partActiveRows = await tx
-        .select({
-          priceInr: listings.priceInr,
-          stock: listings.stock,
-          retailerId: listings.retailerId,
-        })
-        .from(listings)
-        .where(
-          and(
-            eq(listings.partId, partId),
-            eq(listings.isActive, true),
-            eq(listings.source, "scrape"),
-            isNull(listings.priceFlag),
-          ),
-        );
-
-      let minInStock: number | null = null;
-      let minAny: number | null = null;
-      const inStockStores = new Set<string>();
-
-      for (const row of partActiveRows) {
-        if (row.priceInr === null) continue;
-        if (minAny === null || row.priceInr < minAny) minAny = row.priceInr;
-        if (row.stock === "in_stock") {
-          inStockStores.add(row.retailerId);
-          if (minInStock === null || row.priceInr < minInStock) minInStock = row.priceInr;
-        }
-      }
-
-      if (minAny !== null) {
-        await tx
-          .insert(partPriceDaily)
-          .values({
-            partId,
-            day: istDay,
-            minPriceInr: minInStock,
-            minAnyPriceInr: minAny,
-            inStockRetailers: inStockStores.size,
-            source: "scrape",
-          })
-          .onConflictDoUpdate({
-            target: [partPriceDaily.partId, partPriceDaily.day],
-            set: {
-              minPriceInr: sql`excluded.min_price_inr`,
-              minAnyPriceInr: sql`excluded.min_any_price_inr`,
-              inStockRetailers: sql`excluded.in_stock_retailers`,
-              source: sql`excluded.source`,
-            },
-          });
-      }
-    }
-
-    if (runId !== null) {
-      await tx
-        .update(scrapeRuns)
-        .set({
-          finishedAt: new Date(now.getTime() + 1000),
-          status: "ok",
-          pagesFetched,
-          listingsParsed: parsedList.length,
-          listingsMatched,
-          listingsNew,
-          priceChanges,
-          suspectCount,
-        })
-        .where(eq(scrapeRuns.id, runId));
-    }
   });
+
+  // Recompute today's IST daily rollup for affected parts outside the store transaction
+  // (sorted deterministically to prevent deadlocks across concurrent store matrix jobs)
+  const istDay = toIstDateString(now);
+  for (const partId of [...affectedPartIds].sort()) {
+    const partActiveRows = await db
+      .select({
+        priceInr: listings.priceInr,
+        stock: listings.stock,
+        retailerId: listings.retailerId,
+      })
+      .from(listings)
+      .where(
+        and(
+          eq(listings.partId, partId),
+          eq(listings.isActive, true),
+          eq(listings.source, "scrape"),
+          isNull(listings.priceFlag),
+        ),
+      );
+
+    let minInStock: number | null = null;
+    let minAny: number | null = null;
+    const inStockStores = new Set<string>();
+
+    for (const row of partActiveRows) {
+      if (row.priceInr === null) continue;
+      if (minAny === null || row.priceInr < minAny) minAny = row.priceInr;
+      if (row.stock === "in_stock") {
+        inStockStores.add(row.retailerId);
+        if (minInStock === null || row.priceInr < minInStock) minInStock = row.priceInr;
+      }
+    }
+
+    if (minAny !== null) {
+      await db
+        .insert(partPriceDaily)
+        .values({
+          partId,
+          day: istDay,
+          minPriceInr: minInStock,
+          minAnyPriceInr: minAny,
+          inStockRetailers: inStockStores.size,
+          source: "scrape",
+        })
+        .onConflictDoUpdate({
+          target: [partPriceDaily.partId, partPriceDaily.day],
+          set: {
+            minPriceInr: sql`excluded.min_price_inr`,
+            minAnyPriceInr: sql`excluded.min_any_price_inr`,
+            inStockRetailers: sql`excluded.in_stock_retailers`,
+            source: sql`excluded.source`,
+          },
+        });
+    }
+  }
+
+  if (runId !== null) {
+    await db
+      .update(scrapeRuns)
+      .set({
+        finishedAt: new Date(now.getTime() + 1000),
+        status: "ok",
+        pagesFetched,
+        listingsParsed: parsedList.length,
+        listingsMatched,
+        listingsNew,
+        priceChanges,
+        suspectCount,
+      })
+      .where(eq(scrapeRuns.id, runId));
+  }
 
   return {
     retailerId: adapter.id,

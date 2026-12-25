@@ -144,25 +144,24 @@ export const pcstudioAdapter = createWooStoreAdapter({
   ],
 });
 
-/** India-IP WooCommerce Store API */
-export const sclgamingAdapter = createWooStoreAdapter({
+/** India-IP WooCommerce HTML (sclgaming.in/robots.txt disallows /wp-json/) */
+export const sclgamingAdapter = createWooHtmlAdapter({
   id: "sclgaming",
   name: "SCLGaming",
   baseUrl: "https://sclgaming.in",
-  minDelayMs: 3000,
-  perPage: 100,
-  defaultMaxPages: 3,
+  minDelayMs: 3500,
+  maxPages: 3,
   categories: [
-    { category: "cpu", categoryParam: 67 },
-    { category: "motherboard", categoryParam: 51 },
-    { category: "memory", categoryParam: 1392 },
-    { category: "storage", categoryParam: 81 },
-    { category: "gpu", categoryParam: 370 },
-    { category: "case", categoryParam: 18 },
-    { category: "psu", categoryParam: 783 },
-    { category: "cpu_cooler", categoryParam: 840 },
-    { category: "monitor", categoryParam: 2946 },
-    { category: "ups", categoryParam: 2583, maxPages: 1 },
+    { category: "cpu", url: "https://sclgaming.in/product-category/processor/" },
+    { category: "motherboard", url: "https://sclgaming.in/product-category/motherboard/" },
+    { category: "memory", url: "https://sclgaming.in/product-category/ram/" },
+    { category: "storage", url: "https://sclgaming.in/product-category/storage/" },
+    { category: "gpu", url: "https://sclgaming.in/product-category/graphics-card/" },
+    { category: "case", url: "https://sclgaming.in/product-category/cabinet/" },
+    { category: "psu", url: "https://sclgaming.in/product-category/power-supply/" },
+    { category: "cpu_cooler", url: "https://sclgaming.in/product-category/cooler/" },
+    { category: "monitor", url: "https://sclgaming.in/product-category/monitor/" },
+    { category: "ups", url: "https://sclgaming.in/product-category/ups/" },
   ],
 });
 

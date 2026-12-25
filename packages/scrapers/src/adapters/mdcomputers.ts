@@ -109,14 +109,19 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
   const ldByUrl = parseJsonLdProducts($);
   const listings: RawListing[] = [];
 
-  $(".product-layout, .product-thumb").each((_, el) => {
+  $(".product-layout, .product-thumb, .product-grid-item").each((_, el) => {
     const card = $(el);
-    // Avoid double-matching .product-thumb inside .product-layout
-    if (card.hasClass("product-thumb") && card.closest(".product-layout").length > 0) {
+    // Avoid double-matching nested product cards
+    if (
+      card.hasClass("product-thumb") &&
+      card.closest(".product-layout, .product-grid-item").length > 0
+    ) {
       return;
     }
 
-    const titleAnchor = card.find("h4 a, .name a, .product-title a").first();
+    const titleAnchor = card
+      .find("h4 a, .name a, .product-title a, .product-entities-title a, h3 a")
+      .first();
     const title = titleAnchor.text().replace(/\s+/g, " ").trim();
     const rawHref = titleAnchor.attr("href") ?? "";
     const url = rawHref ? normalizeUrl(rawHref, baseUrl) : null;
@@ -126,8 +131,11 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
 
     const priceNew =
       parseInrPriceText(card.find(".price-new").first().text()) ??
+      parseInrPriceText(card.find(".price .ins .amount, .price ins").first().text()) ??
       parseInrPriceText(card.find(".price-normal").first().text());
-    const priceOld = parseInrPriceText(card.find(".price-old").first().text());
+    const priceOld =
+      parseInrPriceText(card.find(".price-old").first().text()) ??
+      parseInrPriceText(card.find(".price .del .amount, .price del").first().text());
     const pricePlain =
       priceNew ??
       parseInrPriceText(
@@ -135,7 +143,7 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
           .find(".price")
           .first()
           .clone()
-          .children(".price-old, .price-tax")
+          .children(".price-old, .price-tax, .del, del, .mr-off")
           .remove()
           .end()
           .text(),
