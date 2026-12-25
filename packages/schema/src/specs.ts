@@ -272,7 +272,7 @@ const PartBaseFields = {
     .string()
     .min(3)
     .max(120)
-    .regex(/^[a-z0-9-]+$/),
+    .regex(/^[a-z0-9_-]+$/),
   shortId: z.number().int().positive(),
   brandId: z
     .string()

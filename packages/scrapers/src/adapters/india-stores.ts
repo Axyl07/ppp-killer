@@ -189,8 +189,8 @@ export const gamesncompsAdapter = createWooHtmlAdapter({
   id: "gamesncomps",
   name: "Gamesncomps",
   baseUrl: "https://gamesncomps.com",
-  minDelayMs: 2000,
-  maxPages: 8,
+  minDelayMs: 3500,
+  maxPages: 3,
   categories: [
     { category: "cpu", url: "https://gamesncomps.com/product-category/cpu/" },
     { category: "motherboard", url: "https://gamesncomps.com/product-category/motherboard/" },
