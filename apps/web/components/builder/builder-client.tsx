@@ -575,7 +575,7 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] md:gap-2.5"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
             <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
@@ -602,7 +602,10 @@ export function BuilderClient({
             </div>
           )}
 
-          <div className="min-w-0 text-xs md:order-2 md:text-sm" data-clip-check>
+          <div
+            className={`min-w-0 text-xs md:order-2 md:text-sm ${!part ? "md:col-span-2" : ""}`}
+            data-clip-check
+          >
             {part ? (
               <div className="flex items-center gap-2.5">
                 <ProductThumb
@@ -630,17 +633,19 @@ export function BuilderClient({
               <Link
                 href={`/parts/${category}?pick=1`}
                 data-testid={`choose-${category}`}
-                className="no-print inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+                className="no-print inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{CHOOSE_CTA_LABELS[category]}</span>
               </Link>
             )}
           </div>
 
-          <div className="hidden font-mono-spec text-xs text-[var(--muted)] md:order-3 md:block">
-            {part ? formatKeySpec(part) : "—"}
-          </div>
+          {part ? (
+            <div className="hidden font-mono-spec text-xs text-[var(--muted)] md:order-3 md:block">
+              {formatKeySpec(part)}
+            </div>
+          ) : null}
 
           <div className="hidden min-w-0 text-xs text-[var(--muted)] md:order-5 md:block">
             {storeUrl && storeId ? (
@@ -695,7 +700,7 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] md:gap-2.5"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
             <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
@@ -704,18 +709,15 @@ export function BuilderClient({
           <div className="hidden text-right font-mono-spec text-xs text-[var(--muted)] md:order-4 md:block">
             —
           </div>
-          <div className="text-xs md:order-2 md:text-sm" data-clip-check>
+          <div className="text-xs md:order-2 md:col-span-2 md:text-sm" data-clip-check>
             <Link
               href={`/parts/${category}?pick=1`}
               data-testid={`choose-${category}`}
-              className="no-print inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+              className="no-print inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{CHOOSE_CTA_LABELS[category]}</span>
             </Link>
-          </div>
-          <div className="hidden font-mono-spec text-xs text-[var(--muted)] md:order-3 md:block">
-            —
           </div>
           <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">—</div>
           <div className="hidden md:order-6 md:block" />
@@ -741,7 +743,7 @@ export function BuilderClient({
           key={`${category}-${entry.id}`}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] md:gap-2.5"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
             {idx === 0 ? (
@@ -1092,10 +1094,10 @@ export function BuilderClient({
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_292px] lg:items-start">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-            <div className="hidden grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
+            <div className="hidden grid-cols-[136px_minmax(0,1fr)_116px_84px_118px_84px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
               <span>Component</span>
               <span>Selection</span>
               <span>Key Spec</span>
