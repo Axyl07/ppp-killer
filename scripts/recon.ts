@@ -23,12 +23,12 @@ const STORES: StoreProbe[] = [
   {
     id: "vedant",
     baseUrl: "https://www.vedantcomputers.com",
-    categoryPath: "/pc-components/graphics-cards",
+    categoryPath: "/pc-components/gpu",
   },
   {
     id: "elitehubs",
     baseUrl: "https://elitehubs.com",
-    categoryPath: "/collections/graphics-cards",
+    categoryPath: "/collections/graphic-cards",
     jsonProbePath: "/products.json?limit=1",
   },
   {
@@ -42,10 +42,61 @@ const STORES: StoreProbe[] = [
     baseUrl: "https://clarioncomputers.in",
     categoryPath: "/",
   },
+  {
+    id: "tpstech",
+    baseUrl: "https://www.tpstech.in",
+    categoryPath: "/",
+    jsonProbePath: "/products.json?limit=1",
+  },
+  {
+    id: "pcstudio",
+    baseUrl: "https://www.pcstudio.in",
+    categoryPath: "/",
+    jsonProbePath: "/wp-json/wc/store/v1/products?per_page=1",
+  },
+  {
+    id: "sclgaming",
+    baseUrl: "https://sclgaming.in",
+    categoryPath: "/",
+    jsonProbePath: "/wp-json/wc/store/v1/products?per_page=1",
+  },
+  {
+    id: "networkitstore",
+    baseUrl: "https://networkitstore.in",
+    categoryPath: "/",
+    jsonProbePath: "/wp-json/wc/store/v1/products?per_page=1",
+  },
+  {
+    id: "tlggaming",
+    baseUrl: "https://tlggaming.com",
+    categoryPath: "/",
+  },
+  {
+    id: "theitdepot",
+    baseUrl: "https://www.theitdepot.com",
+    categoryPath: "/",
+  },
+  {
+    id: "gamesncomps",
+    baseUrl: "https://gamesncomps.com",
+    categoryPath: "/",
+    jsonProbePath: "/wp-json/wc/store/v1/products?per_page=1",
+  },
+  {
+    id: "varietyinfotech",
+    baseUrl: "https://varietyinfotech.com",
+    categoryPath: "/",
+    jsonProbePath: "/wp-json/wc/store/v1/products?per_page=1",
+  },
+  {
+    id: "computechstore",
+    baseUrl: "https://computechstore.in",
+    categoryPath: "/",
+  },
 ];
 
 const UA = "RigCraftIN-PriceBot/1.0 (+https://rigcraft.in/about/methodology)";
-const DELAY_MS = 3000;
+const DELAY_MS = 1500;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
