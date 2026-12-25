@@ -209,6 +209,7 @@ export default async function PartDetailPage({
             partId={detail.part.id}
             name={detail.part.name}
             category={detail.part.category}
+            imageUrl={detail.part.imageUrl}
             size="lg"
           />
           <div className="min-w-0 space-y-1">

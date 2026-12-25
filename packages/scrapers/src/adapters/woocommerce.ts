@@ -16,6 +16,7 @@ interface WooStoreProduct {
   permalink?: string;
   is_in_stock?: boolean;
   is_purchasable?: boolean;
+  images?: Array<{ src?: string; thumbnail?: string }>;
   prices?: {
     price?: string;
     regular_price?: string;
@@ -81,6 +82,12 @@ export function parseWooStorePage(page: RawPage, storeId: string): RawListing[] 
           ? "in_stock"
           : "unknown";
 
+    const rawImg = item.images?.[0]?.thumbnail ?? item.images?.[0]?.src;
+    const imageUrl =
+      typeof rawImg === "string" && /^https?:\/\//i.test(rawImg) && rawImg.length <= 600
+        ? rawImg
+        : undefined;
+
     listings.push({
       retailerSku: retailerSku.slice(0, 160),
       url: item.permalink,
@@ -89,6 +96,7 @@ export function parseWooStorePage(page: RawPage, storeId: string): RawListing[] 
       ...(priceInr !== undefined ? { priceInr } : {}),
       ...(mrpInr !== undefined ? { mrpInr } : {}),
       stock,
+      ...(imageUrl ? { imageUrl } : {}),
       categoryHint: page.category,
     });
   }
@@ -274,6 +282,20 @@ export function parseWooHtmlPage(page: RawPage, baseUrl: string): RawListing[] {
     const retailerSku = (dataId ?? postIdMatch?.[1] ?? slug).trim().slice(0, 160);
     const dataSku = card.find("[data-product_sku]").attr("data-product_sku")?.trim();
 
+    const rawImg =
+      card.find("img").first().attr("data-src") ??
+      card.find("img").first().attr("data-lazy-src") ??
+      card.find("img").first().attr("src");
+    let imageUrl: string | undefined;
+    if (rawImg && !rawImg.startsWith("data:")) {
+      try {
+        const resolved = new URL(rawImg, baseUrl).toString();
+        if (/^https?:\/\//i.test(resolved) && resolved.length <= 600) imageUrl = resolved;
+      } catch {
+        // ignore bad image urls
+      }
+    }
+
     listings.push({
       retailerSku,
       url,
@@ -282,6 +304,7 @@ export function parseWooHtmlPage(page: RawPage, baseUrl: string): RawListing[] {
       ...(priceInr !== undefined ? { priceInr } : {}),
       ...(mrpInr !== undefined ? { mrpInr } : {}),
       stock,
+      ...(imageUrl ? { imageUrl } : {}),
       categoryHint: page.category,
     });
   });

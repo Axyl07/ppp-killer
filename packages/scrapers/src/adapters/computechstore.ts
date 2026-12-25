@@ -81,6 +81,17 @@ export function parseComputechPage(page: RawPage): RawListing[] {
         .split("/")
         .pop() ?? "item";
 
+    const rawImg = card.find("img").first().attr("src");
+    let imageUrl: string | undefined;
+    if (rawImg && !rawImg.startsWith("data:")) {
+      try {
+        const resolved = new URL(rawImg, COMPUTECH_BASE_URL).toString();
+        if (/^https?:\/\//i.test(resolved) && resolved.length <= 600) imageUrl = resolved;
+      } catch {
+        // ignore bad image urls
+      }
+    }
+
     listings.push({
       retailerSku: slug.slice(0, 160),
       url,
@@ -88,6 +99,7 @@ export function parseComputechPage(page: RawPage): RawListing[] {
       ...(priceInr !== undefined ? { priceInr } : {}),
       ...(mrpInr !== undefined ? { mrpInr } : {}),
       stock,
+      ...(imageUrl ? { imageUrl } : {}),
       categoryHint: page.category,
     });
   });

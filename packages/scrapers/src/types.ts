@@ -17,6 +17,7 @@ export const RawListingSchema = z.object({
   mrpInr: z.number().int().positive().optional(),
   stock: z.enum(["in_stock", "out_of_stock", "preorder", "unknown"]),
   variantLabel: z.string().max(120).optional(),
+  imageUrl: z.string().url().max(600).optional(),
   categoryHint: z.enum(PART_CATEGORIES),
 });
 

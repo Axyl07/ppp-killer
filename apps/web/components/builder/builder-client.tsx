@@ -41,10 +41,27 @@ export function BuilderClient({
   initialEncodedLink?: string | null;
 }) {
   const router = useRouter();
-  const { catalog } = useCatalog();
 
   const build = useBuildStore((s) => s.build);
   const hydrated = useBuildStore((s) => s.hydrated);
+
+  const selectedBuildIds = useMemo(() => {
+    const ids: string[] = [];
+    const it = build.items;
+    if (it.cpu) ids.push(it.cpu);
+    if (it.cpu_cooler) ids.push(it.cpu_cooler);
+    if (it.motherboard) ids.push(it.motherboard);
+    if (it.gpu) ids.push(it.gpu);
+    if (it.case) ids.push(it.case);
+    if (it.psu) ids.push(it.psu);
+    if (it.ups) ids.push(it.ups);
+    for (const m of it.memory) ids.push(m.id);
+    for (const s of it.storage) ids.push(s.id);
+    for (const mon of it.monitor) ids.push(mon.id);
+    return ids;
+  }, [build.items]);
+
+  const { catalog } = useCatalog(null, selectedBuildIds);
   const removeSinglePart = useBuildStore((s) => s.removeSinglePart);
   const removeMultiPart = useBuildStore((s) => s.removeMultiPart);
   const setMultiQty = useBuildStore((s) => s.setMultiQty);
@@ -325,6 +342,7 @@ export function BuilderClient({
                   partId={part.id}
                   name={part.name}
                   category={part.category}
+                  imageUrl={part.imageUrl}
                   size="sm"
                 />
                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
@@ -485,6 +503,7 @@ export function BuilderClient({
                   partId={part.id}
                   name={part.name}
                   category={part.category}
+                  imageUrl={part.imageUrl}
                   size="sm"
                 />
               ) : null}

@@ -9,10 +9,10 @@ export const primeabgbAdapter = createWooStoreAdapter({
   id: "primeabgb",
   name: "PrimeABGB",
   baseUrl: "https://www.primeabgb.com",
-  minDelayMs: 3000,
+  minDelayMs: 2000,
   parserVersion: "primeabgb-woo-v2",
   perPage: 100,
-  defaultMaxPages: 3,
+  defaultMaxPages: 8,
   categories: [
     { category: "cpu", categoryParam: "cpu-processor", fixtureFiles: ["cpu-page-1.json"] },
     { category: "motherboard", categoryParam: "motherboards" },

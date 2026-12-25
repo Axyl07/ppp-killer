@@ -99,6 +99,7 @@ export const parts = pgTable(
     specConfidence: specConfidenceEnum("spec_confidence").notNull().default("unverified"),
     specSources: jsonb("spec_sources").notNull().default(sql`'[]'::jsonb`),
     perf: jsonb("perf"),
+    imageUrl: text("image_url"),
     status: partStatusEnum("status").notNull().default("active"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

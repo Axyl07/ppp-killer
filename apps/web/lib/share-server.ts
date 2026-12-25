@@ -75,11 +75,22 @@ export async function getHydratedSharedBuild(
   slug: string,
   bumpHits = false,
 ): Promise<HydratedSharedBuild | null> {
-  const [record, catalog] = await Promise.all([
-    getSharedBuildRecord(slug, bumpHits),
-    buildCatalogSnapshot(),
-  ]);
+  const record = await getSharedBuildRecord(slug, bumpHits);
   if (!record) return null;
+
+  const includeIds: string[] = [];
+  if (record.build.items.cpu) includeIds.push(record.build.items.cpu);
+  if (record.build.items.cpu_cooler) includeIds.push(record.build.items.cpu_cooler);
+  if (record.build.items.motherboard) includeIds.push(record.build.items.motherboard);
+  if (record.build.items.gpu) includeIds.push(record.build.items.gpu);
+  if (record.build.items.case) includeIds.push(record.build.items.case);
+  if (record.build.items.psu) includeIds.push(record.build.items.psu);
+  if (record.build.items.ups) includeIds.push(record.build.items.ups);
+  for (const m of record.build.items.memory) includeIds.push(m.id);
+  for (const s of record.build.items.storage) includeIds.push(s.id);
+  for (const mon of record.build.items.monitor) includeIds.push(mon.id);
+
+  const catalog = await buildCatalogSnapshot({ includeIds });
 
   const byId = new Map<string, CatalogSnapshotPart>();
   const offersMap = new Map<string, readonly PricedOffer[]>();

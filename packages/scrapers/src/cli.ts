@@ -95,6 +95,7 @@ async function main() {
       {
         now,
         dryRun: args.dryRun,
+        autoCatalog: !args.fixtures,
         overrides,
         revalidateUrl: args.noRevalidate ? undefined : process.env.APP_URL,
         revalidateSecret: args.noRevalidate ? undefined : process.env.REVALIDATE_SECRET,

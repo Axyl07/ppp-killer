@@ -12,7 +12,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
-import { useCatalog } from "@/lib/catalog-client";
+import { useCatalog, useCategoryCatalog } from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import { formatConstraintChip, formatKeySpec, partMatchesConstraint } from "@/lib/format-spec";
 import { hasAnySelectedParts, useBuildStore } from "@/lib/store";
@@ -125,11 +125,29 @@ function getFacetValues(
 export function PartPickerClient({ category }: { category: PartCategory }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { catalog, loading } = useCatalog();
-
   const build = useBuildStore((s) => s.build);
   const hydrated = useBuildStore((s) => s.hydrated);
   const selectPart = useBuildStore((s) => s.selectPart);
+
+  const selectedBuildIds = useMemo(() => {
+    const ids: string[] = [];
+    const it = build.items;
+    if (it.cpu) ids.push(it.cpu);
+    if (it.cpu_cooler) ids.push(it.cpu_cooler);
+    if (it.motherboard) ids.push(it.motherboard);
+    if (it.gpu) ids.push(it.gpu);
+    if (it.case) ids.push(it.case);
+    if (it.psu) ids.push(it.psu);
+    if (it.ups) ids.push(it.ups);
+    for (const m of it.memory) ids.push(m.id);
+    for (const s of it.storage) ids.push(s.id);
+    for (const mon of it.monitor) ids.push(mon.id);
+    return ids;
+  }, [build.items]);
+
+  const { catalog } = useCatalog(null, selectedBuildIds);
+  const { categoryCatalog, loading } = useCategoryCatalog(category);
+  const activeCatalog = categoryCatalog ?? catalog;
 
   const isPickMode = searchParams.get("pick") === "1";
   const constraintsKey = searchParams.getAll("c").join("\0");
@@ -151,6 +169,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const [facetValue, setFacetValue] = useState("");
   const [sortBy, setSortBy] = useState<PickerSortMode>("relevance");
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(60);
   const userToggledCompatRef = useRef(false);
   const [compatOnly, setCompatOnly] = useState<boolean>(isPickMode || hasAnySelectedParts(build));
 
@@ -168,6 +187,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     setFacetValue("");
     setBrandFilter("");
     setSearchQuery("");
+    setVisibleLimit(60);
   }, [initialConstraints, category]);
 
   const catalogById = useMemo(() => {
@@ -175,12 +195,20 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     if (catalog) {
       for (const p of catalog.parts) map.set(p.id, p);
     }
+    if (categoryCatalog) {
+      for (const p of categoryCatalog.parts) map.set(p.id, p);
+    }
     return map;
-  }, [catalog]);
+  }, [catalog, categoryCatalog]);
 
   const categoryParts = useMemo(
-    () => (catalog ? catalog.parts.filter((p) => p.category === category) : []),
-    [catalog, category],
+    () =>
+      categoryCatalog
+        ? categoryCatalog.parts
+        : catalog
+          ? catalog.parts.filter((p) => p.category === category)
+          : [],
+    [categoryCatalog, catalog, category],
   );
 
   const brandsInCat = useMemo(() => {
@@ -505,10 +533,10 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           </div>
         ) : (
           <div className="divide-y divide-[var(--border)]">
-            {visibleRows.map(({ part, verdict, issues }) => {
+            {visibleRows.slice(0, visibleLimit).map(({ part, verdict, issues }) => {
               const firstError = issues.find((i) => i.severity === "error");
               const storeName = part.best
-                ? (catalog?.retailers[part.best.retailerId]?.name ?? part.best.retailerId)
+                ? (activeCatalog?.retailers[part.best.retailerId]?.name ?? part.best.retailerId)
                 : "Out of stock";
               const isIncompatible = verdict === "incompatible";
 
@@ -526,6 +554,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                       partId={part.id}
                       name={part.name}
                       category={part.category}
+                      imageUrl={part.imageUrl}
                       size="md"
                     />
                     <div className="min-w-0 space-y-0.5">
@@ -614,6 +643,17 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                 </div>
               );
             })}
+            {visibleRows.length > visibleLimit ? (
+              <div className="flex items-center justify-center px-4 py-3">
+                <button
+                  type="button"
+                  onClick={() => setVisibleLimit((prev) => prev + 100)}
+                  className="rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  Show more ({visibleRows.length - visibleLimit} remaining)
+                </button>
+              </div>
+            ) : null}
           </div>
         )}
       </section>

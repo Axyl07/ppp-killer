@@ -18,6 +18,7 @@ export interface CatalogRetailerInfo {
 
 export type CatalogSnapshotPart = CatalogPart & {
   brand: string;
+  imageUrl?: string | null;
   best: CatalogOffer | null;
   offers: CatalogOffer[];
 };

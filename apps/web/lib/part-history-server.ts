@@ -40,7 +40,7 @@ export interface PartHistoryPayload {
 }
 
 export interface PartDetailData {
-  part: CatalogPart & { brand: string };
+  part: CatalogPart & { brand: string; imageUrl?: string | null };
   demo: boolean;
   nowIso: string;
   retailers: Record<string, { id: string; name: string; baseUrl: string }>;
@@ -253,7 +253,7 @@ async function queryPartDetail(
   const bestLive = visibleOffers.find((o) => o.freshness === "live" && o.stock === "in_stock");
 
   return {
-    part: { ...parsed, brand: brandName },
+    part: { ...parsed, brand: brandName, imageUrl: row.imageUrl ?? null },
     demo,
     nowIso: now.toISOString(),
     retailers: retailerMap,

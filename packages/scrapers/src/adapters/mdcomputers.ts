@@ -171,6 +171,13 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
     const mpn = card.attr("data-mpn") ?? ld?.mpn ?? modelMatch?.[1];
     const retailerSku = extractSkuFromUrlOrAttr(url, dataSku);
 
+    const rawImg =
+      card.find("img").first().attr("data-src") ?? card.find("img").first().attr("src");
+    const imageUrl =
+      rawImg && !rawImg.startsWith("data:")
+        ? (normalizeUrl(rawImg, baseUrl) ?? undefined)
+        : undefined;
+
     listings.push({
       retailerSku,
       url,
@@ -179,6 +186,7 @@ export function parseOpenCartPage(page: RawPage, baseUrl: string): RawListing[] 
       ...(priceInr !== undefined ? { priceInr } : {}),
       ...(mrpInr !== undefined ? { mrpInr } : {}),
       stock,
+      ...(imageUrl && imageUrl.length <= 600 ? { imageUrl } : {}),
       categoryHint: page.category,
     });
   });
@@ -265,7 +273,7 @@ export const mdcomputersAdapter: StoreAdapter = {
       return;
     }
 
-    const maxPages = 3;
+    const maxPages = 8;
     for (let pageNumber = 1; pageNumber <= maxPages; pageNumber += 1) {
       const pageUrl = pageNumber === 1 ? route.url : `${route.url}?page=${pageNumber}`;
       const res = await http.get(pageUrl, {

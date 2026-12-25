@@ -17,6 +17,10 @@ export interface ShopifyVariant {
   compare_at_price?: string | number | null;
 }
 
+export interface ShopifyImage {
+  src?: string | null;
+}
+
 export interface ShopifyProduct {
   id?: number | string;
   title?: string;
@@ -24,6 +28,7 @@ export interface ShopifyProduct {
   vendor?: string;
   product_type?: string;
   tags?: string[] | string;
+  images?: ShopifyImage[];
   variants?: ShopifyVariant[];
 }
 
@@ -201,6 +206,14 @@ export function parseShopifyPage(page: RawPage, baseUrl: string): RawListing[] {
 
     const variants = Array.isArray(product.variants) ? product.variants : [];
     const url = `${normalizedBase}/products/${handle}`;
+    const rawImg = product.images?.[0]?.src;
+    let imageUrl: string | undefined;
+    if (typeof rawImg === "string" && rawImg.trim().length > 0) {
+      const normalizedImg = rawImg.startsWith("//") ? `https:${rawImg}` : rawImg;
+      if (/^https?:\/\//i.test(normalizedImg) && normalizedImg.length <= 600) {
+        imageUrl = normalizedImg;
+      }
+    }
 
     for (const variant of variants) {
       if (!variant || typeof variant !== "object") continue;
@@ -238,6 +251,7 @@ export function parseShopifyPage(page: RawPage, baseUrl: string): RawListing[] {
         ...(mrpInr !== undefined ? { mrpInr } : {}),
         stock,
         ...(hasMeaningfulVariant ? { variantLabel: rawVariantTitle.slice(0, 120) } : {}),
+        ...(imageUrl ? { imageUrl } : {}),
         categoryHint,
       });
     }

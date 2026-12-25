@@ -42,7 +42,7 @@ describe("@rig/db migrations on PGlite", () => {
     try {
       const executor = makePgliteExecutor(pg);
       const first = await applyMigrations(executor);
-      expect(first).toEqual(["0000_initial.sql"]);
+      expect(first).toEqual(["0000_initial.sql", "0001_part_image_url.sql"]);
 
       const second = await applyMigrations(executor);
       expect(second).toEqual([]);

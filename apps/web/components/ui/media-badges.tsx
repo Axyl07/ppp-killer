@@ -32,11 +32,13 @@ export function ProductThumb({
   partId,
   name,
   category,
+  imageUrl,
   size = "md",
 }: {
   partId: string;
   name: string;
   category: PartCategory;
+  imageUrl?: string | null;
   size?: "sm" | "md" | "lg";
 }) {
   const [failed, setFailed] = useState(false);
@@ -49,7 +51,9 @@ export function ProductThumb({
         : "h-10 w-10 rounded-md";
   const iconCls = size === "sm" ? "h-4 w-4" : size === "lg" ? "h-6 w-6" : "h-5 w-5";
 
-  if (failed) {
+  const src = partId.startsWith("auto-") ? (imageUrl ?? null) : `/images/parts/${partId}.webp`;
+
+  if (failed || !src) {
     const Icon = CATEGORY_ICON_MAP[category] ?? Cpu;
     return (
       <span
@@ -66,12 +70,13 @@ export function ProductThumb({
       className={`inline-flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-[var(--border)] bg-white p-0.5`}
     >
       <img
-        src={`/images/parts/${partId}.webp`}
+        src={src}
         alt={name}
         width={dim}
         height={dim}
         loading="lazy"
         decoding="async"
+        referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className="h-full w-full object-contain"
       />

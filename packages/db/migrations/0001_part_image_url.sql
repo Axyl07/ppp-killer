@@ -1,0 +1,3 @@
+ALTER TABLE parts ADD COLUMN IF NOT EXISTS image_url text;
+
+CREATE SEQUENCE IF NOT EXISTS parts_auto_short_id_seq START WITH 10000;
