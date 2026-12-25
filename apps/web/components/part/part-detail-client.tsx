@@ -4,6 +4,7 @@ import { formatINR, formatINRCompact, type PartCategory } from "@rig/schema";
 import { Check, ExternalLink } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { RetailerLogo } from "@/components/ui/media-badges";
 import type { HistoryRange, PartDetailData, PartHistoryPayload } from "@/lib/part-history-server";
 import { useBuildStore } from "@/lib/store";
 
@@ -213,6 +214,7 @@ export function PartDetailClient({ data }: { data: PartDetailData }) {
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
+                    <RetailerLogo retailerId={offer.retailerId} name={storeName} size={18} />
                     <span
                       className={`text-sm font-medium ${
                         isStale ? "text-[var(--muted)]" : "text-[var(--text)]"

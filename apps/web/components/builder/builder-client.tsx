@@ -23,6 +23,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CompatPanel } from "@/components/compat/compat-panel";
+import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
 import { useCatalog } from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import { formatKeySpec } from "@/lib/format-spec";
@@ -297,7 +298,7 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[140px_minmax(0,1.4fr)_140px_96px_110px_110px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] md:gap-3"
         >
           <div className="text-sm font-medium text-[var(--text)]">{CATEGORY_LABELS[category]}</div>
 
@@ -319,18 +320,26 @@ export function BuilderClient({
 
           <div className="min-w-0 text-xs md:order-2 md:text-sm" data-clip-check>
             {part ? (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Link
-                  href={`/parts/${category}/${part.id}`}
-                  className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                >
-                  {part.name}
-                </Link>
-                {part.specConfidence === "unverified" ? (
-                  <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
-                    Unverified specs
-                  </span>
-                ) : null}
+              <div className="flex items-center gap-2.5">
+                <ProductThumb
+                  partId={part.id}
+                  name={part.name}
+                  category={part.category}
+                  size="sm"
+                />
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                  <Link
+                    href={`/parts/${category}/${part.id}`}
+                    className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                  >
+                    {part.name}
+                  </Link>
+                  {part.specConfidence === "unverified" ? (
+                    <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
+                      Unverified specs
+                    </span>
+                  ) : null}
+                </div>
               </div>
             ) : (
               <span className="text-[var(--muted)]">{optionalLabel}</span>
@@ -341,14 +350,15 @@ export function BuilderClient({
             {part ? formatKeySpec(part) : "—"}
           </div>
 
-          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">
-            {storeUrl ? (
+          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:order-5 md:block">
+            {storeUrl && storeId ? (
               <a
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
               >
+                <RetailerLogo retailerId={storeId} name={storeName} size={18} />
                 <span className="truncate">{storeName}</span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
@@ -398,7 +408,7 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[140px_minmax(0,1.4fr)_140px_96px_110px_110px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] md:gap-3"
         >
           <div className="text-sm font-medium text-[var(--text)]">{CATEGORY_LABELS[category]}</div>
           <div
@@ -446,7 +456,7 @@ export function BuilderClient({
           key={`${category}-${entry.id}`}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[140px_minmax(0,1.4fr)_140px_96px_110px_110px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] md:gap-3"
         >
           <div className="text-sm font-medium text-[var(--text)]">
             {idx === 0 ? CATEGORY_LABELS[category] : ""}
@@ -469,36 +479,46 @@ export function BuilderClient({
           )}
 
           <div className="min-w-0 text-xs md:order-2 md:text-sm" data-clip-check>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2.5">
               {part ? (
-                <Link
-                  href={`/parts/${category}/${part.id}`}
-                  className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                >
-                  {part.name}
-                </Link>
-              ) : (
-                <span className="font-medium text-[var(--text)]">{entry.id}</span>
-              )}
-              <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--text-secondary)]">
-                <button
-                  type="button"
-                  aria-label={`Decrease quantity for ${part?.name ?? entry.id}`}
-                  onClick={() => setMultiQty(slotKey, entry.id, entry.qty - 1)}
-                  className="px-0.5 hover:text-[var(--accent)]"
-                >
-                  −
-                </button>
-                <span className="tabular-nums">×{entry.qty}</span>
-                <button
-                  type="button"
-                  aria-label={`Increase quantity for ${part?.name ?? entry.id}`}
-                  onClick={() => setMultiQty(slotKey, entry.id, entry.qty + 1)}
-                  className="px-0.5 hover:text-[var(--accent)]"
-                >
-                  +
-                </button>
-              </span>
+                <ProductThumb
+                  partId={part.id}
+                  name={part.name}
+                  category={part.category}
+                  size="sm"
+                />
+              ) : null}
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                {part ? (
+                  <Link
+                    href={`/parts/${category}/${part.id}`}
+                    className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                  >
+                    {part.name}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-[var(--text)]">{entry.id}</span>
+                )}
+                <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--text-secondary)]">
+                  <button
+                    type="button"
+                    aria-label={`Decrease quantity for ${part?.name ?? entry.id}`}
+                    onClick={() => setMultiQty(slotKey, entry.id, entry.qty - 1)}
+                    className="px-0.5 hover:text-[var(--accent)]"
+                  >
+                    −
+                  </button>
+                  <span className="tabular-nums">×{entry.qty}</span>
+                  <button
+                    type="button"
+                    aria-label={`Increase quantity for ${part?.name ?? entry.id}`}
+                    onClick={() => setMultiQty(slotKey, entry.id, entry.qty + 1)}
+                    className="px-0.5 hover:text-[var(--accent)]"
+                  >
+                    +
+                  </button>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -506,14 +526,15 @@ export function BuilderClient({
             {part ? formatKeySpec(part) : "—"}
           </div>
 
-          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">
-            {storeUrl ? (
+          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:order-5 md:block">
+            {storeUrl && storeId ? (
               <a
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
               >
+                <RetailerLogo retailerId={storeId} name={storeName} size={18} />
                 <span className="truncate">{storeName}</span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
@@ -681,7 +702,7 @@ export function BuilderClient({
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-            <div className="hidden grid-cols-[140px_minmax(0,1.4fr)_140px_96px_110px_110px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] md:grid">
+            <div className="hidden grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] md:grid">
               <span>Component</span>
               <span>Selection</span>
               <span>Key Spec</span>

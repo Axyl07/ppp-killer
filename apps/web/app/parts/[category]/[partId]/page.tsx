@@ -3,6 +3,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PartDetailClient } from "@/components/part/part-detail-client";
+import { ProductThumb } from "@/components/ui/media-badges";
 import { getPartDetail } from "@/lib/part-history-server";
 
 export const dynamic = "force-dynamic";
@@ -203,23 +204,33 @@ export default async function PartDetailPage({
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
-            {detail.part.name}
-          </h1>
-          <span
-            data-testid="spec-confidence-badge"
-            className={`rounded px-2 py-0.5 font-mono-spec text-xs ${conf.cls}`}
-          >
-            {conf.label}
-          </span>
-        </div>
+        <div className="flex items-center gap-3.5">
+          <ProductThumb
+            partId={detail.part.id}
+            name={detail.part.name}
+            category={detail.part.category}
+            size="lg"
+          />
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
+                {detail.part.name}
+              </h1>
+              <span
+                data-testid="spec-confidence-badge"
+                className={`rounded px-2 py-0.5 font-mono-spec text-xs ${conf.cls}`}
+              >
+                {conf.label}
+              </span>
+            </div>
 
-        <p className="font-mono-spec text-xs text-[var(--muted)]">
-          Brand: {detail.part.brand}
-          {detail.part.series ? ` · Series: ${detail.part.series}` : ""}
-          {detail.part.mpns.length > 0 ? ` · MPN: ${detail.part.mpns.join(", ")}` : ""}
-        </p>
+            <p className="font-mono-spec text-xs text-[var(--muted)]">
+              Brand: {detail.part.brand}
+              {detail.part.series ? ` · Series: ${detail.part.series}` : ""}
+              {detail.part.mpns.length > 0 ? ` · MPN: ${detail.part.mpns.join(", ")}` : ""}
+            </p>
+          </div>
+        </div>
       </div>
 
       <PartDetailClient

@@ -11,6 +11,7 @@ import { ArrowLeft, Plus, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
 import { useCatalog } from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import { formatConstraintChip, formatKeySpec, partMatchesConstraint } from "@/lib/format-spec";
@@ -485,7 +486,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
         aria-label={`${CATEGORY_LABELS[category]} list`}
         className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
       >
-        <div className="hidden grid-cols-[minmax(0,1.5fr)_170px_100px_115px_100px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] md:grid">
+        <div className="hidden grid-cols-[minmax(0,1.6fr)_160px_100px_150px_90px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] md:grid">
           <span>Model</span>
           <span>Key Specs</span>
           <span className="text-right">Price</span>
@@ -516,40 +517,61 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                   key={part.id}
                   data-testid={`picker-row-${part.id}`}
                   data-verdict={verdict}
-                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[minmax(0,1.5fr)_170px_100px_115px_100px] md:gap-3 ${
+                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[minmax(0,1.6fr)_160px_100px_150px_90px] md:gap-3 ${
                     isIncompatible ? "opacity-60" : ""
                   }`}
                 >
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Link
-                        href={`/parts/${category}/${part.id}`}
-                        className="text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                      >
-                        {part.name}
-                      </Link>
-                      {verdict === "unverified" || part.specConfidence === "unverified" ? (
-                        <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
-                          Unverified
-                        </span>
-                      ) : null}
-                      {isIncompatible ? (
-                        <span className="rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--status-err)]">
-                          Incompatible
-                        </span>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <ProductThumb
+                      partId={part.id}
+                      name={part.name}
+                      category={part.category}
+                      size="md"
+                    />
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/parts/${category}/${part.id}`}
+                          className="text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                        >
+                          {part.name}
+                        </Link>
+                        {verdict === "unverified" || part.specConfidence === "unverified" ? (
+                          <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
+                            Unverified
+                          </span>
+                        ) : null}
+                        {isIncompatible ? (
+                          <span className="rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--status-err)]">
+                            Incompatible
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono-spec text-xs text-[var(--muted)] md:hidden">
+                        <span>{formatKeySpec(part)}</span>
+                        <span>·</span>
+                        {part.best ? (
+                          <span className="inline-flex items-center gap-1">
+                            <RetailerLogo
+                              retailerId={part.best.retailerId}
+                              name={storeName}
+                              size={14}
+                            />
+                            <span>{storeName}</span>
+                          </span>
+                        ) : (
+                          <span>{storeName}</span>
+                        )}
+                      </div>
+                      {isIncompatible && firstError ? (
+                        <p
+                          data-testid={`incompat-reason-${part.id}`}
+                          className="text-xs text-[var(--status-err)]"
+                        >
+                          {firstError.detail}
+                        </p>
                       ) : null}
                     </div>
-                    <div className="font-mono-spec text-xs text-[var(--muted)] md:hidden">
-                      {formatKeySpec(part)} · {storeName}
-                    </div>
-                    {isIncompatible && firstError ? (
-                      <p
-                        data-testid={`incompat-reason-${part.id}`}
-                        className="text-xs text-[var(--status-err)]"
-                      >
-                        {firstError.detail}
-                      </p>
-                    ) : null}
                   </div>
 
                   <div
@@ -563,8 +585,19 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                     {formatKeySpec(part)}
                   </div>
 
-                  <div className="hidden text-xs text-[var(--muted)] md:order-4 md:block">
-                    {storeName}
+                  <div className="hidden min-w-0 text-xs text-[var(--muted)] md:order-4 md:block">
+                    {part.best ? (
+                      <span className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)]">
+                        <RetailerLogo
+                          retailerId={part.best.retailerId}
+                          name={storeName}
+                          size={18}
+                        />
+                        <span className="truncate">{storeName}</span>
+                      </span>
+                    ) : (
+                      <span>{storeName}</span>
+                    )}
                   </div>
 
                   <div className="col-span-2 flex justify-end md:col-span-1 md:order-5">
