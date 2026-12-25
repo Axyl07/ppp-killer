@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { renderBuildCardResponse } from "@/lib/card-renderer";
+import { renderBuildCardResponse, renderBuildSheetResponse } from "@/lib/card-renderer";
 import { getHydratedSharedBuild } from "@/lib/share-server";
 
 export const dynamic = "force-dynamic";
@@ -14,5 +14,13 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
 
   const url = new URL(request.url);
   const download = url.searchParams.get("download") === "1";
+  const format = url.searchParams.get("format");
+
+  if (format === "sheet") {
+    return renderBuildSheetResponse(shared, {
+      filename: `rigcraft-${shared.slug}-sheet.png`,
+    });
+  }
+
   return renderBuildCardResponse(shared, { download });
 }

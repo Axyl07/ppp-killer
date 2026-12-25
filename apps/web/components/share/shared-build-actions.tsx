@@ -1,7 +1,7 @@
 "use client";
 
 import type { BuildV1 } from "@rig/schema";
-import { Check, Copy, Download, Edit3 } from "lucide-react";
+import { Check, Code2, Copy, Download, Edit3, Printer } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useBuildStore } from "@/lib/store";
@@ -37,12 +37,12 @@ export function SharedBuildActions({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="no-print flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={handleEditCopy}
         data-testid="edit-copy-btn"
-        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-fg)]"
+        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
       >
         <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Edit a copy</span>
@@ -62,7 +62,7 @@ export function SharedBuildActions({
           </>
         ) : (
           <>
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reddit Markdown</span>
           </>
         )}
@@ -89,13 +89,23 @@ export function SharedBuildActions({
       </button>
 
       <a
-        href={`/b/${slug}/card.png?download=1`}
+        href={`/b/${slug}/card.png?format=sheet&download=1`}
         data-testid="download-card-btn"
         className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
       >
         <Download className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Card PNG</span>
+        <span>Build Sheet PNG</span>
       </a>
+
+      <button
+        type="button"
+        onClick={() => window.print()}
+        data-testid="shared-print-pdf-btn"
+        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Print / PDF</span>
+      </button>
     </div>
   );
 }

@@ -8,20 +8,51 @@ import {
   type PricedOffer,
 } from "@rig/pricing";
 import {
+  type BuildExportRow,
   type BuildV1,
   CATEGORY_LABELS,
   CORE_CATEGORIES,
   decodeBuildFromUrlParam,
   encodeBuildToUrlParam,
+  exportBuildPlainText,
+  exportBuildRedditMarkdown,
   formatINR,
   type PartByCategory,
   type PartCategory,
   SECONDARY_CATEGORIES,
 } from "@rig/schema";
-import { Check, ChevronDown, ExternalLink, Link2, Plus, Share2, Trash2, X } from "lucide-react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  BatteryCharging,
+  Box,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  CircuitBoard,
+  Code2,
+  Cpu,
+  Download,
+  ExternalLink,
+  Fan,
+  HardDrive,
+  Info,
+  Link2,
+  MemoryStick,
+  Monitor,
+  Pencil,
+  Plus,
+  Printer,
+  Share2,
+  SquareStack,
+  Trash2,
+  X,
+  Zap,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BuildMarkupModal } from "@/components/builder/build-markup-modal";
 import { CompatPanel } from "@/components/compat/compat-panel";
 import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
 import { useCatalog } from "@/lib/catalog-client";
@@ -35,6 +66,32 @@ import {
   useBuildStore,
 } from "@/lib/store";
 
+const SLOT_ICONS: Record<PartCategory, typeof Cpu> = {
+  cpu: Cpu,
+  cpu_cooler: Fan,
+  motherboard: CircuitBoard,
+  memory: MemoryStick,
+  storage: HardDrive,
+  gpu: SquareStack,
+  case: Box,
+  psu: Zap,
+  ups: BatteryCharging,
+  monitor: Monitor,
+};
+
+const CHOOSE_CTA_LABELS: Record<PartCategory, string> = {
+  cpu: "Choose CPU",
+  cpu_cooler: "Choose Cooler",
+  motherboard: "Choose Motherboard",
+  memory: "Choose Memory",
+  storage: "Choose Storage",
+  gpu: "Choose GPU",
+  case: "Choose Case",
+  psu: "Choose Power Supply",
+  ups: "Choose UPS",
+  monitor: "Choose Monitor",
+};
+
 export function BuilderClient({
   initialEncodedLink = null,
 }: {
@@ -44,6 +101,7 @@ export function BuilderClient({
 
   const build = useBuildStore((s) => s.build);
   const hydrated = useBuildStore((s) => s.hydrated);
+  const setBuildName = useBuildStore((s) => s.setBuildName);
 
   const selectedBuildIds = useMemo(() => {
     const ids: string[] = [];
@@ -70,6 +128,8 @@ export function BuilderClient({
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [downloadingPng, setDownloadingPng] = useState(false);
+  const [markupModalOpen, setMarkupModalOpen] = useState(false);
   const [optMode, setOptMode] = useState<OptimizerMode>("split");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<{
@@ -184,11 +244,170 @@ export function BuilderClient({
 
   const activeOpt = optimizedByMode[optMode];
   const totalPriceInr = activeOpt.totalInr;
+  const hasParts = hasAnySelectedParts(build);
+
+  const storeBreakdown = useMemo(() => {
+    const byStore = new Map<
+      string,
+      { retailerId: string; name: string; count: number; total: number }
+    >();
+    for (const item of cartItems) {
+      const assigned = activeOpt.assignments[item.partId];
+      if (!assigned) continue;
+      const existing = byStore.get(assigned.retailerId);
+      const name = catalog?.retailers[assigned.retailerId]?.name ?? assigned.retailerId;
+      if (existing) {
+        existing.count += item.qty;
+        existing.total += assigned.lineTotalInr;
+      } else {
+        byStore.set(assigned.retailerId, {
+          retailerId: assigned.retailerId,
+          name,
+          count: item.qty,
+          total: assigned.lineTotalInr,
+        });
+      }
+    }
+    return [...byStore.values()].sort((a, b) => b.total - a.total);
+  }, [cartItems, activeOpt, catalog]);
 
   const encodedParam = useMemo(() => {
-    if (!hasAnySelectedParts(build) || idToShortId.size === 0) return "";
+    if (!hasParts || idToShortId.size === 0) return "";
     return encodeBuildToUrlParam(build, idToShortId);
-  }, [build, idToShortId]);
+  }, [build, hasParts, idToShortId]);
+
+  const recommendedUpsText = useMemo(() => {
+    const ups = evaluation.ups;
+    if (!ups || evaluation.power.dcPeakW === 0) return "—";
+    if (resolvedBuild.ups && ups.runtimeLabel) {
+      return `${ups.acPeakW} W AC · ${ups.runtimeLabel}`;
+    }
+    const firstRecId = ups.recommendedUpsIds[0];
+    const firstRec = firstRecId ? catalogById.get(firstRecId) : undefined;
+    if (firstRec && firstRec.category === "ups" && firstRec.specs.va) {
+      return `${firstRec.specs.va}VA / ${firstRec.specs.watts}W (${ups.acPeakW} W AC)`;
+    }
+    return `>= ${ups.fallbackVA} VA (${ups.acPeakW} W AC)`;
+  }, [evaluation, resolvedBuild.ups, catalogById]);
+
+  const compatSummaryText = useMemo(() => {
+    const errorCount = evaluation.issues.filter((i) => i.severity === "error").length;
+    const warnCount = evaluation.issues.filter((i) => i.severity === "warning").length;
+    if (evaluation.status === "empty") return "Empty build";
+    if (errorCount > 0) {
+      return `${errorCount} compatibility ${errorCount === 1 ? "error" : "errors"}`;
+    }
+    if (evaluation.unverifiedCount > 0) {
+      return `${evaluation.unverifiedCount} unverified clearance check(s)`;
+    }
+    if (warnCount > 0) {
+      return `${warnCount} ${warnCount === 1 ? "warning" : "warnings"}`;
+    }
+    return "Compatible (0 errors)";
+  }, [evaluation]);
+
+  const { redditMarkdown, plainText } = useMemo(() => {
+    const rows: BuildExportRow[] = [];
+    const pushSingle = (category: PartCategory, id: string | undefined) => {
+      if (!id) return;
+      const part = catalogById.get(id);
+      const assigned = activeOpt.assignments[id];
+      const storeName = assigned
+        ? (catalog?.retailers[assigned.retailerId]?.name ?? assigned.retailerId)
+        : "Unavailable";
+      rows.push({
+        category,
+        name: part?.name ?? id,
+        qty: 1,
+        storeName,
+        priceInr: assigned ? assigned.lineTotalInr : null,
+        url: assigned?.url,
+      });
+    };
+    pushSingle("cpu", build.items.cpu);
+    pushSingle("cpu_cooler", build.items.cpu_cooler);
+    pushSingle("motherboard", build.items.motherboard);
+    for (const m of build.items.memory) {
+      const part = catalogById.get(m.id);
+      const assigned = activeOpt.assignments[m.id];
+      rows.push({
+        category: "memory",
+        name: part?.name ?? m.id,
+        qty: m.qty,
+        storeName: assigned
+          ? (catalog?.retailers[assigned.retailerId]?.name ?? assigned.retailerId)
+          : "Unavailable",
+        priceInr: assigned ? assigned.lineTotalInr : null,
+        url: assigned?.url,
+      });
+    }
+    for (const s of build.items.storage) {
+      const part = catalogById.get(s.id);
+      const assigned = activeOpt.assignments[s.id];
+      rows.push({
+        category: "storage",
+        name: part?.name ?? s.id,
+        qty: s.qty,
+        storeName: assigned
+          ? (catalog?.retailers[assigned.retailerId]?.name ?? assigned.retailerId)
+          : "Unavailable",
+        priceInr: assigned ? assigned.lineTotalInr : null,
+        url: assigned?.url,
+      });
+    }
+    pushSingle("gpu", build.items.gpu);
+    pushSingle("case", build.items.case);
+    pushSingle("psu", build.items.psu);
+    pushSingle("ups", build.items.ups);
+    for (const d of build.items.monitor) {
+      const part = catalogById.get(d.id);
+      const assigned = activeOpt.assignments[d.id];
+      rows.push({
+        category: "monitor",
+        name: part?.name ?? d.id,
+        qty: d.qty,
+        storeName: assigned
+          ? (catalog?.retailers[assigned.retailerId]?.name ?? assigned.retailerId)
+          : "Unavailable",
+        priceInr: assigned ? assigned.lineTotalInr : null,
+        url: assigned?.url,
+      });
+    }
+
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://rigcraft.in";
+    const shareUrl = encodedParam ? `${origin}/build?l=${encodedParam}` : `${origin}/build`;
+    const compatibilityNotes = evaluation.issues.map(
+      (issue) =>
+        `[${issue.severity.toUpperCase()} · ${issue.ruleId}] ${issue.title}: ${issue.detail}`,
+    );
+
+    const exportInput = {
+      title: build.name?.trim() || "Custom Indian PC Build",
+      rows,
+      totalInr: totalPriceInr,
+      dcPeakW: evaluation.power.dcPeakW,
+      psuWattageW: evaluation.power.psuWattageW ?? null,
+      upsSummary: recommendedUpsText !== "—" ? recommendedUpsText : undefined,
+      compatSummary: compatSummaryText,
+      compatibilityNotes,
+      shareUrl,
+    };
+
+    return {
+      redditMarkdown: exportBuildRedditMarkdown(exportInput),
+      plainText: exportBuildPlainText(exportInput),
+    };
+  }, [
+    build,
+    catalog,
+    catalogById,
+    activeOpt,
+    totalPriceInr,
+    evaluation,
+    recommendedUpsText,
+    compatSummaryText,
+    encodedParam,
+  ]);
 
   const handleCopyLink = async () => {
     if (!encodedParam) return;
@@ -203,7 +422,7 @@ export function BuilderClient({
   };
 
   const handleShareBuild = async () => {
-    if (!hasAnySelectedParts(build) || sharing) return;
+    if (!hasParts || sharing) return;
     setSharing(true);
     try {
       const res = await fetch("/api/share", {
@@ -220,6 +439,44 @@ export function BuilderClient({
     } finally {
       setSharing(false);
     }
+  };
+
+  const handleDownloadPng = async () => {
+    if (!hasParts || downloadingPng) return;
+    setDownloadingPng(true);
+    try {
+      const res = await fetch("/api/build-card", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ build, mode: optMode }),
+      });
+      if (!res.ok) {
+        setToastMsg("Could not generate build sheet PNG.");
+        return;
+      }
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (build.name?.trim() || "rigcraft-build")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 40);
+      a.href = blobUrl;
+      a.download = `${safeName || "rigcraft-build"}-sheet.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    } catch {
+      setToastMsg("Failed to download PNG build sheet.");
+    } finally {
+      setDownloadingPng(false);
+    }
+  };
+
+  const handlePrintPdf = () => {
+    window.print();
   };
 
   const confirmOverwrite = () => {
@@ -244,6 +501,9 @@ export function BuilderClient({
       return {
         label: "Empty build",
         cls: "bg-[var(--status-info-bg)] text-[var(--status-info)]",
+        bannerBg: "bg-[var(--banner-info-bg)] text-[var(--banner-info-fg)]",
+        bannerText: "Add components below to run live physical & electrical compatibility checks.",
+        Icon: Info,
       };
     }
     if (evaluation.status === "errors") {
@@ -251,6 +511,9 @@ export function BuilderClient({
       return {
         label: `${n} ${n === 1 ? "error" : "errors"}`,
         cls: "bg-[var(--status-err-bg)] text-[var(--status-err)]",
+        bannerBg: "bg-[var(--banner-err-bg)] text-[var(--banner-err-fg)]",
+        bannerText: `Compatibility: ${n} ${n === 1 ? "incompatibility" : "incompatibilities"} found — review fixes below.`,
+        Icon: AlertCircle,
       };
     }
     if (evaluation.status === "warnings") {
@@ -258,17 +521,26 @@ export function BuilderClient({
         return {
           label: `${evaluation.unverifiedCount} unverified`,
           cls: "bg-[var(--surface-elevated)] text-[var(--muted)]",
+          bannerBg: "bg-[var(--banner-warn-bg)] text-[var(--banner-warn-fg)]",
+          bannerText: `Compatibility: ${evaluation.unverifiedCount} unverified clearance check(s) — see notes below.`,
+          Icon: AlertTriangle,
         };
       }
       const w = evaluation.issues.filter((i) => i.severity === "warning").length;
       return {
         label: `${w} ${w === 1 ? "warning" : "warnings"}`,
         cls: "bg-[var(--status-warn-bg)] text-[var(--status-warn)]",
+        bannerBg: "bg-[var(--banner-warn-bg)] text-[var(--banner-warn-fg)]",
+        bannerText: `Compatibility: ${w} ${w === 1 ? "warning" : "warnings"} noted — see details below.`,
+        Icon: AlertTriangle,
       };
     }
     return {
       label: "Compatible",
       cls: "bg-[var(--status-ok-bg)] text-[var(--status-ok)]",
+      bannerBg: "bg-[var(--banner-ok-bg)] text-[var(--banner-ok-fg)]",
+      bannerText: "Compatibility: No issues or incompatibilities found.",
+      Icon: CheckCircle2,
     };
   }, [evaluation]);
 
@@ -279,21 +551,9 @@ export function BuilderClient({
   }, [evaluation.power]);
   const wattageBarWidth = Math.min(100, rawWattagePct);
 
-  const recommendedUpsText = useMemo(() => {
-    const ups = evaluation.ups;
-    if (!ups || evaluation.power.dcPeakW === 0) return "—";
-    if (resolvedBuild.ups && ups.runtimeLabel) {
-      return `${ups.acPeakW} W AC · ${ups.runtimeLabel}`;
-    }
-    const firstRecId = ups.recommendedUpsIds[0];
-    const firstRec = firstRecId ? catalogById.get(firstRecId) : undefined;
-    if (firstRec && firstRec.category === "ups" && firstRec.specs.va) {
-      return `${firstRec.specs.va}VA / ${firstRec.specs.watts}W (${ups.acPeakW} W AC)`;
-    }
-    return `>= ${ups.fallbackVA} VA (${ups.acPeakW} W AC)`;
-  }, [evaluation, resolvedBuild.ups, catalogById]);
+  const renderSlotRows = (category: PartCategory) => {
+    const SlotIcon = SLOT_ICONS[category];
 
-  const renderSlotRows = (category: PartCategory, optionalLabel: string) => {
     if (isSingleSlot(category)) {
       const selectedId = build.items[category as SingleSlot];
       const part = selectedId ? catalogById.get(selectedId) : undefined;
@@ -315,9 +575,12 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] md:gap-3"
         >
-          <div className="text-sm font-medium text-[var(--text)]">{CATEGORY_LABELS[category]}</div>
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+            <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+            <span>{CATEGORY_LABELS[category]}</span>
+          </div>
 
           {part && isUncovered ? (
             <div
@@ -326,12 +589,16 @@ export function BuilderClient({
             >
               —
             </div>
-          ) : (
+          ) : part ? (
             <div
               data-price
-              className="tabular-nums text-right text-sm text-[var(--text)] md:order-4"
+              className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-4"
             >
-              {part ? formatINR(displayPrice ?? 0) : formatINR(0)}
+              {formatINR(displayPrice ?? 0)}
+            </div>
+          ) : (
+            <div className="hidden text-right font-mono-spec text-xs text-[var(--muted)] md:order-4 md:block">
+              —
             </div>
           )}
 
@@ -360,7 +627,14 @@ export function BuilderClient({
                 </div>
               </div>
             ) : (
-              <span className="text-[var(--muted)]">{optionalLabel}</span>
+              <Link
+                href={`/parts/${category}?pick=1`}
+                data-testid={`choose-${category}`}
+                className="no-print inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{CHOOSE_CTA_LABELS[category]}</span>
+              </Link>
             )}
           </div>
 
@@ -385,31 +659,26 @@ export function BuilderClient({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-1.5 md:order-6">
-            <Link
-              href={`/parts/${category}?pick=1`}
-              data-testid={`choose-${category}`}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              {part ? (
-                <span>Change</span>
-              ) : (
-                <>
-                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Choose</span>
-                </>
-              )}
-            </Link>
+          <div className="no-print flex items-center justify-end gap-1.5 md:order-6">
             {part ? (
-              <button
-                type="button"
-                onClick={() => removeSinglePart(category as SingleSlot)}
-                aria-label={`Remove ${CATEGORY_LABELS[category]}`}
-                data-testid={`remove-${category}`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              <>
+                <Link
+                  href={`/parts/${category}?pick=1`}
+                  data-testid={`choose-${category}`}
+                  className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  Change
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => removeSinglePart(category as SingleSlot)}
+                  aria-label={`Remove ${CATEGORY_LABELS[category]}`}
+                  data-testid={`remove-${category}`}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </>
             ) : null}
           </div>
         </div>
@@ -426,32 +695,30 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] md:gap-3"
         >
-          <div className="text-sm font-medium text-[var(--text)]">{CATEGORY_LABELS[category]}</div>
-          <div
-            data-price
-            className="tabular-nums text-right text-sm text-[var(--muted)] md:order-4"
-          >
-            {formatINR(0)}
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+            <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+            <span>{CATEGORY_LABELS[category]}</span>
           </div>
-          <div className="text-xs text-[var(--muted)] md:order-2 md:text-sm" data-clip-check>
-            {optionalLabel}
+          <div className="hidden text-right font-mono-spec text-xs text-[var(--muted)] md:order-4 md:block">
+            —
+          </div>
+          <div className="text-xs md:order-2 md:text-sm" data-clip-check>
+            <Link
+              href={`/parts/${category}?pick=1`}
+              data-testid={`choose-${category}`}
+              className="no-print inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{CHOOSE_CTA_LABELS[category]}</span>
+            </Link>
           </div>
           <div className="hidden font-mono-spec text-xs text-[var(--muted)] md:order-3 md:block">
             —
           </div>
           <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">—</div>
-          <div className="text-right md:order-6">
-            <Link
-              href={`/parts/${category}?pick=1`}
-              data-testid={`choose-${category}`}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Choose</span>
-            </Link>
-          </div>
+          <div className="hidden md:order-6 md:block" />
         </div>
       );
     }
@@ -474,10 +741,15 @@ export function BuilderClient({
           key={`${category}-${entry.id}`}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 md:grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] md:gap-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] md:gap-3"
         >
-          <div className="text-sm font-medium text-[var(--text)]">
-            {idx === 0 ? CATEGORY_LABELS[category] : ""}
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+            {idx === 0 ? (
+              <>
+                <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+                <span>{CATEGORY_LABELS[category]}</span>
+              </>
+            ) : null}
           </div>
 
           {isUncovered ? (
@@ -490,7 +762,7 @@ export function BuilderClient({
           ) : (
             <div
               data-price
-              className="tabular-nums text-right text-sm text-[var(--text)] md:order-4"
+              className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-4"
             >
               {formatINR(linePrice ?? 0)}
             </div>
@@ -523,7 +795,7 @@ export function BuilderClient({
                     type="button"
                     aria-label={`Decrease quantity for ${part?.name ?? entry.id}`}
                     onClick={() => setMultiQty(slotKey, entry.id, entry.qty - 1)}
-                    className="px-0.5 hover:text-[var(--accent)]"
+                    className="no-print px-0.5 hover:text-[var(--accent)]"
                   >
                     −
                   </button>
@@ -532,7 +804,7 @@ export function BuilderClient({
                     type="button"
                     aria-label={`Increase quantity for ${part?.name ?? entry.id}`}
                     onClick={() => setMultiQty(slotKey, entry.id, entry.qty + 1)}
-                    className="px-0.5 hover:text-[var(--accent)]"
+                    className="no-print px-0.5 hover:text-[var(--accent)]"
                   >
                     +
                   </button>
@@ -562,7 +834,7 @@ export function BuilderClient({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-1.5 md:order-6">
+          <div className="no-print flex items-center justify-end gap-1.5 md:order-6">
             {idx === entries.length - 1 ? (
               <Link
                 href={`/parts/${category}?pick=1`}
@@ -588,69 +860,58 @@ export function BuilderClient({
     });
   };
 
+  const StatusBannerIcon = compatBadge.Icon;
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
-            System Builder
-          </h1>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            Core 8 components stay visible. Power backup and display live in the collapsible drawer
-            below.
-          </p>
+    <div className="space-y-5">
+      {/* Print-only title header for single-page PDF export */}
+      <div className="print-only hidden border-b-2 border-[var(--border-strong)] pb-3">
+        <div className="flex items-baseline justify-between">
+          <div>
+            <div className="font-mono-spec text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              RigCraft IN · Indian PC Build Sheet
+            </div>
+            <div className="mt-1 text-2xl font-bold text-[var(--text)]">
+              {build.name?.trim() || "Custom Indian PC Build"}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="font-mono-spec text-xs text-[var(--muted)]">ESTIMATED TOTAL</div>
+            <div className="tabular-nums text-2xl font-bold text-[var(--text)]">
+              {formatINR(totalPriceInr)}
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
-          <span
-            data-testid="core-count-pill"
-            className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono-spec tabular-nums"
-          >
-            {coreSelectedCount} / 8 core selected
-          </span>
-          {encodedParam ? (
-            <>
-              <button
-                type="button"
-                onClick={handleShareBuild}
-                disabled={sharing}
-                data-testid="share-build-btn"
-                className="inline-flex items-center gap-1.5 rounded bg-[var(--accent)] px-2.5 py-1 font-semibold text-[var(--accent-fg)] disabled:opacity-60"
-              >
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{sharing ? "Sharing..." : "Share"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                data-testid="copy-link-btn"
-                data-encoded-link={encodedParam}
-                className="inline-flex items-center gap-1.5 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                {copiedLink ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
-                    <span>Copied link</span>
-                  </>
-                ) : (
-                  <>
-                    <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy link</span>
-                  </>
-                )}
-              </button>
-            </>
-          ) : null}
-          {hasAnySelectedParts(build) ? (
-            <button
-              type="button"
-              onClick={clearBuild}
-              data-testid="clear-build-btn"
-              className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-medium text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+      </div>
+
+      {/* Header with inline editable build name */}
+      <div className="no-print flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
+              System Builder
+            </h1>
+            <span
+              data-testid="core-count-pill"
+              className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono-spec text-xs tabular-nums text-[var(--text-secondary)]"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Clear</span>
-            </button>
-          ) : null}
+              {coreSelectedCount} / 8 core selected
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <Pencil className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+            <input
+              type="text"
+              value={build.name ?? ""}
+              onChange={(e) => setBuildName(e.target.value)}
+              maxLength={60}
+              aria-label="Build title"
+              placeholder="Name your build (e.g. ₹1.2L 1440p Gaming Rig)..."
+              data-testid="build-name-input"
+              className="w-full max-w-md rounded border border-transparent bg-transparent px-1.5 py-0.5 text-sm text-[var(--text-secondary)] placeholder:text-[var(--muted)] hover:border-[var(--border)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:text-[var(--text)] focus:outline-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -658,7 +919,7 @@ export function BuilderClient({
         <div
           role="status"
           data-testid="builder-toast"
-          className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 text-xs text-[var(--text)]"
+          className="no-print flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 text-xs text-[var(--text)]"
         >
           <span>{toastMsg}</span>
           <button
@@ -676,7 +937,7 @@ export function BuilderClient({
         <div
           role="alert"
           data-testid="import-confirm-banner"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--accent)] bg-[var(--surface)] px-4 py-3 text-sm"
+          className="no-print flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--accent)] bg-[var(--surface)] px-4 py-3 text-sm"
         >
           <span className="text-[var(--text)]">
             Replace your current build with the build from this link?
@@ -702,10 +963,11 @@ export function BuilderClient({
         </div>
       ) : null}
 
+      {/* Mobile sticky total bar */}
       <div
         data-testid="mobile-total-bar"
         data-layout-check
-        className="sticky top-0 z-10 flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 lg:hidden"
+        className="no-print sticky top-0 z-10 flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 lg:hidden"
       >
         <div className="flex items-baseline gap-2">
           <span className="text-[11px] uppercase tracking-wider text-[var(--muted)]">Total</span>
@@ -718,20 +980,142 @@ export function BuilderClient({
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+      {/* PCPartPicker-inspired Unified Toolbar + Attached Compatibility/Wattage Status Strip */}
+      <section
+        data-layout-check
+        aria-label="Build actions and compatibility status"
+        className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
+      >
+        <div className="no-print flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border)] px-4 py-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleShareBuild}
+              disabled={!hasParts || sharing}
+              data-testid="share-build-btn"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{sharing ? "Creating Link..." : "Share Build"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              disabled={!encodedParam}
+              data-testid="copy-link-btn"
+              data-encoded-link={encodedParam}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
+                  <span>Copied Link</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Copy Link</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMarkupModalOpen(true)}
+              disabled={!hasParts}
+              data-testid="open-markup-btn"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reddit Markup</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadPng}
+              disabled={!hasParts || downloadingPng}
+              data-testid="download-png-btn"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{downloadingPng ? "Generating..." : "Download PNG"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePrintPdf}
+              disabled={!hasParts}
+              data-testid="print-pdf-btn"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Print / PDF</span>
+            </button>
+
+            {hasParts ? (
+              <button
+                type="button"
+                onClick={clearBuild}
+                data-testid="clear-build-btn"
+                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Clear</span>
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {/* Attached full-width color-coded compatibility & wattage strip */}
+        <div className="flex flex-col sm:flex-row">
+          <div
+            data-testid="compat-status-banner"
+            className={`flex flex-1 items-center gap-2 px-4 py-2.5 text-xs font-medium ${compatBadge.bannerBg}`}
+          >
+            <StatusBannerIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{compatBadge.bannerText}</span>
+          </div>
+
+          <div className="flex shrink-0 items-center justify-between gap-2 bg-[var(--banner-watt-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--banner-watt-fg)] sm:justify-end">
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Estimated Wattage:</span>
+            </span>
+            <span className="font-mono-spec tabular-nums">
+              {evaluation.power.dcPeakW} W
+              {evaluation.power.psuWattageW ? ` / ${evaluation.power.psuWattageW} W` : ""}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_292px] lg:items-start">
         <div className="space-y-4">
           <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-            <div className="hidden grid-cols-[125px_minmax(0,1.5fr)_130px_92px_140px_104px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] md:grid">
+            <div className="hidden grid-cols-[142px_minmax(0,1.55fr)_132px_94px_138px_102px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
               <span>Component</span>
               <span>Selection</span>
               <span>Key Spec</span>
               <span className="text-right">Price</span>
-              <span>Store</span>
-              <span className="text-right">Action</span>
+              <span>Retailer</span>
+              <span className="no-print text-right">Action</span>
             </div>
 
             <div className="divide-y divide-[var(--border)]">
-              {CORE_CATEGORIES.map((category) => renderSlotRows(category, "No part selected"))}
+              {CORE_CATEGORIES.map((category) => renderSlotRows(category))}
+            </div>
+
+            <div className="flex items-center justify-between border-t border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                Estimated Total ({cartItems.reduce((s, x) => s + x.qty, 0)}{" "}
+                {cartItems.reduce((s, x) => s + x.qty, 0) === 1 ? "item" : "items"})
+              </span>
+              <span data-price className="tabular-nums text-base font-bold text-[var(--text)]">
+                {formatINR(totalPriceInr)}
+              </span>
             </div>
           </div>
 
@@ -740,8 +1124,9 @@ export function BuilderClient({
             open={secondarySelectedCount > 0 ? true : undefined}
             className="rounded-lg border border-[var(--border)] bg-[var(--surface)]"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-[var(--text)]">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]">
               <span className="flex items-center gap-2">
+                <BatteryCharging className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>Power backup &amp; display (UPS, Monitor)</span>
                 {secondarySelectedCount > 0 ? (
                   <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--accent)]">
@@ -752,7 +1137,7 @@ export function BuilderClient({
               <ChevronDown className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
             </summary>
             <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-              {SECONDARY_CATEGORIES.map((category) => renderSlotRows(category, "Optional"))}
+              {SECONDARY_CATEGORIES.map((category) => renderSlotRows(category))}
             </div>
           </details>
 
@@ -763,16 +1148,16 @@ export function BuilderClient({
           data-testid="build-summary"
           data-layout-check
           aria-label="Build summary"
-          className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 lg:sticky lg:top-6"
+          className="print-break-avoid space-y-4 overflow-hidden rounded-lg border border-[var(--border)] border-t-2 border-t-[var(--accent)] bg-[var(--surface)] p-4 lg:sticky lg:top-5"
         >
           <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
-            <span className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
               Estimated Total
             </span>
             <span
               data-testid="summary-total-price"
               data-price
-              className="tabular-nums text-xl font-semibold text-[var(--text)]"
+              className="tabular-nums text-2xl font-bold text-[var(--text)]"
             >
               {formatINR(totalPriceInr)}
             </span>
@@ -783,18 +1168,18 @@ export function BuilderClient({
               <span className="text-[var(--muted)]">Compatibility</span>
               <span
                 data-testid="summary-compat-pill"
-                className={`rounded px-2 py-0.5 font-mono-spec ${compatBadge.cls}`}
+                className={`rounded px-2 py-0.5 font-mono-spec font-semibold ${compatBadge.cls}`}
               >
                 {compatBadge.label}
               </span>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] p-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[var(--muted)]">Estimated Peak Load</span>
+                <span className="text-[var(--muted)]">Peak Load</span>
                 <span
                   data-testid="summary-wattage"
-                  className="font-mono-spec tabular-nums text-[var(--text)]"
+                  className="font-mono-spec font-semibold tabular-nums text-[var(--text)]"
                 >
                   {evaluation.power.dcPeakW} W
                   {evaluation.power.psuWattageW ? ` / ${evaluation.power.psuWattageW} W` : ""}
@@ -840,41 +1225,71 @@ export function BuilderClient({
           </div>
 
           {cartItems.length > 0 ? (
-            <div className="space-y-2 border-t border-[var(--border)] pt-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted)]">Cart Optimizer</span>
-                <span
-                  data-testid="optimizer-stores-count"
-                  className="font-mono-spec text-[11px] text-[var(--text-secondary)]"
-                >
-                  {activeOpt.storesUsed.length}{" "}
-                  {activeOpt.storesUsed.length === 1 ? "store" : "stores"}
-                </span>
-              </div>
-              <div className="grid grid-cols-3 gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
-                {(
-                  [
-                    ["split", "Split"],
-                    ["best_two", "Best 2"],
-                    ["single_store", "Single"],
-                  ] as const
-                ).map(([modeKey, label]) => (
-                  <button
-                    key={modeKey}
-                    type="button"
-                    onClick={() => setOptMode(modeKey)}
-                    data-testid={`opt-mode-${modeKey}`}
-                    aria-pressed={optMode === modeKey}
-                    className={`rounded px-1.5 py-1 font-medium ${
-                      optMode === modeKey
-                        ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-                        : "text-[var(--muted)] hover:text-[var(--text)]"
-                    }`}
+            <div className="space-y-3 border-t border-[var(--border)] pt-3">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[var(--muted)]">Cart Optimizer</span>
+                  <span
+                    data-testid="optimizer-stores-count"
+                    className="font-mono-spec text-[11px] text-[var(--text-secondary)]"
                   >
-                    {label}
-                  </button>
-                ))}
+                    {activeOpt.storesUsed.length}{" "}
+                    {activeOpt.storesUsed.length === 1 ? "store" : "stores"}
+                  </span>
+                </div>
+                <div className="no-print grid grid-cols-3 gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
+                  {(
+                    [
+                      ["split", "Split"],
+                      ["best_two", "Best 2"],
+                      ["single_store", "Single"],
+                    ] as const
+                  ).map(([modeKey, label]) => (
+                    <button
+                      key={modeKey}
+                      type="button"
+                      onClick={() => setOptMode(modeKey)}
+                      data-testid={`opt-mode-${modeKey}`}
+                      aria-pressed={optMode === modeKey}
+                      className={`rounded px-1.5 py-1 font-medium transition-colors ${
+                        optMode === modeKey
+                          ? "bg-[var(--accent)] text-[var(--accent-fg)]"
+                          : "text-[var(--muted)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              {storeBreakdown.length > 0 ? (
+                <div className="space-y-1.5 border-t border-[var(--border)] pt-2.5">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
+                    Store Split
+                  </div>
+                  <ul className="space-y-1.5 text-xs">
+                    {storeBreakdown.map((st) => (
+                      <li key={st.retailerId} className="flex items-center justify-between gap-2">
+                        <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--text-secondary)]">
+                          <RetailerLogo retailerId={st.retailerId} name={st.name} size={16} />
+                          <span className="truncate">{st.name}</span>
+                          <span className="font-mono-spec text-[10px] text-[var(--muted)]">
+                            ({st.count})
+                          </span>
+                        </span>
+                        <span
+                          data-price
+                          className="shrink-0 font-mono-spec tabular-nums text-[var(--text)]"
+                        >
+                          {formatINR(st.total)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               {activeOpt.uncoveredPartIds.length > 0 ? (
                 <p
                   data-testid="optimizer-uncovered"
@@ -884,17 +1299,27 @@ export function BuilderClient({
                 </p>
               ) : null}
               <p className="text-[11px] text-[var(--muted)]">
-                Shipping not included · live in-stock offers only.
+                Shipping not included · live in-stock Indian offers only.
               </p>
             </div>
           ) : (
-            <p className="border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
-              Prices reflect lowest in-stock Indian retailer offers across split, best-2, or
-              single-store carts.
+            <p className="border-t border-[var(--border)] pt-3 text-xs leading-relaxed text-[var(--muted)]">
+              Live prices across 14 Indian PC retailers with split, best-2, or single-store cart
+              optimization.
             </p>
           )}
         </aside>
       </div>
+
+      <BuildMarkupModal
+        open={markupModalOpen}
+        onClose={() => setMarkupModalOpen(false)}
+        redditMarkdown={redditMarkdown}
+        plainText={plainText}
+        onDownloadPng={handleDownloadPng}
+        downloadingPng={downloadingPng}
+        onPrintPdf={handlePrintPdf}
+      />
     </div>
   );
 }

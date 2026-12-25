@@ -9,6 +9,7 @@ import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompatPanel } from "@/components/compat/compat-panel";
 import { SharedBuildActions } from "@/components/share/shared-build-actions";
 import { getHydratedSharedBuild } from "@/lib/share-server";
 
@@ -60,7 +61,9 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
     totalInr: shared.optimization.totalInr,
     dcPeakW: shared.evaluation.power.dcPeakW,
     psuWattageW: shared.evaluation.power.psuWattageW ?? null,
+    upsSummary: shared.upsSummary !== "—" ? shared.upsSummary : undefined,
     compatSummary: shared.compatSummary,
+    compatibilityNotes: shared.compatibilityNotes,
     shareUrl,
   };
   const redditMarkdown = exportBuildRedditMarkdown(exportInput);
@@ -84,13 +87,18 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
             {title}
           </h1>
           <div className="flex flex-wrap items-center gap-2 pt-1 font-mono-spec text-xs">
-            <span className={`rounded px-2 py-0.5 ${badgeClass}`}>{shared.compatSummary}</span>
+            <span className={`rounded px-2 py-0.5 font-semibold ${badgeClass}`}>
+              {shared.compatSummary}
+            </span>
             <span className="text-[var(--muted)]">
               Peak Load: {shared.evaluation.power.dcPeakW} W
               {shared.evaluation.power.psuWattageW
                 ? ` / ${shared.evaluation.power.psuWattageW} W PSU`
                 : ""}
             </span>
+            {shared.upsSummary !== "—" ? (
+              <span className="text-[var(--muted)]">· UPS: {shared.upsSummary}</span>
+            ) : null}
           </div>
         </div>
 
@@ -107,7 +115,7 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
         aria-label="Shared build components"
         className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
       >
-        <div className="hidden grid-cols-[150px_minmax(0,1.6fr)_140px_110px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] uppercase tracking-wider text-[var(--muted)] sm:grid">
+        <div className="hidden grid-cols-[150px_minmax(0,1.6fr)_140px_110px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] sm:grid">
           <span>Component</span>
           <span>Selection</span>
           <span>Store</span>
@@ -119,7 +127,7 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
             <div
               key={`${row.category}-${row.partId}`}
               data-testid={`shared-row-${row.category}`}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1.6fr)_140px_110px] sm:gap-3"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] sm:grid-cols-[150px_minmax(0,1.6fr)_140px_110px] sm:gap-3"
             >
               <div className="text-sm font-medium text-[var(--text)]">
                 {CATEGORY_LABELS[row.category]}
@@ -128,7 +136,7 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
               {row.priceInr !== null ? (
                 <div
                   data-price
-                  className="tabular-nums text-right text-sm font-medium text-[var(--text)] sm:order-4"
+                  className="tabular-nums text-right text-sm font-semibold text-[var(--text)] sm:order-4"
                 >
                   {formatINR(row.priceInr)}
                 </div>
@@ -153,7 +161,7 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
                     href={row.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[var(--accent)]"
+                    className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)]"
                   >
                     <span>{row.storeName}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -166,19 +174,21 @@ export default async function SharedBuildPage({ params }: { params: Promise<{ sl
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-3">
           <span className="text-xs font-medium uppercase tracking-wider text-[var(--muted)]">
             Estimated Total (live Indian store pricing · shipping not included)
           </span>
           <span
             data-testid="shared-total-price"
             data-price
-            className="tabular-nums text-lg font-semibold text-[var(--text)]"
+            className="tabular-nums text-lg font-bold text-[var(--text)]"
           >
             {formatINR(shared.optimization.totalInr)}
           </span>
         </div>
       </section>
+
+      <CompatPanel issues={shared.evaluation.issues} />
     </div>
   );
 }

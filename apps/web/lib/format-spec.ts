@@ -155,6 +155,19 @@ export function partMatchesConstraint(part: CatalogPart, constraint: Constraint)
   }
 }
 
+export function formatPricePerGb(part: CatalogPart, priceInr: number | undefined): string | null {
+  if (!priceInr || priceInr <= 0) return null;
+  if (part.category === "memory" && part.specs.modules && part.specs.module_gb) {
+    const gb = part.specs.modules * part.specs.module_gb;
+    if (gb > 0) return `₹${Math.round(priceInr / gb)}/GB`;
+  }
+  if (part.category === "storage" && part.specs.capacity_gb && part.specs.capacity_gb > 0) {
+    const perGb = priceInr / part.specs.capacity_gb;
+    return `₹${perGb >= 10 ? Math.round(perGb) : perGb.toFixed(1)}/GB`;
+  }
+  return null;
+}
+
 export function formatConstraintChip(c: Constraint): string {
   const opMap: Record<Constraint["op"], string> = {
     eq: "=",

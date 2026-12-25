@@ -1,6 +1,12 @@
 import { getDb, sharedBuilds } from "@rig/db";
 import { type Evaluation, evaluateBuild, resolveBuild } from "@rig/engine";
-import { type CartItem, type OptimizerResult, optimizeCart, type PricedOffer } from "@rig/pricing";
+import {
+  type CartItem,
+  type OptimizerMode,
+  type OptimizerResult,
+  optimizeCart,
+  type PricedOffer,
+} from "@rig/pricing";
 import {
   type BuildExportRow,
   type BuildV1,
@@ -11,6 +17,7 @@ import {
 import { eq, sql } from "drizzle-orm";
 import { buildCatalogSnapshot } from "./catalog-server";
 import type { CatalogSnapshot, CatalogSnapshotPart } from "./catalog-types";
+import { formatKeySpec } from "./format-spec";
 
 export interface SharedBuildRecord {
   slug: string;
@@ -27,9 +34,13 @@ export interface HydratedSharedBuild {
   catalog: CatalogSnapshot;
   evaluation: Evaluation;
   optimization: OptimizerResult;
+  optMode: OptimizerMode;
+  upsSummary: string;
+  compatibilityNotes: string[];
   rows: Array<
     BuildExportRow & {
       partId: string;
+      keySpec: string;
       url?: string;
       specConfidence: CatalogSnapshotPart["specConfidence"];
     }
@@ -52,7 +63,6 @@ export async function getSharedBuildRecord(
   if (!parsed.success) return null;
 
   if (bumpHits) {
-    // Fire-and-forget hits/last_accessed_at update
     void db
       .update(sharedBuilds)
       .set({
@@ -71,24 +81,26 @@ export async function getSharedBuildRecord(
   };
 }
 
-export async function getHydratedSharedBuild(
-  slug: string,
-  bumpHits = false,
-): Promise<HydratedSharedBuild | null> {
-  const record = await getSharedBuildRecord(slug, bumpHits);
-  if (!record) return null;
-
+export async function hydrateBuildForExport(
+  build: BuildV1,
+  opts?: {
+    slug?: string;
+    createdAtIso?: string;
+    hits?: number;
+    mode?: OptimizerMode;
+  },
+): Promise<HydratedSharedBuild> {
   const includeIds: string[] = [];
-  if (record.build.items.cpu) includeIds.push(record.build.items.cpu);
-  if (record.build.items.cpu_cooler) includeIds.push(record.build.items.cpu_cooler);
-  if (record.build.items.motherboard) includeIds.push(record.build.items.motherboard);
-  if (record.build.items.gpu) includeIds.push(record.build.items.gpu);
-  if (record.build.items.case) includeIds.push(record.build.items.case);
-  if (record.build.items.psu) includeIds.push(record.build.items.psu);
-  if (record.build.items.ups) includeIds.push(record.build.items.ups);
-  for (const m of record.build.items.memory) includeIds.push(m.id);
-  for (const s of record.build.items.storage) includeIds.push(s.id);
-  for (const mon of record.build.items.monitor) includeIds.push(mon.id);
+  if (build.items.cpu) includeIds.push(build.items.cpu);
+  if (build.items.cpu_cooler) includeIds.push(build.items.cpu_cooler);
+  if (build.items.motherboard) includeIds.push(build.items.motherboard);
+  if (build.items.gpu) includeIds.push(build.items.gpu);
+  if (build.items.case) includeIds.push(build.items.case);
+  if (build.items.psu) includeIds.push(build.items.psu);
+  if (build.items.ups) includeIds.push(build.items.ups);
+  for (const m of build.items.memory) includeIds.push(m.id);
+  for (const s of build.items.storage) includeIds.push(s.id);
+  for (const mon of build.items.monitor) includeIds.push(mon.id);
 
   const catalog = await buildCatalogSnapshot({ includeIds });
 
@@ -104,7 +116,7 @@ export async function getHydratedSharedBuild(
     }
   }
 
-  const resolved = resolveBuild(record.build, byId);
+  const resolved = resolveBuild(build, byId);
   const evaluation = evaluateBuild(resolved, { upsCatalog });
 
   const cartItems: CartItem[] = [];
@@ -114,27 +126,28 @@ export async function getHydratedSharedBuild(
     cartItems.push({ partId: id, qty: 1 });
     orderedSlots.push({ category, id, qty: 1 });
   };
-  pushSingle("cpu", record.build.items.cpu);
-  pushSingle("cpu_cooler", record.build.items.cpu_cooler);
-  pushSingle("motherboard", record.build.items.motherboard);
-  for (const m of record.build.items.memory) {
+  pushSingle("cpu", build.items.cpu);
+  pushSingle("cpu_cooler", build.items.cpu_cooler);
+  pushSingle("motherboard", build.items.motherboard);
+  for (const m of build.items.memory) {
     cartItems.push({ partId: m.id, qty: m.qty });
     orderedSlots.push({ category: "memory", id: m.id, qty: m.qty });
   }
-  for (const s of record.build.items.storage) {
+  for (const s of build.items.storage) {
     cartItems.push({ partId: s.id, qty: s.qty });
     orderedSlots.push({ category: "storage", id: s.id, qty: s.qty });
   }
-  pushSingle("gpu", record.build.items.gpu);
-  pushSingle("case", record.build.items.case);
-  pushSingle("psu", record.build.items.psu);
-  pushSingle("ups", record.build.items.ups);
-  for (const d of record.build.items.monitor) {
+  pushSingle("gpu", build.items.gpu);
+  pushSingle("case", build.items.case);
+  pushSingle("psu", build.items.psu);
+  pushSingle("ups", build.items.ups);
+  for (const d of build.items.monitor) {
     cartItems.push({ partId: d.id, qty: d.qty });
     orderedSlots.push({ category: "monitor", id: d.id, qty: d.qty });
   }
 
-  const optimization = optimizeCart("split", cartItems, offersMap, new Date(catalog.generatedAt));
+  const mode = opts?.mode ?? "split";
+  const optimization = optimizeCart(mode, cartItems, offersMap, new Date(catalog.generatedAt));
 
   const rows = orderedSlots.map(({ category, id, qty }) => {
     const part = byId.get(id);
@@ -146,6 +159,7 @@ export async function getHydratedSharedBuild(
       partId: id,
       category,
       name: part?.name ?? id,
+      keySpec: part ? formatKeySpec(part) : "—",
       qty,
       storeName,
       priceInr: assigned ? assigned.lineTotalInr : null,
@@ -165,15 +179,52 @@ export async function getHydratedSharedBuild(
           ? `${warnCount} ${warnCount === 1 ? "warning" : "warnings"}`
           : "Compatible (0 errors)";
 
+  const upsSummary = (() => {
+    const ups = evaluation.ups;
+    if (!ups || evaluation.power.dcPeakW === 0) return "—";
+    if (resolved.ups && ups.runtimeLabel) {
+      return `${ups.acPeakW} W AC · ${ups.runtimeLabel}`;
+    }
+    const firstRecId = ups.recommendedUpsIds[0];
+    const firstRec = firstRecId ? byId.get(firstRecId) : undefined;
+    if (firstRec && firstRec.category === "ups" && firstRec.specs.va) {
+      return `${firstRec.specs.va}VA / ${firstRec.specs.watts}W (${ups.acPeakW} W AC)`;
+    }
+    return `>= ${ups.fallbackVA} VA (${ups.acPeakW} W AC)`;
+  })();
+
+  const compatibilityNotes = evaluation.issues.map(
+    (issue) =>
+      `[${issue.severity.toUpperCase()} · ${issue.ruleId}] ${issue.title}: ${issue.detail}`,
+  );
+
   return {
-    slug: record.slug,
-    build: record.build,
-    createdAtIso: record.createdAt.toISOString(),
-    hits: record.hits,
+    slug: opts?.slug ?? "custom",
+    build,
+    createdAtIso: opts?.createdAtIso ?? new Date().toISOString(),
+    hits: opts?.hits ?? 0,
     catalog,
     evaluation,
     optimization,
+    optMode: mode,
+    upsSummary,
+    compatibilityNotes,
     rows,
     compatSummary,
   };
+}
+
+export async function getHydratedSharedBuild(
+  slug: string,
+  bumpHits = false,
+): Promise<HydratedSharedBuild | null> {
+  const record = await getSharedBuildRecord(slug, bumpHits);
+  if (!record) return null;
+
+  return hydrateBuildForExport(record.build, {
+    slug: record.slug,
+    createdAtIso: record.createdAt.toISOString(),
+    hits: record.hits,
+    mode: "split",
+  });
 }

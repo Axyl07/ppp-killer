@@ -7,6 +7,7 @@ export interface BuildExportRow {
   qty?: number;
   storeName: string;
   priceInr: number | null;
+  url?: string;
 }
 
 export interface BuildExportInput {
@@ -15,7 +16,9 @@ export interface BuildExportInput {
   totalInr: number;
   dcPeakW: number;
   psuWattageW?: number | null;
+  upsSummary?: string;
   compatSummary: string;
+  compatibilityNotes?: readonly string[];
   shareUrl: string;
 }
 
@@ -29,7 +32,7 @@ function escapePipe(text: string): string {
 
 /**
  * Generates a clean Reddit-compatible Markdown table per execution-plan.html §17 M6:
- * Part · Selection · Store · Price + total row + wattage + compatibility line + link.
+ * Part · Selection · Store · Price + total row + wattage + compatibility notes + link.
  */
 export function exportBuildRedditMarkdown(input: BuildExportInput): string {
   const lines: string[] = [];
@@ -42,7 +45,8 @@ export function exportBuildRedditMarkdown(input: BuildExportInput): string {
   for (const row of input.rows) {
     const label = CATEGORY_LABELS[row.category];
     const sel = escapePipe(formatSelectionLabel(row));
-    const store = escapePipe(row.storeName || "—");
+    const storeRaw = escapePipe(row.storeName || "—");
+    const store = row.url && row.storeName ? `[${storeRaw}](${row.url})` : storeRaw;
     const price = row.priceInr !== null ? formatINR(row.priceInr) : "Unavailable";
     lines.push(`| ${label} | ${sel} | ${store} | ${price} |`);
   }
@@ -54,8 +58,18 @@ export function exportBuildRedditMarkdown(input: BuildExportInput): string {
     ? `${input.dcPeakW} W peak / ${input.psuWattageW} W PSU`
     : `${input.dcPeakW} W peak`;
   lines.push(`- **Estimated Peak Load:** ${wattLine}`);
+  if (input.upsSummary) {
+    lines.push(`- **UPS Sizing:** ${input.upsSummary}`);
+  }
   lines.push(`- **Compatibility:** ${input.compatSummary}`);
   lines.push(`- **RigCraft IN Link:** ${input.shareUrl}`);
+
+  if (input.compatibilityNotes && input.compatibilityNotes.length > 0) {
+    lines.push("", "**Compatibility Notes:**");
+    for (const note of input.compatibilityNotes) {
+      lines.push(`- ${note}`);
+    }
+  }
 
   return lines.join("\n");
 }
@@ -81,8 +95,16 @@ export function exportBuildPlainText(input: BuildExportInput): string {
     ? `${input.dcPeakW} W / ${input.psuWattageW} W`
     : `${input.dcPeakW} W`;
   lines.push(`Total: ${formatINR(input.totalInr)} (shipping not included)`);
-  lines.push(`Peak Load: ${wattLine} | Compatibility: ${input.compatSummary}`);
+  const upsPart = input.upsSummary ? ` | UPS: ${input.upsSummary}` : "";
+  lines.push(`Peak Load: ${wattLine}${upsPart} | Compatibility: ${input.compatSummary}`);
   lines.push(`Build Link: ${input.shareUrl}`);
+
+  if (input.compatibilityNotes && input.compatibilityNotes.length > 0) {
+    lines.push("", "Compatibility Notes:");
+    for (const note of input.compatibilityNotes) {
+      lines.push(`- ${note}`);
+    }
+  }
 
   return lines.join("\n");
 }

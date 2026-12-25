@@ -206,6 +206,36 @@ describe("@rig/schema Reddit Markdown & plain-text export goldens", () => {
     );
   });
 
+  it("includes clickable store links, UPS sizing, and compatibility notes when supplied", () => {
+    const firstRow = sample.rows[0];
+    expect(firstRow).toBeDefined();
+    if (!firstRow) return;
+    const md = exportBuildRedditMarkdown({
+      ...sample,
+      rows: [
+        {
+          ...firstRow,
+          url: "https://www.primeabgb.com/r5-7600",
+        },
+      ],
+      upsSummary: "1500VA / 900W (450 W AC)",
+      compatibilityNotes: ["[WARNING · P04] PSU headroom below 25%"],
+    });
+    expect(md).toContain("[PrimeABGB](https://www.primeabgb.com/r5-7600)");
+    expect(md).toContain("- **UPS Sizing:** 1500VA / 900W (450 W AC)");
+    expect(md).toContain("**Compatibility Notes:**");
+    expect(md).toContain("- [WARNING · P04] PSU headroom below 25%");
+
+    const txt = exportBuildPlainText({
+      ...sample,
+      upsSummary: "1500VA / 900W (450 W AC)",
+      compatibilityNotes: ["[WARNING · P04] PSU headroom below 25%"],
+    });
+    expect(txt).toContain("UPS: 1500VA / 900W (450 W AC)");
+    expect(txt).toContain("Compatibility Notes:");
+    expect(txt).toContain("- [WARNING · P04] PSU headroom below 25%");
+  });
+
   it("bundled Inter TTF fonts for Satori PNG cards include U+20B9 Indian Rupee glyph", () => {
     for (const file of ["Inter-Regular.ttf", "Inter-Bold.ttf"]) {
       const buf = readFileSync(resolve(REPO_ROOT, "apps/web/assets/fonts", file));

@@ -41,6 +41,7 @@ interface BuildStoreState {
   build: BuildV1;
   hydrated: boolean;
   setHydrated: () => void;
+  setBuildName: (name: string) => void;
   selectPart: (category: PartCategory, partId: string) => void;
   removeSinglePart: (slot: SingleSlot) => void;
   removeMultiPart: (slot: MultiSlot, partId: string) => void;
@@ -55,6 +56,16 @@ export const useBuildStore = create<BuildStoreState>()(
       build: createEmptyBuild(),
       hydrated: false,
       setHydrated: () => set({ hydrated: true }),
+      setBuildName: (name) =>
+        set((state) => {
+          const trimmed = name.slice(0, 60);
+          return {
+            build:
+              trimmed.length > 0
+                ? { ...state.build, name: trimmed }
+                : { ...state.build, name: undefined },
+          };
+        }),
 
       selectPart: (category, partId) =>
         set((state) => {
