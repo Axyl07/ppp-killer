@@ -8,7 +8,14 @@ import {
   resolveBuild,
 } from "@rig/engine";
 import { type CartItem, optimizeCart, type PricedOffer } from "@rig/pricing";
-import { CATEGORY_LABELS, formatINR, PART_CATEGORIES, type PartCategory } from "@rig/schema";
+import {
+  type BuildV1,
+  CATEGORY_LABELS,
+  createEmptyBuild,
+  formatINR,
+  PART_CATEGORIES,
+  type PartCategory,
+} from "@rig/schema";
 import {
   ArrowLeft,
   ChevronDown,
@@ -188,10 +195,17 @@ function CompactRating({ score, title }: { score: number; title: string }) {
   );
 }
 
+const EMPTY_SSR_BUILD: BuildV1 = createEmptyBuild();
+
 export function PartPickerClient({ category }: { category: PartCategory }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const build = useBuildStore((s) => s.build);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const storeBuild = useBuildStore((s) => s.build);
+  const build = mounted ? storeBuild : EMPTY_SSR_BUILD;
   const hydrated = useBuildStore((s) => s.hydrated);
   const selectPart = useBuildStore((s) => s.selectPart);
 

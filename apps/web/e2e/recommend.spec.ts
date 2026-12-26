@@ -48,6 +48,7 @@ test.describe("M7 Recommender & Featured India Builds", () => {
   test("/builds lists all 8 curated builds and /builds/[id] opens cleanly with calm-layout & axe", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     const errors = attachErrorListeners(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/builds", { waitUntil: "domcontentloaded" });

@@ -4,6 +4,7 @@ import { APP_NAME } from "@rig/schema";
 import { Cpu, Layers, SlidersHorizontal, Wrench } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useBuildStore } from "@/lib/store";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -18,17 +19,23 @@ export function TopBar() {
   const pathname = usePathname();
   const build = useBuildStore((s) => s.build);
   const hydrated = useBuildStore((s) => s.hydrated);
+  const [mounted, setMounted] = useState(false);
 
-  const selectedCount = hydrated
-    ? (build.items.cpu ? 1 : 0) +
-      (build.items.cpu_cooler ? 1 : 0) +
-      (build.items.motherboard ? 1 : 0) +
-      (build.items.memory.length > 0 ? 1 : 0) +
-      (build.items.storage.length > 0 ? 1 : 0) +
-      (build.items.gpu ? 1 : 0) +
-      (build.items.case ? 1 : 0) +
-      (build.items.psu ? 1 : 0)
-    : 0;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const selectedCount =
+    mounted && hydrated
+      ? (build.items.cpu ? 1 : 0) +
+        (build.items.cpu_cooler ? 1 : 0) +
+        (build.items.motherboard ? 1 : 0) +
+        (build.items.memory.length > 0 ? 1 : 0) +
+        (build.items.storage.length > 0 ? 1 : 0) +
+        (build.items.gpu ? 1 : 0) +
+        (build.items.case ? 1 : 0) +
+        (build.items.psu ? 1 : 0)
+      : 0;
 
   return (
     <header className="border-b border-[var(--border)] bg-[var(--surface)]">

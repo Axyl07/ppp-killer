@@ -11,6 +11,7 @@ import {
   type BuildExportRow,
   type BuildV1,
   CATEGORY_LABELS,
+  createEmptyBuild,
   decodeBuildFromUrlParam,
   encodeBuildToUrlParam,
   exportBuildBBCode,
@@ -114,6 +115,9 @@ const EMPTY_PROMPTS: Record<PartCategory, string> = {
   monitor: "Optional display included in AC UPS power sizing",
 };
 
+const EMPTY_SSR_BUILD: BuildV1 = createEmptyBuild();
+const EMPTY_SSR_HISTORY: readonly never[] = [];
+
 export function BuilderClient({
   initialEncodedLink = null,
 }: {
@@ -121,9 +125,16 @@ export function BuilderClient({
 }) {
   const router = useRouter();
 
-  const build = useBuildStore((s) => s.build);
-  const history = useBuildStore((s) => s.history);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const storeBuild = useBuildStore((s) => s.build);
+  const storeHistory = useBuildStore((s) => s.history);
   const hydrated = useBuildStore((s) => s.hydrated);
+  const build = mounted ? storeBuild : EMPTY_SSR_BUILD;
+  const history = mounted ? storeHistory : EMPTY_SSR_HISTORY;
   const setBuildName = useBuildStore((s) => s.setBuildName);
   const removeSinglePart = useBuildStore((s) => s.removeSinglePart);
   const removeMultiPart = useBuildStore((s) => s.removeMultiPart);
@@ -231,7 +242,7 @@ export function BuilderClient({
 
   const linkParam = initialEncodedLink;
   useEffect(() => {
-    if (!linkParam || !catalog || !hydrated) return;
+    if (!linkParam || !catalog || !hydrated || !mounted) return;
     if (processedParamRef.current === linkParam) return;
     processedParamRef.current = linkParam;
 

@@ -13,7 +13,7 @@ import {
   SquareStack,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CATEGORY_ICON_MAP = {
   cpu: Cpu,
@@ -58,6 +58,7 @@ export function ProductThumb({
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   const dim = size === "sm" ? 32 : size === "lg" ? 56 : 40;
   const boxCls =
     size === "sm"
@@ -70,6 +71,20 @@ export function ProductThumb({
   const src = partId.startsWith("auto-")
     ? isSafeRemoteImageUrl(imageUrl)
     : `/images/parts/${partId}.webp`;
+
+  useEffect(() => {
+    setFailed(false);
+    const img = imgRef.current;
+    if (img?.complete) {
+      if (img.naturalWidth > 0) {
+        setLoaded(true);
+      } else {
+        setFailed(true);
+      }
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
 
   const Icon = CATEGORY_ICON_MAP[category] ?? Cpu;
 
@@ -92,6 +107,7 @@ export function ProductThumb({
     >
       {!loaded ? <Icon aria-hidden="true" className={iconCls} /> : null}
       <img
+        ref={imgRef}
         src={src}
         alt={name}
         width={dim}
