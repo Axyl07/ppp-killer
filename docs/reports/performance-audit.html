@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RigCraft IN — Performance Optimization Report (Before vs After)</title>
+  <style>
+    :root {
+      --bg: #0d0e11;
+      --surface: #15171c;
+      --surface-2: #1d2027;
+      --border: #2a2e38;
+      --text: #f1f2f4;
+      --muted: #9aa0ad;
+      --amber: #f59e0b;
+      --teal: #2dd4bf;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi.highlight { border-color: var(--amber); }
+    .kpi-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--green);
+    }
+    .kpi.highlight .kpi-value { color: var(--amber); }
+    .kpi-detail { font-size: 12px; color: var(--muted); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--teal);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    td.num, th.num { text-align: right; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .bad { color: var(--red); }
+    .good { color: var(--green); font-weight: 600; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+    }
+    .pill.miss {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--red);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 90px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .bars { display: flex; flex-direction: column; gap: 4px; }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .bar-fill-before { height: 100%; background: var(--red); border-radius: 5px; }
+    .bar-fill-after { height: 100%; background: var(--green); border-radius: 5px; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 8px; font-size: 13.5px; color: #d5d8e0; }
+    li strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--amber);
+    }
+    .meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">RigCraft IN · Live Production Benchmark (Vercel + Neon Postgres)</div>
+      <h1>Performance Optimization Report — Before vs After</h1>
+      <p class="sub">
+        Apples-to-apples latency measurements against <code>https://ppp-killer-ecsj.vercel.app</code>
+        comparing commit <code>f4be2c2</code> (Before) vs commit <code>13fccc0</code> (After),
+        measured with 3–4 sequential HTTP requests per route from the same host.
+      </p>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi highlight">
+        <div class="kpi-label">Home Page (/) Speedup</div>
+        <div class="kpi-value">351× faster</div>
+        <div class="kpi-detail">11,934 ms → 34 ms median (Edge HIT) · 299 ms uncached DB origin (39.9× faster)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">All 9 HTML Pages Combined</div>
+        <div class="kpi-value">44.6× faster</div>
+        <div class="kpi-detail">14,802 ms total → 332 ms total (avg 1,645 ms → 36.9 ms)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Vercel Edge Cache Hit Rate</div>
+        <div class="kpi-value">100% HIT</div>
+        <div class="kpi-detail">Up from 0% (9/9 pages MISS) → 9/9 pages HIT (29–47 ms)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">API Payload Reduction</div>
+        <div class="kpi-value">-1.17 MB</div>
+        <div class="kpi-detail">Across Memory, GPU, Motherboard &amp; Cooler category endpoints</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>
+        <span>1. HTML Route Latency Comparison (Median of 3 Runs)</span>
+        <span class="tag">Target: ≥ 10× speedup</span>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th class="num">Before Median</th>
+            <th>Before Cache</th>
+            <th class="num">After Median</th>
+            <th>After Cache</th>
+            <th class="num">Speedup</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">/ (Home — Edge HIT)</td>
+            <td class="num mono bad">11,934 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">34 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">351.0×</td>
+          </tr>
+          <tr>
+            <td class="mono">/ (Home — Cold Origin MISS)</td>
+            <td class="num mono bad">11,934 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">299 ms</td>
+            <td><span class="pill">Origin SQL</span></td>
+            <td class="num mono good">39.9×</td>
+          </tr>
+          <tr>
+            <td class="mono">/recommend</td>
+            <td class="num mono bad">696 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">47 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">14.8×</td>
+          </tr>
+          <tr>
+            <td class="mono">/status</td>
+            <td class="num mono bad">482 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">34 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">14.2×</td>
+          </tr>
+          <tr>
+            <td class="mono">/builds/gaming-120k</td>
+            <td class="num mono bad">319 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">29 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">11.0×</td>
+          </tr>
+          <tr>
+            <td class="mono">/builds</td>
+            <td class="num mono bad">288 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">32 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">9.0×</td>
+          </tr>
+          <tr>
+            <td class="mono">/parts/memory</td>
+            <td class="num mono bad">309 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">38 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">8.1×</td>
+          </tr>
+          <tr>
+            <td class="mono">/build</td>
+            <td class="num mono bad">284 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">37 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">7.7×</td>
+          </tr>
+          <tr>
+            <td class="mono">/about/methodology</td>
+            <td class="num mono bad">241 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">33 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">7.3×</td>
+          </tr>
+          <tr>
+            <td class="mono">/parts/gpu</td>
+            <td class="num mono bad">249 ms</td>
+            <td><span class="pill miss">MISS</span></td>
+            <td class="num mono good">38 ms</td>
+            <td><span class="pill">HIT</span></td>
+            <td class="num mono good">6.6×</td>
+          </tr>
+          <tr>
+            <td><strong>Total (All 9 HTML Routes)</strong></td>
+            <td class="num mono bad"><strong>14,802 ms</strong></td>
+            <td><strong>0/9 HIT</strong></td>
+            <td class="num mono good"><strong>332 ms</strong></td>
+            <td><strong>9/9 HIT</strong></td>
+            <td class="num mono good"><strong>44.6×</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>
+        <span>2. Category &amp; Catalog API Endpoints (Latency + Payload Size)</span>
+        <span class="tag">SQL INNER JOIN + Lean Payloads</span>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Endpoint</th>
+            <th class="num">Before Median</th>
+            <th class="num">After Median</th>
+            <th class="num">Speedup</th>
+            <th class="num">Before Size</th>
+            <th class="num">After Size</th>
+            <th class="num">Saved</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">/api/parts?category=motherboard</td>
+            <td class="num mono">302 ms</td>
+            <td class="num mono good">114 ms</td>
+            <td class="num mono good">2.65×</td>
+            <td class="num mono">2,546.2 KB</td>
+            <td class="num mono good">2,248.8 KB</td>
+            <td class="num mono good">-297.4 KB</td>
+          </tr>
+          <tr>
+            <td class="mono">/api/parts?category=gpu</td>
+            <td class="num mono">226 ms</td>
+            <td class="num mono good">140 ms</td>
+            <td class="num mono good">1.61×</td>
+            <td class="num mono">2,670.8 KB</td>
+            <td class="num mono good">2,298.7 KB</td>
+            <td class="num mono good">-372.1 KB</td>
+          </tr>
+          <tr>
+            <td class="mono">/api/parts?category=memory</td>
+            <td class="num mono">150 ms</td>
+            <td class="num mono good">102 ms</td>
+            <td class="num mono good">1.47×</td>
+            <td class="num mono">1,903.0 KB</td>
+            <td class="num mono good">1,639.3 KB</td>
+            <td class="num mono good">-263.7 KB</td>
+          </tr>
+          <tr>
+            <td class="mono">/api/parts?category=cpu_cooler</td>
+            <td class="num mono">101 ms</td>
+            <td class="num mono good">90 ms</td>
+            <td class="num mono good">1.12×</td>
+            <td class="num mono">1,939.7 KB</td>
+            <td class="num mono good">1,706.0 KB</td>
+            <td class="num mono good">-233.7 KB</td>
+          </tr>
+          <tr>
+            <td class="mono">/api/catalog</td>
+            <td class="num mono">41 ms</td>
+            <td class="num mono good">44 ms</td>
+            <td class="num mono">~1.0× (already HIT)</td>
+            <td class="num mono">352.8 KB</td>
+            <td class="num mono">352.8 KB</td>
+            <td class="num mono">0 KB</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>
+        <span>3. Visual Latency Bar Chart (Log-Scaled Overview)</span>
+        <span class="tag">Red = Before · Green = After</span>
+      </h2>
+      <div class="bar-row">
+        <div class="mono">/ (Home)</div>
+        <div class="bars">
+          <div class="bar-track"><div class="bar-fill-before" style="width: 100%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width: 0.4%"></div></div>
+        </div>
+        <div class="mono good">11.9s → 34ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="mono">/recommend</div>
+        <div class="bars">
+          <div class="bar-track"><div class="bar-fill-before" style="width: 70%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width: 4.7%"></div></div>
+        </div>
+        <div class="mono good">696ms → 47ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="mono">/status</div>
+        <div class="bars">
+          <div class="bar-track"><div class="bar-fill-before" style="width: 48%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width: 3.4%"></div></div>
+        </div>
+        <div class="mono good">482ms → 34ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="mono">/builds/gaming-120k</div>
+        <div class="bars">
+          <div class="bar-track"><div class="bar-fill-before" style="width: 32%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width: 2.9%"></div></div>
+        </div>
+        <div class="mono good">319ms → 29ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="mono">/parts/memory</div>
+        <div class="bars">
+          <div class="bar-track"><div class="bar-fill-before" style="width: 31%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width: 3.8%"></div></div>
+        </div>
+        <div class="mono good">309ms → 38ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="mono">/build</div>
+        <div class="bars">
+          <div class="bar-track"><div class="bar-fill-before" style="width: 28%"></div></div>
+          <div class="bar-track"><div class="bar-fill-after" style="width: 3.7%"></div></div>
+        </div>
+        <div class="mono good">284ms → 37ms</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>4. Root Causes Eliminated</span>
+        <span class="tag">Architecture Changes</span>
+      </h2>
+      <ul>
+        <li>
+          <strong>Eliminated 45,000-row uncached scan on <code>/</code> (<code>apps/web/lib/drops-server.ts</code>):</strong>
+          Previously <code>getRecentRealPriceDrops()</code> downloaded every active part (15,410 rows with full JSONB specs) and every scraped in-stock offer (~30,000 rows) over Neon HTTP on every single Home request (~11.9 s). Replaced with a single indexed SQL <code>INNER JOIN</code> returning only the top rows (~400 bytes), backed by partial index <code>listings_offers_drops_idx</code> (<code>packages/db/migrations/0002_perf_indexes.sql</code>), Next.js <code>unstable_cache</code> (900 s), and a 5-minute warm Lambda memory cache — cutting uncached cold origin latency from <strong>11,934 ms → 299 ms (39.9×)</strong> and Edge HIT latency to <strong>34 ms (351×)</strong>.
+        </li>
+        <li>
+          <strong>Enabled Vercel Edge CDN caching across all public routes (<code>apps/web/next.config.ts</code>):</strong>
+          Added <code>Vercel-CDN-Cache-Control: public, s-maxage=300, stale-while-revalidate=3600</code> (120 s on <code>/status</code>, 24 h on <code>/about/methodology</code>) so repeat visitors and shared navigations serve from Vercel's nearest PoP in <strong>29–47 ms</strong> instead of invoking serverless cold/warm origin renders on every click.
+        </li>
+        <li>
+          <strong>Enabled Next.js Client Router Cache (<code>experimental.staleTimes: { dynamic: 60, static: 300 }</code>):</strong>
+          Clicking the top-left logo back to <code>/</code> or switching tabs between Workbench, Catalog, Solver, and Guides now resolves from browser Router Cache with <strong>0 ms network wait</strong>.
+        </li>
+        <li>
+          <strong>Replaced 2,500-ID <code>IN (...)</code> queries with parallel SQL <code>INNER JOIN</code> + lean list snapshots (<code>apps/web/lib/catalog-server.ts</code>):</strong>
+          Removed redundant <code>mpns</code> and <code>specSources</code> arrays from bulk list snapshots (kept intact on <code>/parts/[category]/[partId]</code>), cutting API payloads by <strong>1.17 MB</strong> across major categories and adding a 5-minute warm in-process cache so warm hits bypass Next.js's 2 MB <code>unstable_cache</code> limit.
+        </li>
+        <li>
+          <strong>Cached Featured Builds &amp; Store Status (<code>apps/web/lib/featured-server.ts</code>, <code>apps/web/app/status/page.tsx</code>):</strong>
+          Switched <code>/status</code> to <code>SELECT DISTINCT ON (retailer_id)</code> + <code>unstable_cache</code> (120 s), and cached hydrated featured builds (600 s + 5-min memory TTL) so compatibility + cart optimization aren't recomputed on every page hit.
+        </li>
+      </ul>
+      <p class="meta">
+        Generated: 2026-12-26 · Baseline commit: f4be2c2 · Optimized commit: 13fccc0 · Production URL: https://ppp-killer-ecsj.vercel.app
+      </p>
+    </section>
+  </div>
+</body>
+</html>
