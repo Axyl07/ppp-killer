@@ -597,12 +597,11 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const effectivePriceRange: [number, number] = priceRange ?? priceBounds;
   const deferredSearch = useDeferredValue(searchQuery);
   const deferredPriceRange = useDeferredValue(priceRange);
-  const deferredMaxPriceInput = useDeferredValue(maxPriceInput);
   const deferredRangeFilters = useDeferredValue(rangeFilters);
 
   const visibleRows = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
-    const maxPInput = deferredMaxPriceInput ? Number(deferredMaxPriceInput) : null;
+    const maxPInput = maxPriceInput ? Number(maxPriceInput) : null;
     const isPriceSliderFiltered =
       deferredPriceRange !== null &&
       (deferredPriceRange[0] > priceBounds[0] || deferredPriceRange[1] < priceBounds[1]);
@@ -766,7 +765,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     selectedRetailers,
     deferredPriceRange,
     priceBounds,
-    deferredMaxPriceInput,
+    maxPriceInput,
     minStars,
     deferredSearch,
     facetValue,

@@ -135,7 +135,10 @@ export function fetchCatalogSnapshot(extraIds?: readonly string[]): Promise<Cata
   return inflightPromise;
 }
 
-export function fetchCategoryCatalogSnapshot(category: PartCategory): Promise<CatalogSnapshot> {
+export function fetchCategoryCatalogSnapshot(
+  category: PartCategory,
+  lowPriority = false,
+): Promise<CatalogSnapshot> {
   const cached = categoryCache.get(category);
   if (cached) return Promise.resolve(cached);
 
@@ -150,8 +153,11 @@ export function fetchCategoryCatalogSnapshot(category: PartCategory): Promise<Ca
         return fromIdb;
       }
 
-      // 2) Fetch compact wire payload (~65% smaller over the wire!)
-      const res = await fetch(`/api/parts?category=${encodeURIComponent(category)}&compact=1`);
+      // 2) Fetch compact wire payload (~50-58% smaller over the wire!)
+      const res = await fetch(
+        `/api/parts?category=${encodeURIComponent(category)}&compact=1`,
+        lowPriority ? ({ priority: "low" } as RequestInit) : undefined,
+      );
       if (!res.ok) throw new Error(`Category catalog fetch failed (${res.status})`);
       const raw: unknown = await res.json();
       const data = isCompactCatalogPayload(raw)
@@ -185,12 +191,10 @@ function drainPrefetchQueue(): void {
 
   const pump = async () => {
     while (prefetchQueue.length > 0) {
-      const batch = prefetchQueue.splice(0, 2);
-      await Promise.allSettled(
-        batch.map((cat) =>
-          categoryCache.has(cat) ? Promise.resolve() : fetchCategoryCatalogSnapshot(cat),
-        ),
-      );
+      const cat = prefetchQueue.shift();
+      if (!cat || categoryCache.has(cat)) continue;
+      await fetchCategoryCatalogSnapshot(cat, true).catch(() => {});
+      await new Promise((r) => setTimeout(r, 150));
     }
     prefetchQueueRunning = false;
   };
@@ -204,12 +208,12 @@ function drainPrefetchQueue(): void {
       () => {
         void pump();
       },
-      { timeout: 1200 },
+      { timeout: 2500 },
     );
   } else {
     setTimeout(() => {
       void pump();
-    }, 100);
+    }, 800);
   }
 }
 
