@@ -155,6 +155,20 @@ export function partMatchesConstraint(part: CatalogPart, constraint: Constraint)
   }
 }
 
+export function computeFirstWordLatencyNs(part: CatalogPart): number | null {
+  if (part.category !== "memory") return null;
+  const speed = part.specs.speed_mt_s;
+  const cl = part.specs.cas_latency;
+  if (!speed || !cl || speed <= 0) return null;
+  return Math.round(((cl * 2000) / speed) * 100) / 100;
+}
+
+export function formatFirstWordLatency(part: CatalogPart): string {
+  const ns = computeFirstWordLatencyNs(part);
+  if (ns === null) return "—";
+  return `${Number.isInteger(ns) ? ns : ns.toFixed(2).replace(/0$/, "")} ns`;
+}
+
 export function formatPricePerGb(part: CatalogPart, priceInr: number | undefined): string | null {
   if (!priceInr || priceInr <= 0) return null;
   if (part.category === "memory" && part.specs.modules && part.specs.module_gb) {
@@ -166,6 +180,42 @@ export function formatPricePerGb(part: CatalogPart, priceInr: number | undefined
     return `₹${perGb >= 10 ? Math.round(perGb) : perGb.toFixed(1)}/GB`;
   }
   return null;
+}
+
+export interface PartRatingSummary {
+  stars: number; // integer 1..5
+  score: number; // e.g. 4.6
+  inStockStores: number;
+  label: string;
+}
+
+/**
+ * Deterministic, spec-and-availability rating (1–5 stars) grounded in verifiable
+ * catalog data: spec verification confidence, multi-retailer Indian stock depth,
+ * and modern release recency (zero synthetic user reviews).
+ */
+export function computePartRating(
+  part: CatalogPart & { offers: readonly { stock: string }[] },
+): PartRatingSummary {
+  let pts = 2.6;
+  if (part.specConfidence === "verified") pts += 1.2;
+  else if (part.specConfidence === "sourced") pts += 0.9;
+  else if (part.specConfidence === "community") pts += 0.4;
+
+  const inStockStores = part.offers.filter((o) => o.stock === "in_stock").length;
+  if (inStockStores >= 4) pts += 1.0;
+  else if (inStockStores === 3) pts += 0.8;
+  else if (inStockStores === 2) pts += 0.55;
+  else if (inStockStores === 1) pts += 0.25;
+  else pts -= 0.6;
+
+  if (part.releaseYear && part.releaseYear >= 2024) pts += 0.2;
+  else if (part.releaseYear && part.releaseYear >= 2022) pts += 0.1;
+
+  const clamped = Math.max(1, Math.min(5, Math.round(pts * 10) / 10));
+  const stars = Math.max(1, Math.min(5, Math.round(clamped)));
+  const label = `${clamped.toFixed(1)}/5 (${inStockStores} ${inStockStores === 1 ? "store" : "stores"} in stock · ${part.specConfidence} specs)`;
+  return { stars, score: clamped, inStockStores, label };
 }
 
 export function formatConstraintChip(c: Constraint): string {

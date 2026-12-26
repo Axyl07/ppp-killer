@@ -1,27 +1,85 @@
 "use client";
 
-import { Check, Code2, Copy, Download, FileText, Printer, X } from "lucide-react";
+import {
+  Check,
+  Code2,
+  Copy,
+  Download,
+  FileCode,
+  FileSpreadsheet,
+  FileText,
+  Hash,
+  Printer,
+  X,
+} from "lucide-react";
 import { useEffect, useState } from "react";
+
+export type MarkupTab = "reddit" | "plain" | "bbcode" | "html" | "csv";
+
+const MARKUP_TABS: Array<{
+  id: MarkupTab;
+  label: string;
+  hint: string;
+  icon: typeof Code2;
+}> = [
+  {
+    id: "reddit",
+    label: "Reddit",
+    hint: "Paste into Reddit Markdown Editor (r/IndianGaming, r/buildapc). Includes store links, INR prices, wattage, UPS, and compatibility notes.",
+    icon: Code2,
+  },
+  {
+    id: "plain",
+    label: "Plain Text",
+    hint: "Clean compact list suited for WhatsApp, Discord, or Telegram messages.",
+    icon: FileText,
+  },
+  {
+    id: "bbcode",
+    label: "BBCode",
+    hint: "Forum markup for TechEnclave, Digit, and hardware discussion boards.",
+    icon: Hash,
+  },
+  {
+    id: "html",
+    label: "HTML",
+    hint: "Semantic HTML table ready for blogs, documentation, or Notion embeds.",
+    icon: FileCode,
+  },
+  {
+    id: "csv",
+    label: "CSV",
+    hint: "Spreadsheet-ready CSV for Microsoft Excel or Google Sheets.",
+    icon: FileSpreadsheet,
+  },
+];
 
 export function BuildMarkupModal({
   open,
+  initialTab = "reddit",
   onClose,
-  redditMarkdown,
-  plainText,
+  exports,
   onDownloadPng,
   downloadingPng,
   onPrintPdf,
 }: {
   open: boolean;
+  initialTab?: MarkupTab;
   onClose: () => void;
-  redditMarkdown: string;
-  plainText: string;
+  exports: Record<MarkupTab, string>;
   onDownloadPng: () => void;
   downloadingPng: boolean;
   onPrintPdf: () => void;
 }) {
-  const [tab, setTab] = useState<"reddit" | "plain">("reddit");
+  const [tab, setTab] = useState<MarkupTab>(initialTab);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setTab(initialTab);
+      setCopied(false);
+    }
+  }, [open, initialTab]);
 
   useEffect(() => {
     if (!open) return;
@@ -34,7 +92,8 @@ export function BuildMarkupModal({
 
   if (!open) return null;
 
-  const activeText = tab === "reddit" ? redditMarkdown : plainText;
+  const activeText = exports[tab];
+  const activeMeta = MARKUP_TABS.find((t) => t.id === tab) ?? MARKUP_TABS[0];
 
   const handleCopy = async () => {
     try {
@@ -44,6 +103,18 @@ export function BuildMarkupModal({
     }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownloadCsv = () => {
+    const blob = new Blob([exports.csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rigcraft-build.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
   };
 
   return (
@@ -65,7 +136,7 @@ export function BuildMarkupModal({
           <div className="flex items-center gap-2">
             <Code2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             <h2 id="markup-modal-title" className="text-sm font-semibold text-[var(--text)]">
-              Export Build List &amp; Reddit Markup
+              Export Build Markup
             </h2>
           </div>
           <button
@@ -80,72 +151,71 @@ export function BuildMarkupModal({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
-          <div className="inline-flex rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => {
-                setTab("reddit");
-                setCopied(false);
-              }}
-              data-testid="markup-tab-reddit"
-              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-medium transition-colors ${
-                tab === "reddit"
-                  ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-              }`}
-            >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reddit Markdown</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab("plain");
-                setCopied(false);
-              }}
-              data-testid="markup-tab-plain"
-              className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-medium transition-colors ${
-                tab === "plain"
-                  ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text)]"
-              }`}
-            >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Plain Text (WhatsApp / Discord)</span>
-            </button>
+          <div className="inline-flex flex-wrap rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">
+            {MARKUP_TABS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setTab(item.id);
+                    setCopied(false);
+                  }}
+                  data-testid={`markup-tab-${item.id}`}
+                  className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 font-medium transition-colors ${
+                    tab === item.id
+                      ? "bg-[var(--accent)] text-[var(--accent-fg)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopy}
-            data-testid="modal-copy-markup-btn"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copied!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copy {tab === "reddit" ? "Reddit Markdown" : "Plain Text"}</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center gap-1.5">
+            {tab === "csv" ? (
+              <button
+                type="button"
+                onClick={handleDownloadCsv}
+                data-testid="download-csv-btn"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Save .csv</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={handleCopy}
+              data-testid="modal-copy-markup-btn"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Copy {activeMeta?.label}</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-auto p-5">
-          <p className="mb-2 text-xs text-[var(--muted)]">
-            {tab === "reddit"
-              ? "Paste directly into Reddit Markdown Editor (r/IndianGaming, r/buildapc). Includes live INR prices, store links, wattage, and compatibility notes."
-              : "Compact format for WhatsApp, Discord, or Telegram chats."}
-          </p>
+          <p className="mb-2 text-xs text-[var(--muted)]">{activeMeta?.hint}</p>
           <textarea
             readOnly
             value={activeText}
             data-testid="markup-textarea"
-            aria-label={tab === "reddit" ? "Reddit Markdown output" : "Plain text output"}
+            aria-label={`${activeMeta?.label ?? "Markup"} output`}
             rows={14}
             onFocus={(e) => e.currentTarget.select()}
             className="font-mono-spec w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3.5 text-xs leading-relaxed text-[var(--text)]"

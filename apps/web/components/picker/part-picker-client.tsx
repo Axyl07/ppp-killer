@@ -11,6 +11,7 @@ import { type CartItem, optimizeCart, type PricedOffer } from "@rig/pricing";
 import { CATEGORY_LABELS, formatINR, PART_CATEGORIES, type PartCategory } from "@rig/schema";
 import {
   ArrowLeft,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
@@ -19,6 +20,7 @@ import {
   RotateCcw,
   Search,
   SlidersHorizontal,
+  Star,
   Store,
   Wrench,
   X,
@@ -27,18 +29,29 @@ import {
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { DualRangeSlider } from "@/components/picker/range-slider";
 import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
-import { useCatalog, useCategoryCatalog } from "@/lib/catalog-client";
+import { prefetchCategoryCatalog, useCatalog, useCategoryCatalog } from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import {
+  computeFirstWordLatencyNs,
+  computePartRating,
   formatConstraintChip,
+  formatFirstWordLatency,
   formatKeySpec,
   formatPricePerGb,
   partMatchesConstraint,
 } from "@/lib/format-spec";
+import { getCategoryFilterSchema } from "@/lib/picker-filters";
 import { hasAnySelectedParts, useBuildStore } from "@/lib/store";
 
-type PickerSortMode = "relevance" | "popularity" | "price_asc" | "price_desc";
+type PickerSortMode =
+  | "relevance"
+  | "popularity"
+  | "rating_desc"
+  | "price_asc"
+  | "price_desc"
+  | "fwl_asc";
 const PAGE_SIZE_OPTIONS = [25, 50, 100] as const;
 type PageSizeOption = (typeof PAGE_SIZE_OPTIONS)[number];
 
@@ -72,10 +85,7 @@ function buildPageRange(current: number, total: number): Array<number | "ellipsi
   return pages;
 }
 
-function getFacetValues(
-  category: PartCategory,
-  parts: CatalogSnapshotPart[],
-): {
+function getFacetValues(category: PartCategory): {
   label: string;
   options: string[];
   extract: (p: CatalogSnapshotPart) => string[];
@@ -155,11 +165,31 @@ function getFacetValues(
         options: ["nvme", "sata"],
         extract: (p) => (p.category === "storage" && p.specs.interface ? [p.specs.interface] : []),
       };
-    default: {
-      void parts;
+    default:
       return null;
-    }
   }
+}
+
+function StarRow({ stars, score, title }: { stars: number; score: number; title: string }) {
+  return (
+    <span
+      role="img"
+      title={title}
+      className="inline-flex items-center gap-0.5 text-[var(--status-warn)]"
+      aria-label={`Rated ${score.toFixed(1)} out of 5`}
+    >
+      {[1, 2, 3, 4, 5].map((i) => (
+        <Star
+          key={i}
+          className={`h-3 w-3 ${i <= stars ? "fill-current" : "text-[var(--border-strong)]"}`}
+          aria-hidden="true"
+        />
+      ))}
+      <span className="ml-1 font-mono-spec text-[10px] text-[var(--muted)] tabular-nums">
+        {score.toFixed(1)}
+      </span>
+    </span>
+  );
 }
 
 export function PartPickerClient({ category }: { category: PartCategory }) {
@@ -204,10 +234,16 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
 
   const [constraints, setConstraints] = useState<Constraint[]>(initialConstraints);
   const [searchQuery, setSearchQuery] = useState("");
-  const [brandFilter, setBrandFilter] = useState("");
-  const [retailerFilter, setRetailerFilter] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [selectedRetailers, setSelectedRetailers] = useState<string[]>([]);
+  const [showAllBrands, setShowAllBrands] = useState(false);
+  const [showAllRetailers, setShowAllRetailers] = useState(false);
+  const [priceRange, setPriceRange] = useState<[number, number] | null>(null);
+  const [maxPriceInput, setMaxPriceInput] = useState("");
+  const [minStars, setMinStars] = useState<number>(0);
   const [facetValue, setFacetValue] = useState("");
+  const [checkboxFilters, setCheckboxFilters] = useState<Record<string, string[]>>({});
+  const [rangeFilters, setRangeFilters] = useState<Record<string, [number, number]>>({});
   const [sortBy, setSortBy] = useState<PickerSortMode>("relevance");
   const [inStockOnly, setInStockOnly] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -226,11 +262,21 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   useEffect(() => {
     setConstraints(initialConstraints);
     setFacetValue("");
-    setBrandFilter("");
-    setRetailerFilter("");
+    setSelectedBrands([]);
+    setSelectedRetailers([]);
+    setPriceRange(null);
+    setMaxPriceInput("");
+    setMinStars(0);
+    setCheckboxFilters({});
+    setRangeFilters({});
     setSearchQuery("");
+    setShowAllBrands(false);
+    setShowAllRetailers(false);
     setCurrentPage(1);
-  }, [initialConstraints, category]);
+    if (sortBy === "fwl_asc" && category !== "memory") {
+      setSortBy("relevance");
+    }
+  }, [initialConstraints, category, sortBy]);
 
   const catalogById = useMemo(() => {
     const map = new Map<string, CatalogSnapshotPart>();
@@ -253,10 +299,62 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     [categoryCatalog, catalog, category],
   );
 
+  const filterSchema = useMemo(() => getCategoryFilterSchema(category), [category]);
+  const facetConfig = useMemo(() => getFacetValues(category), [category]);
+
+  const priceBounds = useMemo<[number, number]>(() => {
+    const prices = categoryParts
+      .map((p) => p.best?.priceInr)
+      .filter((v): v is number => typeof v === "number" && v > 0);
+    if (prices.length === 0) return [0, 100_000];
+    const min = Math.floor(Math.min(...prices) / 500) * 500;
+    const max = Math.ceil(Math.max(...prices) / 500) * 500;
+    return [min, Math.max(min + 500, max)];
+  }, [categoryParts]);
+
+  const sliderBounds = useMemo(() => {
+    const out: Record<string, [number, number]> = {};
+    for (const def of filterSchema.rangeSliders) {
+      const vals = categoryParts
+        .map((p) => def.extract(p))
+        .filter((v): v is number => v !== null && Number.isFinite(v));
+      if (vals.length >= 2) {
+        const min = Math.floor(Math.min(...vals) / def.step) * def.step;
+        const max = Math.ceil(Math.max(...vals) / def.step) * def.step;
+        if (max > min) out[def.id] = [min, max];
+      }
+    }
+    return out;
+  }, [categoryParts, filterSchema.rangeSliders]);
+
+  const checkboxOptions = useMemo(() => {
+    const out: Record<string, Array<{ value: string; count: number }>> = {};
+    for (const grp of filterSchema.checkboxGroups) {
+      const counts = new Map<string, number>();
+      for (const p of categoryParts) {
+        const seen = new Set<string>();
+        for (const v of grp.extract(p)) {
+          if (!seen.has(v)) {
+            seen.add(v);
+            counts.set(v, (counts.get(v) ?? 0) + 1);
+          }
+        }
+      }
+      out[grp.id] = [...counts.entries()]
+        .map(([value, count]) => ({ value, count }))
+        .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+    }
+    return out;
+  }, [categoryParts, filterSchema.checkboxGroups]);
+
   const brandsInCat = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const p of categoryParts) seen.set(p.brandId, p.brand);
-    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    const counts = new Map<string, { id: string; name: string; count: number }>();
+    for (const p of categoryParts) {
+      const ex = counts.get(p.brandId);
+      if (ex) ex.count += 1;
+      else counts.set(p.brandId, { id: p.brandId, name: p.brand, count: 1 });
+    }
+    return [...counts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [categoryParts]);
 
   const retailersInCat = useMemo(() => {
@@ -279,10 +377,16 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [categoryParts, activeCatalog]);
 
-  const facetConfig = useMemo(
-    () => getFacetValues(category, categoryParts),
-    [category, categoryParts],
-  );
+  const ratingCounts = useMemo(() => {
+    const counts = { 5: 0, 4: 0, 3: 0 };
+    for (const p of categoryParts) {
+      const r = computePartRating(p);
+      if (r.stars >= 5) counts[5] += 1;
+      if (r.stars >= 4) counts[4] += 1;
+      if (r.stars >= 3) counts[3] += 1;
+    }
+    return counts;
+  }, [categoryParts]);
 
   const resolvedBuild = useMemo(() => resolveBuild(build, catalogById), [build, catalogById]);
 
@@ -320,37 +424,77 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   }, [build.items, resolvedBuild, catalogById, catalog]);
 
   const evaluatedCandidates = useMemo(() => {
-    return filterCompatibleParts(resolvedBuild, category, categoryParts);
+    return filterCompatibleParts(resolvedBuild, category, categoryParts).map((item) => ({
+      ...item,
+      rating: computePartRating(item.part),
+    }));
   }, [resolvedBuild, category, categoryParts]);
+
+  const effectivePriceRange: [number, number] = priceRange ?? priceBounds;
 
   const visibleRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const maxP = maxPrice ? Number(maxPrice) : null;
+    const maxPInput = maxPriceInput ? Number(maxPriceInput) : null;
+    const isPriceSliderFiltered =
+      priceRange !== null && (priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]);
 
     return evaluatedCandidates
-      .filter(({ part, verdict }) => {
+      .filter(({ part, verdict, rating }) => {
         if (compatOnly && verdict === "incompatible") return false;
         if (inStockOnly && !part.best) return false;
-        if (brandFilter && part.brandId !== brandFilter) return false;
-        if (retailerFilter) {
+        if (selectedBrands.length > 0 && !selectedBrands.includes(part.brandId)) return false;
+
+        if (selectedRetailers.length > 0) {
           const hasStore = part.offers.some(
-            (o) => o.retailerId === retailerFilter && o.stock === "in_stock",
+            (o) => selectedRetailers.includes(o.retailerId) && o.stock === "in_stock",
           );
           if (!hasStore) return false;
         }
-        if (
-          maxP !== null &&
-          Number.isFinite(maxP) &&
-          (part.best?.priceInr ?? Number.POSITIVE_INFINITY) > maxP
-        ) {
-          return false;
+
+        const price =
+          selectedRetailers.length > 0
+            ? part.offers
+                .filter((o) => selectedRetailers.includes(o.retailerId) && o.stock === "in_stock")
+                .sort((a, b) => a.priceInr - b.priceInr)[0]?.priceInr
+            : part.best?.priceInr;
+
+        if (isPriceSliderFiltered && priceRange) {
+          if (price === undefined || price < priceRange[0] || price > priceRange[1]) {
+            return false;
+          }
         }
+
+        if (maxPInput !== null && Number.isFinite(maxPInput)) {
+          if ((price ?? Number.POSITIVE_INFINITY) > maxPInput) return false;
+        }
+
+        if (minStars > 0 && rating.stars < minStars) return false;
+
         if (q && !`${part.brand} ${part.name} ${part.series ?? ""}`.toLowerCase().includes(q)) {
           return false;
         }
+
         if (facetConfig && facetValue) {
           if (!facetConfig.extract(part).includes(facetValue)) return false;
         }
+
+        for (const grp of filterSchema.checkboxGroups) {
+          const chosen = checkboxFilters[grp.id];
+          if (chosen && chosen.length > 0) {
+            const vals = grp.extract(part);
+            if (!vals.some((v) => chosen.includes(v))) return false;
+          }
+        }
+
+        for (const def of filterSchema.rangeSliders) {
+          const activeRange = rangeFilters[def.id];
+          const bounds = sliderBounds[def.id];
+          if (activeRange && bounds && (activeRange[0] > bounds[0] || activeRange[1] < bounds[1])) {
+            const val = def.extract(part);
+            if (val === null || val < activeRange[0] || val > activeRange[1]) return false;
+          }
+        }
+
         for (const c of constraints) {
           if (!partMatchesConstraint(part, c)) return false;
         }
@@ -361,14 +505,33 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
         const bRank = b.verdict === "incompatible" ? 1 : 0;
         if (aRank !== bRank) return aRank - bRank;
 
-        const ap = retailerFilter
-          ? a.part.offers.find((o) => o.retailerId === retailerFilter && o.stock === "in_stock")
-              ?.priceInr
-          : a.part.best?.priceInr;
-        const bp = retailerFilter
-          ? b.part.offers.find((o) => o.retailerId === retailerFilter && o.stock === "in_stock")
-              ?.priceInr
-          : b.part.best?.priceInr;
+        const getPrice = (p: CatalogSnapshotPart) =>
+          selectedRetailers.length > 0
+            ? p.offers
+                .filter((o) => selectedRetailers.includes(o.retailerId) && o.stock === "in_stock")
+                .sort((x, y) => x.priceInr - y.priceInr)[0]?.priceInr
+            : p.best?.priceInr;
+
+        const ap = getPrice(a.part);
+        const bp = getPrice(b.part);
+
+        if (sortBy === "rating_desc") {
+          if (a.rating.score !== b.rating.score) return b.rating.score - a.rating.score;
+          const apVal = ap ?? Number.POSITIVE_INFINITY;
+          const bpVal = bp ?? Number.POSITIVE_INFINITY;
+          if (apVal !== bpVal) return apVal - bpVal;
+          return a.part.name.localeCompare(b.part.name);
+        }
+
+        if (sortBy === "fwl_asc") {
+          const af = computeFirstWordLatencyNs(a.part) ?? Number.POSITIVE_INFINITY;
+          const bf = computeFirstWordLatencyNs(b.part) ?? Number.POSITIVE_INFINITY;
+          if (af !== bf) return af - bf;
+          const apVal = ap ?? Number.POSITIVE_INFINITY;
+          const bpVal = bp ?? Number.POSITIVE_INFINITY;
+          if (apVal !== bpVal) return apVal - bpVal;
+          return a.part.name.localeCompare(b.part.name);
+        }
 
         if (sortBy === "popularity") {
           const aInStock = a.part.offers.filter((o) => o.stock === "in_stock").length;
@@ -399,12 +562,19 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     evaluatedCandidates,
     compatOnly,
     inStockOnly,
-    brandFilter,
-    retailerFilter,
-    maxPrice,
+    selectedBrands,
+    selectedRetailers,
+    priceRange,
+    priceBounds,
+    maxPriceInput,
+    minStars,
     searchQuery,
     facetConfig,
     facetValue,
+    filterSchema,
+    checkboxFilters,
+    rangeFilters,
+    sliderBounds,
     constraints,
     sortBy,
   ]);
@@ -424,9 +594,52 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     [evaluatedCandidates],
   );
 
-  const hasActiveFilters = Boolean(
-    searchQuery || brandFilter || retailerFilter || maxPrice || facetValue || inStockOnly,
-  );
+  const activeFilterCount = useMemo(() => {
+    let n = 0;
+    if (searchQuery) n += 1;
+    if (selectedBrands.length > 0) n += 1;
+    if (selectedRetailers.length > 0) n += 1;
+    if (maxPriceInput) n += 1;
+    if (priceRange && (priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1])) n += 1;
+    if (minStars > 0) n += 1;
+    if (facetValue) n += 1;
+    if (inStockOnly) n += 1;
+    for (const v of Object.values(checkboxFilters)) {
+      if (v.length > 0) n += 1;
+    }
+    for (const [k, rng] of Object.entries(rangeFilters)) {
+      const b = sliderBounds[k];
+      if (b && (rng[0] > b[0] || rng[1] < b[1])) n += 1;
+    }
+    return n;
+  }, [
+    searchQuery,
+    selectedBrands,
+    selectedRetailers,
+    maxPriceInput,
+    priceRange,
+    priceBounds,
+    minStars,
+    facetValue,
+    inStockOnly,
+    checkboxFilters,
+    rangeFilters,
+    sliderBounds,
+  ]);
+
+  const toggleMulti = (setter: React.Dispatch<React.SetStateAction<string[]>>, val: string) => {
+    setter((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
+    setCurrentPage(1);
+  };
+
+  const toggleGroupCheckbox = (groupId: string, val: string) => {
+    setCheckboxFilters((prev) => {
+      const curr = prev[groupId] ?? [];
+      const next = curr.includes(val) ? curr.filter((x) => x !== val) : [...curr, val];
+      return { ...prev, [groupId]: next };
+    });
+    setCurrentPage(1);
+  };
 
   const goToPage = (nextPage: number) => {
     const clamped = Math.max(1, Math.min(totalPages, nextPage));
@@ -436,10 +649,14 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
 
   const resetFilters = () => {
     setSearchQuery("");
-    setBrandFilter("");
-    setRetailerFilter("");
-    setMaxPrice("");
+    setSelectedBrands([]);
+    setSelectedRetailers([]);
+    setPriceRange(null);
+    setMaxPriceInput("");
+    setMinStars(0);
     setFacetValue("");
+    setCheckboxFilters({});
+    setRangeFilters({});
     setInStockOnly(false);
     setCurrentPage(1);
   };
@@ -453,6 +670,10 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     setConstraints((prev) => prev.filter((_, i) => i !== idx));
     setCurrentPage(1);
   };
+
+  const isMemory = category === "memory";
+  const displayedBrands = showAllBrands ? brandsInCat : brandsInCat.slice(0, 7);
+  const displayedRetailers = showAllRetailers ? retailersInCat : retailersInCat.slice(0, 6);
 
   return (
     <div className="space-y-5">
@@ -493,6 +714,8 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
               <Link
                 key={cat}
                 href={`/parts/${cat}${isPickMode ? "?pick=1" : ""}`}
+                onMouseEnter={() => prefetchCategoryCatalog(cat)}
+                onFocus={() => prefetchCategoryCatalog(cat)}
                 className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
                     ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
@@ -506,8 +729,9 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
         </nav>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start">
-        <aside data-layout-check aria-label="Part filters" className="space-y-4 lg:sticky lg:top-5">
+      <div className="grid gap-5 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
+        <aside data-layout-check aria-label="Part filters" className="space-y-4">
+          {/* PCPartPicker-style Part List Card */}
           <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
@@ -578,16 +802,22 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
             </div>
           </div>
 
-          <div className="space-y-3.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+          {/* Rich PCPartPicker-style Filters Card */}
+          <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+            <div className="flex items-center justify-between px-4 py-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
                 <SlidersHorizontal
                   className="h-3.5 w-3.5 text-[var(--accent)]"
                   aria-hidden="true"
                 />
                 <span>Filters</span>
+                {activeFilterCount > 0 ? (
+                  <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.2 font-mono-spec text-[10px] text-[var(--accent)]">
+                    {activeFilterCount}
+                  </span>
+                ) : null}
               </span>
-              {hasActiveFilters ? (
+              {activeFilterCount > 0 ? (
                 <button
                   type="button"
                   onClick={resetFilters}
@@ -600,101 +830,293 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
               ) : null}
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--text)]">
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(e) => {
-                  setInStockOnly(e.target.checked);
+            {/* Price Range Slider + Max Price Input + In Stock */}
+            <div className="space-y-3 p-4">
+              <DualRangeSlider
+                label="Price Range (INR)"
+                min={priceBounds[0]}
+                max={priceBounds[1]}
+                step={500}
+                value={effectivePriceRange}
+                onChange={(next) => {
+                  setPriceRange(next);
                   setCurrentPage(1);
                 }}
-                data-testid="in-stock-toggle"
-                className="h-4 w-4 accent-[var(--accent)]"
+                formatValue={(v) => formatINR(v)}
+                testIdPrefix="picker-price-slider"
               />
-              <span>In stock only</span>
-            </label>
 
-            <label className="block space-y-1">
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--muted)]">
-                <Store className="h-3 w-3" aria-hidden="true" />
-                <span>Retailer</span>
-              </span>
-              <select
-                value={retailerFilter}
-                onChange={(e) => {
-                  setRetailerFilter(e.target.value);
-                  setCurrentPage(1);
-                }}
-                data-testid="picker-retailer-filter"
-                className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
-              >
-                <option value="">All Indian retailers ({retailersInCat.length})</option>
-                {retailersInCat.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.name} ({r.count})
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="block space-y-1">
-              <span className="text-xs font-medium text-[var(--muted)]">Brand</span>
-              <select
-                value={brandFilter}
-                onChange={(e) => {
-                  setBrandFilter(e.target.value);
-                  setCurrentPage(1);
-                }}
-                data-testid="picker-brand-filter"
-                className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
-              >
-                <option value="">All brands ({brandsInCat.length})</option>
-                {brandsInCat.map(([id, name]) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {facetConfig ? (
               <label className="block space-y-1">
-                <span className="text-xs font-medium text-[var(--muted)]">{facetConfig.label}</span>
-                <select
-                  value={facetValue}
+                <span className="text-[11px] font-medium text-[var(--muted)]">
+                  Exact Max Price (INR)
+                </span>
+                <input
+                  type="number"
+                  min={0}
+                  step={1000}
+                  value={maxPriceInput}
                   onChange={(e) => {
-                    setFacetValue(e.target.value);
+                    setMaxPriceInput(e.target.value);
                     setCurrentPage(1);
                   }}
-                  data-testid="picker-category-facet"
-                  className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
-                >
-                  <option value="">Any</option>
-                  {facetConfig.options.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+                  placeholder="e.g. 50000"
+                  data-testid="picker-max-price"
+                  className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs tabular-nums text-[var(--text)] placeholder:text-[var(--muted)]"
+                />
               </label>
+
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--text)]">
+                <input
+                  type="checkbox"
+                  checked={inStockOnly}
+                  onChange={(e) => {
+                    setInStockOnly(e.target.checked);
+                    setCurrentPage(1);
+                  }}
+                  data-testid="in-stock-toggle"
+                  className="h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>In stock only</span>
+              </label>
+            </div>
+
+            {/* Star Rating Filter */}
+            <details open className="group p-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                <span>Rating</span>
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-2.5 space-y-1.5 text-xs">
+                {[
+                  { min: 0, label: "All ratings", count: categoryParts.length },
+                  { min: 5, label: "5 stars", count: ratingCounts[5] },
+                  { min: 4, label: "4+ stars", count: ratingCounts[4] },
+                  { min: 3, label: "3+ stars", count: ratingCounts[3] },
+                ].map((opt) => (
+                  <label
+                    key={opt.min}
+                    className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="picker-rating-filter"
+                        checked={minStars === opt.min}
+                        onChange={() => {
+                          setMinStars(opt.min);
+                          setCurrentPage(1);
+                        }}
+                        data-testid={`picker-rating-${opt.min}`}
+                        className="h-3.5 w-3.5 accent-[var(--accent)]"
+                      />
+                      {opt.min === 0 ? (
+                        <span>All</span>
+                      ) : (
+                        <span className="inline-flex items-center gap-0.5 text-[var(--status-warn)]">
+                          {[1, 2, 3, 4, 5].map((i) => (
+                            <Star
+                              key={i}
+                              className={`h-3 w-3 ${
+                                i <= opt.min ? "fill-current" : "text-[var(--border-strong)]"
+                              }`}
+                              aria-hidden="true"
+                            />
+                          ))}
+                          {opt.min < 5 ? (
+                            <span className="ml-0.5 text-[11px] text-[var(--muted)]">&amp; up</span>
+                          ) : null}
+                        </span>
+                      )}
+                    </span>
+                    <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                      {opt.count}
+                    </span>
+                  </label>
+                ))}
+                <p className="pt-1 text-[10px] leading-snug text-[var(--muted)]">
+                  Score reflects spec verification + multi-store Indian availability.
+                </p>
+              </div>
+            </details>
+
+            {/* Quick Facet (kept for keyboard & E2E compatibility) */}
+            {facetConfig ? (
+              <div className="p-4">
+                <label className="block space-y-1.5">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                    Quick {facetConfig.label}
+                  </span>
+                  <select
+                    value={facetValue}
+                    onChange={(e) => {
+                      setFacetValue(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    data-testid="picker-category-facet"
+                    className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+                  >
+                    <option value="">Any</option>
+                    {facetConfig.options.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
             ) : null}
 
-            <label className="block space-y-1">
-              <span className="text-xs font-medium text-[var(--muted)]">Max Price (INR)</span>
-              <input
-                type="number"
-                min={0}
-                step={1000}
-                value={maxPrice}
-                onChange={(e) => {
-                  setMaxPrice(e.target.value);
-                  setCurrentPage(1);
-                }}
-                placeholder="e.g. 50000"
-                data-testid="picker-max-price"
-                className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs tabular-nums text-[var(--text)] placeholder:text-[var(--muted)]"
-              />
-            </label>
+            {/* Dynamic Category Range Sliders (Speed, FWL, CAS Latency, Core Count, Wattage, etc.) */}
+            {filterSchema.rangeSliders.map((def) => {
+              const bounds = sliderBounds[def.id];
+              if (!bounds) return null;
+              const currentVal = rangeFilters[def.id] ?? bounds;
+              return (
+                <div key={def.id} className="p-4">
+                  <DualRangeSlider
+                    label={def.label}
+                    min={bounds[0]}
+                    max={bounds[1]}
+                    step={def.step}
+                    value={currentVal}
+                    onChange={(next) => {
+                      setRangeFilters((prev) => ({ ...prev, [def.id]: next }));
+                      setCurrentPage(1);
+                    }}
+                    formatValue={def.format}
+                    testIdPrefix={`slider-${def.id}`}
+                  />
+                </div>
+              );
+            })}
+
+            {/* Dynamic Category Multi-Select Checkbox Groups (Type, Modules, Form Factor, Socket, etc.) */}
+            {filterSchema.checkboxGroups.map((grp) => {
+              const opts = checkboxOptions[grp.id] ?? [];
+              if (opts.length === 0) return null;
+              const activeVals = checkboxFilters[grp.id] ?? [];
+              return (
+                <details key={grp.id} open className="group p-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                    <span>
+                      {grp.label}
+                      {activeVals.length > 0 ? ` (${activeVals.length})` : ""}
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="mt-2.5 max-h-44 space-y-1.5 overflow-y-auto pr-1 text-xs">
+                    {opts.map((opt) => (
+                      <label
+                        key={opt.value}
+                        className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                      >
+                        <span className="inline-flex min-w-0 items-center gap-2">
+                          <input
+                            type="checkbox"
+                            checked={activeVals.includes(opt.value)}
+                            onChange={() => toggleGroupCheckbox(grp.id, opt.value)}
+                            data-testid={`filter-${grp.id}-${opt.value}`}
+                            className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
+                          />
+                          <span className="truncate">{opt.value}</span>
+                        </span>
+                        <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                          {opt.count}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+
+            {/* Manufacturer (Brand) Multi-Select */}
+            <details open className="group p-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                <span>
+                  Manufacturer
+                  {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ""}
+                </span>
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-2.5 space-y-1.5 text-xs">
+                {displayedBrands.map((b) => (
+                  <label
+                    key={b.id}
+                    className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                  >
+                    <span className="inline-flex min-w-0 items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={selectedBrands.includes(b.id)}
+                        onChange={() => toggleMulti(setSelectedBrands, b.id)}
+                        data-testid={`brand-checkbox-${b.id}`}
+                        className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
+                      />
+                      <span className="truncate">{b.name}</span>
+                    </span>
+                    <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                      {b.count}
+                    </span>
+                  </label>
+                ))}
+                {brandsInCat.length > 7 ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllBrands((v) => !v)}
+                    className="pt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                  >
+                    {showAllBrands ? "Show fewer" : `Show all ${brandsInCat.length} manufacturers`}
+                  </button>
+                ) : null}
+              </div>
+            </details>
+
+            {/* Indian Retailers Multi-Select */}
+            <details open className="group p-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                <span className="inline-flex items-center gap-1">
+                  <Store className="h-3 w-3" aria-hidden="true" />
+                  <span>
+                    Merchants
+                    {selectedRetailers.length > 0 ? ` (${selectedRetailers.length})` : ""}
+                  </span>
+                </span>
+                <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-2.5 space-y-1.5 text-xs">
+                {displayedRetailers.map((r) => (
+                  <label
+                    key={r.id}
+                    className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                  >
+                    <span className="inline-flex min-w-0 items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={selectedRetailers.includes(r.id)}
+                        onChange={() => toggleMulti(setSelectedRetailers, r.id)}
+                        data-testid={`retailer-checkbox-${r.id}`}
+                        className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
+                      />
+                      <RetailerLogo retailerId={r.id} name={r.name} size={14} />
+                      <span className="truncate">{r.name}</span>
+                    </span>
+                    <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                      {r.count}
+                    </span>
+                  </label>
+                ))}
+                {retailersInCat.length > 6 ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllRetailers((v) => !v)}
+                    className="pt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                  >
+                    {showAllRetailers ? "Show fewer" : `Show all ${retailersInCat.length} stores`}
+                  </button>
+                ) : null}
+              </div>
+            </details>
           </div>
         </aside>
 
@@ -757,8 +1179,10 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                 >
                   <option value="relevance">Relevance</option>
                   <option value="popularity">Popularity</option>
+                  <option value="rating_desc">Rating: High to Low</option>
                   <option value="price_asc">Price: Low to High</option>
                   <option value="price_desc">Price: High to Low</option>
+                  {isMemory ? <option value="fwl_asc">First Word Latency: Fastest</option> : null}
                 </select>
               </label>
             </div>
@@ -791,13 +1215,27 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
             aria-label={`${CATEGORY_LABELS[category]} list`}
             className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
           >
-            <div className="hidden grid-cols-[minmax(0,1.65fr)_150px_104px_142px_84px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
-              <span>Product</span>
-              <span>Key Specs</span>
-              <span className="text-right">Price</span>
-              <span>Retailer</span>
-              <span className="text-right">Action</span>
-            </div>
+            {isMemory ? (
+              <div className="hidden grid-cols-[minmax(0,1.65fr)_92px_76px_66px_54px_86px_126px_74px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)] xl:grid">
+                <span>Product</span>
+                <span>Speed</span>
+                <span>Modules</span>
+                <span title="First Word Latency = (CAS Latency × 2000) / Speed">FWL</span>
+                <span>CAS</span>
+                <span>Rating</span>
+                <span className="text-right">Price / Store</span>
+                <span className="text-right">Action</span>
+              </div>
+            ) : (
+              <div className="hidden grid-cols-[minmax(0,1.55fr)_140px_92px_94px_126px_76px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
+                <span>Product</span>
+                <span>Key Specs</span>
+                <span>Rating</span>
+                <span className="text-right">Price</span>
+                <span>Retailer</span>
+                <span className="text-right">Action</span>
+              </div>
+            )}
 
             {loading ? (
               <div className="px-4 py-12 text-center text-sm text-[var(--muted)]">
@@ -810,7 +1248,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                   Try clearing a filter, or unchecking{" "}
                   {inStockOnly ? "In stock only" : "Compatible only"}.
                 </p>
-                {hasActiveFilters ? (
+                {activeFilterCount > 0 ? (
                   <button
                     type="button"
                     onClick={resetFilters}
@@ -824,13 +1262,17 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
             ) : (
               <>
                 <div className="divide-y divide-[var(--border)]">
-                  {pagedRows.map(({ part, verdict, issues }) => {
+                  {pagedRows.map(({ part, verdict, issues, rating }) => {
                     const firstError = issues.find((i) => i.severity === "error");
-                    const activeOffer = retailerFilter
-                      ? (part.offers.find(
-                          (o) => o.retailerId === retailerFilter && o.stock === "in_stock",
-                        ) ?? part.best)
-                      : part.best;
+                    const activeOffer =
+                      selectedRetailers.length > 0
+                        ? (part.offers
+                            .filter(
+                              (o) =>
+                                selectedRetailers.includes(o.retailerId) && o.stock === "in_stock",
+                            )
+                            .sort((a, b) => a.priceInr - b.priceInr)[0] ?? part.best)
+                        : part.best;
                     const storeName = activeOffer
                       ? (activeCatalog?.retailers[activeOffer.retailerId]?.name ??
                         activeOffer.retailerId)
@@ -839,12 +1281,177 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                     const pricePerGb = formatPricePerGb(part, activeOffer?.priceInr);
                     const inStockStores = part.offers.filter((o) => o.stock === "in_stock").length;
 
+                    if (isMemory && part.category === "memory") {
+                      const speedText =
+                        part.specs.type && part.specs.speed_mt_s
+                          ? `${part.specs.type}-${part.specs.speed_mt_s}`
+                          : (part.specs.type ?? "—");
+                      const modText =
+                        part.specs.modules && part.specs.module_gb
+                          ? `${part.specs.modules} × ${part.specs.module_gb}GB`
+                          : "—";
+                      const fwlNs = computeFirstWordLatencyNs(part);
+                      const fwlText = formatFirstWordLatency(part);
+                      const clText = part.specs.cas_latency ? `CL${part.specs.cas_latency}` : "—";
+
+                      return (
+                        <div
+                          key={part.id}
+                          data-testid={`picker-row-${part.id}`}
+                          data-verdict={verdict}
+                          className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] xl:grid-cols-[minmax(0,1.65fr)_92px_76px_66px_54px_86px_126px_74px] xl:gap-2.5 ${
+                            isIncompatible ? "opacity-60" : ""
+                          }`}
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <ProductThumb
+                              partId={part.id}
+                              name={part.name}
+                              category={part.category}
+                              imageUrl={part.imageUrl}
+                              size="md"
+                            />
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <Link
+                                  href={`/parts/${category}/${part.id}`}
+                                  className="text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
+                                >
+                                  {part.name}
+                                </Link>
+                                {isIncompatible ? (
+                                  <span className="rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] font-semibold text-[var(--status-err)]">
+                                    Incompatible
+                                  </span>
+                                ) : null}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-2 font-mono-spec text-[10px] text-[var(--muted)]">
+                                <span className="xl:hidden">
+                                  {speedText} · {modText} · FWL {fwlText} · {clText}
+                                </span>
+                                {verdict === "unverified" ||
+                                part.specConfidence === "unverified" ? (
+                                  <span>Unverified</span>
+                                ) : null}
+                                {pricePerGb ? (
+                                  <span className="text-[var(--text-secondary)]">{pricePerGb}</span>
+                                ) : null}
+                                {inStockStores > 1 ? (
+                                  <span className="text-[var(--status-ok)]">
+                                    {inStockStores} stores
+                                  </span>
+                                ) : null}
+                              </div>
+                              {isIncompatible && firstError ? (
+                                <p
+                                  data-testid={`incompat-reason-${part.id}`}
+                                  className="text-xs text-[var(--status-err)]"
+                                >
+                                  {firstError.detail}
+                                </p>
+                              ) : null}
+                            </div>
+                          </div>
+
+                          {/* Mobile price */}
+                          <div className="text-right xl:hidden">
+                            {activeOffer ? (
+                              <div
+                                data-price
+                                className="tabular-nums text-sm font-semibold text-[var(--text)]"
+                              >
+                                {formatINR(activeOffer.priceInr)}
+                              </div>
+                            ) : (
+                              <div className="font-mono-spec text-xs text-[var(--muted)]">—</div>
+                            )}
+                            <div className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-[var(--muted)]">
+                              {activeOffer ? (
+                                <RetailerLogo
+                                  retailerId={activeOffer.retailerId}
+                                  name={storeName}
+                                  size={13}
+                                />
+                              ) : null}
+                              <span>{storeName}</span>
+                            </div>
+                          </div>
+
+                          {/* Desktop dedicated RAM columns */}
+                          <div className="hidden font-mono-spec text-xs text-[var(--text-secondary)] xl:block">
+                            {speedText}
+                          </div>
+                          <div className="hidden font-mono-spec text-xs text-[var(--muted)] xl:block">
+                            {modText}
+                          </div>
+                          <div
+                            data-testid={`fwl-${part.id}`}
+                            className={`hidden font-mono-spec text-xs tabular-nums xl:block ${
+                              fwlNs !== null && fwlNs <= 10.5
+                                ? "font-semibold text-[var(--status-ok)]"
+                                : "text-[var(--text)]"
+                            }`}
+                          >
+                            {fwlText}
+                          </div>
+                          <div
+                            data-testid={`cl-${part.id}`}
+                            className="hidden font-mono-spec text-xs tabular-nums text-[var(--text-secondary)] xl:block"
+                          >
+                            {clText}
+                          </div>
+                          <div className="hidden xl:block">
+                            <StarRow
+                              stars={rating.stars}
+                              score={rating.score}
+                              title={rating.label}
+                            />
+                          </div>
+                          <div className="hidden min-w-0 text-right xl:block">
+                            {activeOffer ? (
+                              <div
+                                data-price
+                                className="tabular-nums text-sm font-semibold text-[var(--text)]"
+                              >
+                                {formatINR(activeOffer.priceInr)}
+                              </div>
+                            ) : (
+                              <div className="font-mono-spec text-xs text-[var(--muted)]">—</div>
+                            )}
+                            <div className="mt-0.5 inline-flex max-w-full items-center justify-end gap-1 text-[11px] text-[var(--muted)]">
+                              {activeOffer ? (
+                                <RetailerLogo
+                                  retailerId={activeOffer.retailerId}
+                                  name={storeName}
+                                  size={13}
+                                />
+                              ) : null}
+                              <span className="truncate">{storeName}</span>
+                            </div>
+                          </div>
+
+                          <div className="col-span-2 flex justify-end xl:col-span-1">
+                            <button
+                              type="button"
+                              onClick={() => handleSelect(part.id)}
+                              data-testid={`select-part-${part.id}`}
+                              className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+                            >
+                              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Add</span>
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    }
+
+                    // All other categories
                     return (
                       <div
                         key={part.id}
                         data-testid={`picker-row-${part.id}`}
                         data-verdict={verdict}
-                        className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.65fr)_150px_104px_142px_84px] md:gap-3 ${
+                        className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.55fr)_140px_92px_94px_126px_76px] md:gap-2.5 ${
                           isIncompatible ? "opacity-60" : ""
                         }`}
                       >
@@ -871,7 +1478,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                               ) : null}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-1.5 font-mono-spec text-[11px] text-[var(--muted)]">
+                            <div className="flex flex-wrap items-center gap-2 font-mono-spec text-[11px] text-[var(--muted)]">
                               <span className="md:hidden">{formatKeySpec(part)}</span>
                               {verdict === "unverified" || part.specConfidence === "unverified" ? (
                                 <span className="text-[10px] text-[var(--muted)]">Unverified</span>
@@ -888,7 +1495,13 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                               ) : null}
                             </div>
 
-                            <div className="flex items-center gap-1.5 text-xs text-[var(--muted)] md:hidden">
+                            <div className="flex items-center gap-2 text-xs text-[var(--muted)] md:hidden">
+                              <StarRow
+                                stars={rating.stars}
+                                score={rating.score}
+                                title={rating.label}
+                              />
+                              <span>·</span>
                               {activeOffer ? (
                                 <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">
                                   <RetailerLogo
@@ -917,12 +1530,12 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                         {activeOffer ? (
                           <div
                             data-price
-                            className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-3"
+                            className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-4"
                           >
                             {formatINR(activeOffer.priceInr)}
                           </div>
                         ) : (
-                          <div className="text-right font-mono-spec text-xs text-[var(--muted)] md:order-3">
+                          <div className="text-right font-mono-spec text-xs text-[var(--muted)] md:order-4">
                             —
                           </div>
                         )}
@@ -931,13 +1544,17 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                           {formatKeySpec(part)}
                         </div>
 
-                        <div className="hidden min-w-0 text-xs md:order-4 md:block">
+                        <div className="hidden md:order-3 md:block">
+                          <StarRow stars={rating.stars} score={rating.score} title={rating.label} />
+                        </div>
+
+                        <div className="hidden min-w-0 text-xs md:order-5 md:block">
                           {activeOffer ? (
                             <span className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)]">
                               <RetailerLogo
                                 retailerId={activeOffer.retailerId}
                                 name={storeName}
-                                size={18}
+                                size={16}
                               />
                               <span className="truncate">{storeName}</span>
                             </span>
@@ -948,12 +1565,12 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                           )}
                         </div>
 
-                        <div className="col-span-2 flex justify-end md:col-span-1 md:order-5">
+                        <div className="col-span-2 flex justify-end md:col-span-1 md:order-6">
                           <button
                             type="button"
                             onClick={() => handleSelect(part.id)}
                             data-testid={`select-part-${part.id}`}
-                            className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+                            className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Add</span>

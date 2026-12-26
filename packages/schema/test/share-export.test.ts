@@ -9,6 +9,9 @@ import {
   canonicalizeBuild,
   collectBuildPartIds,
   computeBuildSlug,
+  exportBuildBBCode,
+  exportBuildCsv,
+  exportBuildHtmlTable,
   exportBuildPlainText,
   exportBuildRedditMarkdown,
   SHARE_SLUG_LENGTH,
@@ -234,6 +237,26 @@ describe("@rig/schema Reddit Markdown & plain-text export goldens", () => {
     expect(txt).toContain("UPS: 1500VA / 900W (450 W AC)");
     expect(txt).toContain("Compatibility Notes:");
     expect(txt).toContain("- [WARNING · P04] PSU headroom below 25%");
+  });
+
+  it("exports BBCode, HTML table, and CSV markup cleanly", () => {
+    const bb = exportBuildBBCode({
+      ...sample,
+      compatibilityNotes: ["[NOTE · M04] Enable EXPO in BIOS"],
+    });
+    expect(bb).toContain("[table]");
+    expect(bb).toContain("[b]1440p Indian Gaming Rig[/b]");
+    expect(bb).toContain("[*] [NOTE · M04] Enable EXPO in BIOS");
+
+    const html = exportBuildHtmlTable(sample);
+    expect(html).toContain("<table>");
+    expect(html).toContain("AMD Ryzen 5 7600");
+    expect(html).toContain("₹80,496");
+
+    const csv = exportBuildCsv(sample);
+    expect(csv).toContain("Component,Selection,Qty,Store,Price (INR),Store URL");
+    expect(csv).toContain("CPU,AMD Ryzen 5 7600,1,PrimeABGB,18299,");
+    expect(csv).toContain("Total,,,,80496,https://rigcraft.in/b/Ab12Cd34Ef");
   });
 
   it("bundled Inter TTF fonts for Satori PNG cards include U+20B9 Indian Rupee glyph", () => {

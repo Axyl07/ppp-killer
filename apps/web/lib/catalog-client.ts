@@ -4,11 +4,44 @@ import type { PartCategory } from "@rig/schema";
 import { useEffect, useState } from "react";
 import type { CatalogSnapshot } from "./catalog-types";
 
+const SESSION_TTL_MS = 10 * 60 * 1000;
+const SESSION_PREFIX = "rig:catcache:v1:";
+
 let cachedSnapshot: CatalogSnapshot | null = null;
 let inflightPromise: Promise<CatalogSnapshot> | null = null;
 
 const categoryCache = new Map<PartCategory, CatalogSnapshot>();
 const categoryInflight = new Map<PartCategory, Promise<CatalogSnapshot>>();
+let prefetchQueueRunning = false;
+const prefetchQueue: PartCategory[] = [];
+
+function readSessionCategory(category: PartCategory): CatalogSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(`${SESSION_PREFIX}${category}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { savedAt: number; data: CatalogSnapshot };
+    if (Date.now() - parsed.savedAt > SESSION_TTL_MS) {
+      sessionStorage.removeItem(`${SESSION_PREFIX}${category}`);
+      return null;
+    }
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionCategory(category: PartCategory, data: CatalogSnapshot): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(
+      `${SESSION_PREFIX}${category}`,
+      JSON.stringify({ savedAt: Date.now(), data }),
+    );
+  } catch {
+    // Ignore sessionStorage quota limits
+  }
+}
 
 function mergeIntoCachedSnapshot(incoming: CatalogSnapshot): CatalogSnapshot {
   if (!cachedSnapshot) {
@@ -26,6 +59,18 @@ function mergeIntoCachedSnapshot(incoming: CatalogSnapshot): CatalogSnapshot {
     parts: [...byId.values()],
   };
   return cachedSnapshot;
+}
+
+export function getCachedCategorySnapshot(category: PartCategory): CatalogSnapshot | null {
+  const mem = categoryCache.get(category);
+  if (mem) return mem;
+  const fromSession = readSessionCategory(category);
+  if (fromSession) {
+    categoryCache.set(category, fromSession);
+    mergeIntoCachedSnapshot(fromSession);
+    return fromSession;
+  }
+  return null;
 }
 
 export function fetchCatalogSnapshot(extraIds?: readonly string[]): Promise<CatalogSnapshot> {
@@ -62,7 +107,7 @@ export function fetchCatalogSnapshot(extraIds?: readonly string[]): Promise<Cata
 }
 
 export function fetchCategoryCatalogSnapshot(category: PartCategory): Promise<CatalogSnapshot> {
-  const cached = categoryCache.get(category);
+  const cached = getCachedCategorySnapshot(category);
   if (cached) return Promise.resolve(cached);
 
   let inflight = categoryInflight.get(category);
@@ -72,6 +117,8 @@ export function fetchCategoryCatalogSnapshot(category: PartCategory): Promise<Ca
         if (!res.ok) throw new Error(`Category catalog fetch failed (${res.status})`);
         const data = (await res.json()) as CatalogSnapshot;
         categoryCache.set(category, data);
+        writeSessionCategory(category, data);
+        mergeIntoCachedSnapshot(data);
         return data;
       })
       .catch((err) => {
@@ -81,6 +128,63 @@ export function fetchCategoryCatalogSnapshot(category: PartCategory): Promise<Ca
     categoryInflight.set(category, inflight);
   }
   return inflight;
+}
+
+/**
+ * Immediately prefetches a single category catalog into memory + sessionStorage
+ * (ideal for hover/focus on "+ Choose <Category>" links).
+ */
+export function prefetchCategoryCatalog(category: PartCategory): void {
+  if (getCachedCategorySnapshot(category) || categoryInflight.has(category)) return;
+  void fetchCategoryCatalogSnapshot(category).catch(() => {});
+}
+
+function drainPrefetchQueue(): void {
+  if (prefetchQueueRunning || prefetchQueue.length === 0) return;
+  prefetchQueueRunning = true;
+
+  const pump = async () => {
+    while (prefetchQueue.length > 0) {
+      const batch = prefetchQueue.splice(0, 2);
+      await Promise.allSettled(
+        batch.map((cat) =>
+          getCachedCategorySnapshot(cat) ? Promise.resolve() : fetchCategoryCatalogSnapshot(cat),
+        ),
+      );
+    }
+    prefetchQueueRunning = false;
+  };
+
+  if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+    (
+      window as Window & {
+        requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void;
+      }
+    ).requestIdleCallback(
+      () => {
+        void pump();
+      },
+      { timeout: 1500 },
+    );
+  } else {
+    setTimeout(() => {
+      void pump();
+    }, 120);
+  }
+}
+
+/**
+ * Silently prefetches prioritized categories in the background so navigating from /build
+ * to /parts/[category] renders instantaneously with zero loading wait.
+ */
+export function prefetchBuildCategories(categories: readonly PartCategory[]): void {
+  for (const cat of categories) {
+    if (getCachedCategorySnapshot(cat) || categoryInflight.has(cat)) continue;
+    if (!prefetchQueue.includes(cat)) {
+      prefetchQueue.push(cat);
+    }
+  }
+  drainPrefetchQueue();
 }
 
 export function useCatalog(
@@ -137,14 +241,14 @@ export function useCategoryCatalog(category: PartCategory): {
   loading: boolean;
   error: string | null;
 } {
-  const [categoryCatalog, setCategoryCatalog] = useState<CatalogSnapshot | null>(
-    () => categoryCache.get(category) ?? null,
+  const [categoryCatalog, setCategoryCatalog] = useState<CatalogSnapshot | null>(() =>
+    getCachedCategorySnapshot(category),
   );
-  const [loading, setLoading] = useState<boolean>(() => !categoryCache.has(category));
+  const [loading, setLoading] = useState<boolean>(() => !getCachedCategorySnapshot(category));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const existing = categoryCache.get(category);
+    const existing = getCachedCategorySnapshot(category);
     if (existing) {
       setCategoryCatalog(existing);
       setLoading(false);

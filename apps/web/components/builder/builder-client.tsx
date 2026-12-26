@@ -14,6 +14,9 @@ import {
   CORE_CATEGORIES,
   decodeBuildFromUrlParam,
   encodeBuildToUrlParam,
+  exportBuildBBCode,
+  exportBuildCsv,
+  exportBuildHtmlTable,
   exportBuildPlainText,
   exportBuildRedditMarkdown,
   formatINR,
@@ -31,11 +34,13 @@ import {
   ChevronDown,
   CircuitBoard,
   Code2,
+  Copy,
   Cpu,
   Download,
   ExternalLink,
   Fan,
   HardDrive,
+  History,
   Info,
   Link2,
   MemoryStick,
@@ -52,10 +57,11 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BuildMarkupModal } from "@/components/builder/build-markup-modal";
+import { BuildHistoryModal } from "@/components/builder/build-history-modal";
+import { BuildMarkupModal, type MarkupTab } from "@/components/builder/build-markup-modal";
 import { CompatPanel } from "@/components/compat/compat-panel";
 import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
-import { useCatalog } from "@/lib/catalog-client";
+import { prefetchBuildCategories, prefetchCategoryCatalog, useCatalog } from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import { formatKeySpec } from "@/lib/format-spec";
 import {
@@ -100,10 +106,18 @@ export function BuilderClient({
   const router = useRouter();
 
   const build = useBuildStore((s) => s.build);
+  const history = useBuildStore((s) => s.history);
   const hydrated = useBuildStore((s) => s.hydrated);
   const setBuildName = useBuildStore((s) => s.setBuildName);
+  const removeSinglePart = useBuildStore((s) => s.removeSinglePart);
+  const removeMultiPart = useBuildStore((s) => s.removeMultiPart);
+  const setMultiQty = useBuildStore((s) => s.setMultiQty);
+  const replaceBuild = useBuildStore((s) => s.replaceBuild);
+  const clearBuild = useBuildStore((s) => s.clearBuild);
+  const restoreFromHistory = useBuildStore((s) => s.restoreFromHistory);
+  const clearHistory = useBuildStore((s) => s.clearHistory);
 
-  const selectedBuildIds = useMemo(() => {
+  const selectedAndHistoryIds = useMemo(() => {
     const ids: string[] = [];
     const it = build.items;
     if (it.cpu) ids.push(it.cpu);
@@ -116,27 +130,63 @@ export function BuilderClient({
     for (const m of it.memory) ids.push(m.id);
     for (const s of it.storage) ids.push(s.id);
     for (const mon of it.monitor) ids.push(mon.id);
+    for (const h of history) ids.push(h.partId);
     return ids;
-  }, [build.items]);
+  }, [build.items, history]);
 
-  const { catalog } = useCatalog(null, selectedBuildIds);
-  const removeSinglePart = useBuildStore((s) => s.removeSinglePart);
-  const removeMultiPart = useBuildStore((s) => s.removeMultiPart);
-  const setMultiQty = useBuildStore((s) => s.setMultiQty);
-  const replaceBuild = useBuildStore((s) => s.replaceBuild);
-  const clearBuild = useBuildStore((s) => s.clearBuild);
+  const { catalog } = useCatalog(null, selectedAndHistoryIds);
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [sharing, setSharing] = useState(false);
+  const [savedSlug, setSavedSlug] = useState<string | null>(null);
   const [downloadingPng, setDownloadingPng] = useState(false);
   const [markupModalOpen, setMarkupModalOpen] = useState(false);
+  const [markupInitialTab, setMarkupInitialTab] = useState<MarkupTab>("reddit");
+  const [historyModalOpen, setHistoryModalOpen] = useState(false);
   const [optMode, setOptMode] = useState<OptimizerMode>("split");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [origin, setOrigin] = useState("https://rigcraft.in");
   const [pendingImport, setPendingImport] = useState<{
     build: BuildV1;
     droppedCount: number;
   } | null>(null);
   const processedParamRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setOrigin(window.location.origin);
+    }
+  }, []);
+
+  // Reset saved short slug whenever build contents change
+  const buildFingerprint = useMemo(() => JSON.stringify(build), [build]);
+  useEffect(() => {
+    void buildFingerprint;
+    setSavedSlug(null);
+  }, [buildFingerprint]);
+
+  // Background prefetch all unselected categories in priority order so clicking
+  // "+ Choose Cooler / Motherboard / RAM / GPU" opens instantaneously with 0 ms wait!
+  useEffect(() => {
+    if (!hydrated) return;
+    const it = build.items;
+    const priorityOrder: PartCategory[] = [];
+    if (!it.cpu) priorityOrder.push("cpu");
+    if (!it.cpu_cooler) priorityOrder.push("cpu_cooler");
+    if (!it.motherboard) priorityOrder.push("motherboard");
+    if (it.memory.length === 0) priorityOrder.push("memory");
+    if (it.storage.length === 0) priorityOrder.push("storage");
+    if (!it.gpu) priorityOrder.push("gpu");
+    if (!it.case) priorityOrder.push("case");
+    if (!it.psu) priorityOrder.push("psu");
+    if (!it.ups) priorityOrder.push("ups");
+    if (it.monitor.length === 0) priorityOrder.push("monitor");
+
+    prefetchBuildCategories(priorityOrder);
+    for (const cat of priorityOrder.slice(0, 4)) {
+      router.prefetch(`/parts/${cat}?pick=1`);
+    }
+  }, [hydrated, build.items, router]);
 
   const { catalogById, idToShortId, shortIdToPart, upsCatalog } = useMemo(() => {
     const byId = new Map<string, CatalogSnapshotPart>();
@@ -276,6 +326,12 @@ export function BuilderClient({
     return encodeBuildToUrlParam(build, idToShortId);
   }, [build, hasParts, idToShortId]);
 
+  const permalinkUrl = useMemo(() => {
+    if (savedSlug) return `${origin}/b/${savedSlug}`;
+    if (encodedParam) return `${origin}/build?l=${encodedParam}`;
+    return `${origin}/build`;
+  }, [origin, savedSlug, encodedParam]);
+
   const recommendedUpsText = useMemo(() => {
     const ups = evaluation.ups;
     if (!ups || evaluation.power.dcPeakW === 0) return "—";
@@ -306,7 +362,7 @@ export function BuilderClient({
     return "Compatible (0 errors)";
   }, [evaluation]);
 
-  const { redditMarkdown, plainText } = useMemo(() => {
+  const markupExports = useMemo<Record<MarkupTab, string>>(() => {
     const rows: BuildExportRow[] = [];
     const pushSingle = (category: PartCategory, id: string | undefined) => {
       if (!id) return;
@@ -374,8 +430,6 @@ export function BuilderClient({
       });
     }
 
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://rigcraft.in";
-    const shareUrl = encodedParam ? `${origin}/build?l=${encodedParam}` : `${origin}/build`;
     const compatibilityNotes = evaluation.issues.map(
       (issue) =>
         `[${issue.severity.toUpperCase()} · ${issue.ruleId}] ${issue.title}: ${issue.detail}`,
@@ -390,12 +444,15 @@ export function BuilderClient({
       upsSummary: recommendedUpsText !== "—" ? recommendedUpsText : undefined,
       compatSummary: compatSummaryText,
       compatibilityNotes,
-      shareUrl,
+      shareUrl: permalinkUrl,
     };
 
     return {
-      redditMarkdown: exportBuildRedditMarkdown(exportInput),
-      plainText: exportBuildPlainText(exportInput),
+      reddit: exportBuildRedditMarkdown(exportInput),
+      plain: exportBuildPlainText(exportInput),
+      bbcode: exportBuildBBCode(exportInput),
+      html: exportBuildHtmlTable(exportInput),
+      csv: exportBuildCsv(exportInput),
     };
   }, [
     build,
@@ -406,18 +463,17 @@ export function BuilderClient({
     evaluation,
     recommendedUpsText,
     compatSummaryText,
-    encodedParam,
+    permalinkUrl,
   ]);
 
-  const handleCopyLink = async () => {
-    if (!encodedParam) return;
-    const url = `${window.location.origin}/build?l=${encodedParam}`;
+  const handleCopyPermalink = async () => {
+    if (!hasParts) return;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(permalinkUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
     } catch {
-      setToastMsg(`Build link: ${url}`);
+      setToastMsg(`Build link: ${permalinkUrl}`);
     }
   };
 
@@ -435,10 +491,23 @@ export function BuilderClient({
         return;
       }
       const data = (await res.json()) as { slug: string; url: string };
-      router.push(data.url);
+      setSavedSlug(data.slug);
+      try {
+        await navigator.clipboard.writeText(`${window.location.origin}${data.url}`);
+        setCopiedLink(true);
+        setTimeout(() => setCopiedLink(false), 2000);
+      } catch {
+        // Ignore clipboard denial
+      }
+      setToastMsg(`Saved permanent link: ${window.location.origin}${data.url}`);
     } finally {
       setSharing(false);
     }
+  };
+
+  const openMarkupWithTab = (tab: MarkupTab) => {
+    setMarkupInitialTab(tab);
+    setMarkupModalOpen(true);
   };
 
   const handleDownloadPng = async () => {
@@ -551,6 +620,11 @@ export function BuilderClient({
   }, [evaluation.power]);
   const wattageBarWidth = Math.min(100, rawWattagePct);
 
+  const warmCategory = (cat: PartCategory) => {
+    prefetchCategoryCatalog(cat);
+    router.prefetch(`/parts/${cat}?pick=1`);
+  };
+
   const renderSlotRows = (category: PartCategory) => {
     const SlotIcon = SLOT_ICONS[category];
 
@@ -632,6 +706,8 @@ export function BuilderClient({
             ) : (
               <Link
                 href={`/parts/${category}?pick=1`}
+                onMouseEnter={() => warmCategory(category)}
+                onFocus={() => warmCategory(category)}
                 data-testid={`choose-${category}`}
                 className="no-print inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
               >
@@ -669,6 +745,8 @@ export function BuilderClient({
               <>
                 <Link
                   href={`/parts/${category}?pick=1`}
+                  onMouseEnter={() => warmCategory(category)}
+                  onFocus={() => warmCategory(category)}
                   data-testid={`choose-${category}`}
                   className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
@@ -712,6 +790,8 @@ export function BuilderClient({
           <div className="text-xs md:order-2 md:col-span-2 md:text-sm" data-clip-check>
             <Link
               href={`/parts/${category}?pick=1`}
+              onMouseEnter={() => warmCategory(category)}
+              onFocus={() => warmCategory(category)}
               data-testid={`choose-${category}`}
               className="no-print inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
             >
@@ -840,6 +920,8 @@ export function BuilderClient({
             {idx === entries.length - 1 ? (
               <Link
                 href={`/parts/${category}?pick=1`}
+                onMouseEnter={() => warmCategory(category)}
+                onFocus={() => warmCategory(category)}
                 data-testid={`choose-${category}`}
                 className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
@@ -982,68 +1064,111 @@ export function BuilderClient({
         </div>
       </div>
 
-      {/* PCPartPicker-inspired Unified Toolbar + Attached Compatibility/Wattage Status Strip */}
+      {/* PCPartPicker-inspired Permalink + Multi-Markup + History Toolbar + Attached Compatibility/Wattage Strip */}
       <section
         data-layout-check
         aria-label="Build actions and compatibility status"
         className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
       >
-        <div className="no-print flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border)] px-4 py-2.5">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Row 1: Permalink Box + Markup Formats + History + PNG/PDF */}
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5">
+          {/* Permalink URL Box (PCPartPicker style) */}
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:max-w-md">
+            <div className="flex min-w-0 flex-1 items-center rounded-md border border-[var(--border)] bg-[var(--bg)]">
+              <span className="flex shrink-0 items-center pl-2.5 text-[var(--muted)]">
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <input
+                type="text"
+                readOnly
+                value={permalinkUrl}
+                aria-label="Build permalink URL"
+                data-testid="permalink-input"
+                onFocus={(e) => e.currentTarget.select()}
+                className="font-mono-spec w-full min-w-0 truncate bg-transparent px-2 py-1.5 text-[11px] text-[var(--text-secondary)] focus:text-[var(--text)] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleCopyPermalink}
+                disabled={!hasParts}
+                aria-label="Copy build permalink"
+                data-testid="copy-link-btn"
+                data-encoded-link={encodedParam}
+                title="Copy permalink"
+                className="inline-flex h-7 shrink-0 items-center gap-1 border-l border-[var(--border)] px-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {copiedLink ? (
+                  <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+              {hasParts ? (
+                <a
+                  href={savedSlug ? `/b/${savedSlug}` : `/build?l=${encodedParam}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open build permalink in new tab"
+                  data-testid="open-permalink-btn"
+                  title="Visit permalink"
+                  className="inline-flex h-7 shrink-0 items-center border-l border-[var(--border)] px-2 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
+
             <button
               type="button"
               onClick={handleShareBuild}
               disabled={!hasParts || sharing}
               data-testid="share-build-btn"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+              title="Create short /b/... link"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{sharing ? "Creating Link..." : "Share Build"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              disabled={!encodedParam}
-              data-testid="copy-link-btn"
-              data-encoded-link={encodedParam}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
-                  <span>Copied Link</span>
-                </>
-              ) : (
-                <>
-                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copy Link</span>
-                </>
-              )}
+              <span className="hidden sm:inline">{sharing ? "Saving..." : "Short URL"}</span>
             </button>
           </div>
 
+          {/* Right: Multi-Markup strip + PNG + PDF + History + Clear */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setMarkupModalOpen(true)}
-              disabled={!hasParts}
-              data-testid="open-markup-btn"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reddit Markup</span>
-            </button>
+            <div className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
+              <span className="hidden items-center gap-1 px-2 font-medium text-[var(--muted)] xl:inline-flex">
+                <Code2 className="h-3 w-3" aria-hidden="true" />
+                <span>Markup:</span>
+              </span>
+              {(
+                [
+                  ["reddit", "Reddit"],
+                  ["plain", "Text"],
+                  ["bbcode", "BBCode"],
+                  ["html", "HTML"],
+                  ["csv", "CSV"],
+                ] as const
+              ).map(([tabKey, label]) => (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => openMarkupWithTab(tabKey)}
+                  disabled={!hasParts}
+                  data-testid={tabKey === "reddit" ? "open-markup-btn" : `open-markup-${tabKey}`}
+                  className="rounded px-2 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
 
             <button
               type="button"
               onClick={handleDownloadPng}
               disabled={!hasParts || downloadingPng}
               data-testid="download-png-btn"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{downloadingPng ? "Generating..." : "Download PNG"}</span>
+              <span>{downloadingPng ? "PNG..." : "PNG"}</span>
             </button>
 
             <button
@@ -1051,10 +1176,25 @@ export function BuilderClient({
               onClick={handlePrintPdf}
               disabled={!hasParts}
               data-testid="print-pdf-btn"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Print / PDF</span>
+              <span>PDF</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setHistoryModalOpen(true)}
+              data-testid="open-history-btn"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <History className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>History</span>
+              {history.length > 0 ? (
+                <span className="rounded bg-[var(--accent-soft)] px-1 font-mono-spec text-[10px] font-semibold text-[var(--accent)] tabular-nums">
+                  {history.length}
+                </span>
+              ) : null}
             </button>
 
             {hasParts ? (
@@ -1062,10 +1202,11 @@ export function BuilderClient({
                 type="button"
                 onClick={clearBuild}
                 data-testid="clear-build-btn"
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+                title="Clear all selected parts"
+                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Clear</span>
+                <span className="hidden sm:inline">Clear</span>
               </button>
             ) : null}
           </div>
@@ -1315,12 +1456,24 @@ export function BuilderClient({
 
       <BuildMarkupModal
         open={markupModalOpen}
+        initialTab={markupInitialTab}
         onClose={() => setMarkupModalOpen(false)}
-        redditMarkdown={redditMarkdown}
-        plainText={plainText}
+        exports={markupExports}
         onDownloadPng={handleDownloadPng}
         downloadingPng={downloadingPng}
         onPrintPdf={handlePrintPdf}
+      />
+
+      <BuildHistoryModal
+        open={historyModalOpen}
+        onClose={() => setHistoryModalOpen(false)}
+        history={history}
+        catalogById={catalogById}
+        onRestore={(entryId) => {
+          restoreFromHistory(entryId);
+          setHistoryModalOpen(false);
+        }}
+        onClearHistory={clearHistory}
       />
     </div>
   );

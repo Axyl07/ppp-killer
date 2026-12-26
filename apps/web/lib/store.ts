@@ -7,6 +7,16 @@ import { persist } from "zustand/middleware";
 export type SingleSlot = "cpu" | "cpu_cooler" | "motherboard" | "gpu" | "case" | "psu" | "ups";
 export type MultiSlot = "memory" | "storage" | "monitor";
 
+export interface BuildHistoryEntry {
+  id: string;
+  partId: string;
+  category: PartCategory;
+  removedAt: string;
+  reason: "removed" | "replaced" | "cleared";
+}
+
+const MAX_HISTORY_ENTRIES = 30;
+
 export const SINGLE_SLOTS_SET = new Set<string>([
   "cpu",
   "cpu_cooler",
@@ -37,8 +47,38 @@ export function hasAnySelectedParts(build: BuildV1): boolean {
   );
 }
 
+function prependHistory(
+  current: readonly BuildHistoryEntry[],
+  additions: Array<{ partId: string; category: PartCategory; reason: BuildHistoryEntry["reason"] }>,
+): BuildHistoryEntry[] {
+  if (additions.length === 0) return [...current];
+  const nowIso = new Date().toISOString();
+  const next: BuildHistoryEntry[] = [
+    ...additions.map((a, idx) => ({
+      id: `${Date.now()}-${idx}-${a.partId}`,
+      partId: a.partId,
+      category: a.category,
+      removedAt: nowIso,
+      reason: a.reason,
+    })),
+    ...current,
+  ];
+  // Deduplicate keeping newest entry per (category, partId)
+  const seen = new Set<string>();
+  const deduped: BuildHistoryEntry[] = [];
+  for (const item of next) {
+    const key = `${item.category}:${item.partId}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push(item);
+    if (deduped.length >= MAX_HISTORY_ENTRIES) break;
+  }
+  return deduped;
+}
+
 interface BuildStoreState {
   build: BuildV1;
+  history: BuildHistoryEntry[];
   hydrated: boolean;
   setHydrated: () => void;
   setBuildName: (name: string) => void;
@@ -48,12 +88,15 @@ interface BuildStoreState {
   setMultiQty: (slot: MultiSlot, partId: string, qty: number) => void;
   replaceBuild: (next: BuildV1) => void;
   clearBuild: () => void;
+  restoreFromHistory: (entryId: string) => void;
+  clearHistory: () => void;
 }
 
 export const useBuildStore = create<BuildStoreState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       build: createEmptyBuild(),
+      history: [],
       hydrated: false,
       setHydrated: () => set({ hydrated: true }),
       setBuildName: (name) =>
@@ -70,7 +113,17 @@ export const useBuildStore = create<BuildStoreState>()(
       selectPart: (category, partId) =>
         set((state) => {
           const items = { ...state.build.items };
+          const additions: Array<{
+            partId: string;
+            category: PartCategory;
+            reason: BuildHistoryEntry["reason"];
+          }> = [];
+
           if (isSingleSlot(category)) {
+            const prev = items[category];
+            if (prev && prev !== partId) {
+              additions.push({ partId: prev, category, reason: "replaced" });
+            }
             items[category] = partId;
           } else if (category === "memory") {
             const existing = items.memory.find((m) => m.id === partId);
@@ -81,6 +134,10 @@ export const useBuildStore = create<BuildStoreState>()(
             } else if (items.memory.length < 2) {
               items.memory = [...items.memory, { id: partId, qty: 1 }];
             } else {
+              const evicted = items.memory[1];
+              if (evicted && evicted.id !== partId) {
+                additions.push({ partId: evicted.id, category: "memory", reason: "replaced" });
+              }
               items.memory = [items.memory[0] ?? { id: partId, qty: 1 }, { id: partId, qty: 1 }];
             }
           } else if (category === "storage") {
@@ -108,14 +165,24 @@ export const useBuildStore = create<BuildStoreState>()(
               }
             }
           }
-          return { build: { ...state.build, items } };
+
+          return {
+            build: { ...state.build, items },
+            history: prependHistory(state.history, additions),
+          };
         }),
 
       removeSinglePart: (slot) =>
         set((state) => {
           const items = { ...state.build.items };
+          const prev = items[slot];
           delete items[slot];
-          return { build: { ...state.build, items } };
+          return {
+            build: { ...state.build, items },
+            history: prev
+              ? prependHistory(state.history, [{ partId: prev, category: slot, reason: "removed" }])
+              : state.history,
+          };
         }),
 
       removeMultiPart: (slot, partId) =>
@@ -127,6 +194,7 @@ export const useBuildStore = create<BuildStoreState>()(
               [slot]: state.build.items[slot].filter((entry) => entry.id !== partId),
             },
           },
+          history: prependHistory(state.history, [{ partId, category: slot, reason: "removed" }]),
         })),
 
       setMultiQty: (slot, partId, qty) =>
@@ -140,6 +208,9 @@ export const useBuildStore = create<BuildStoreState>()(
                   [slot]: state.build.items[slot].filter((e) => e.id !== partId),
                 },
               },
+              history: prependHistory(state.history, [
+                { partId, category: slot, reason: "removed" },
+              ]),
             };
           }
           if (slot === "memory") {
@@ -175,20 +246,65 @@ export const useBuildStore = create<BuildStoreState>()(
         }),
 
       replaceBuild: (next) => set({ build: next }),
-      clearBuild: () => set({ build: createEmptyBuild() }),
+
+      clearBuild: () =>
+        set((state) => {
+          const it = state.build.items;
+          const cleared: Array<{
+            partId: string;
+            category: PartCategory;
+            reason: BuildHistoryEntry["reason"];
+          }> = [];
+          if (it.cpu) cleared.push({ partId: it.cpu, category: "cpu", reason: "cleared" });
+          if (it.cpu_cooler)
+            cleared.push({ partId: it.cpu_cooler, category: "cpu_cooler", reason: "cleared" });
+          if (it.motherboard)
+            cleared.push({ partId: it.motherboard, category: "motherboard", reason: "cleared" });
+          for (const m of it.memory)
+            cleared.push({ partId: m.id, category: "memory", reason: "cleared" });
+          for (const s of it.storage)
+            cleared.push({ partId: s.id, category: "storage", reason: "cleared" });
+          if (it.gpu) cleared.push({ partId: it.gpu, category: "gpu", reason: "cleared" });
+          if (it.case) cleared.push({ partId: it.case, category: "case", reason: "cleared" });
+          if (it.psu) cleared.push({ partId: it.psu, category: "psu", reason: "cleared" });
+          if (it.ups) cleared.push({ partId: it.ups, category: "ups", reason: "cleared" });
+          for (const d of it.monitor)
+            cleared.push({ partId: d.id, category: "monitor", reason: "cleared" });
+
+          return {
+            build: createEmptyBuild(),
+            history: prependHistory(state.history, cleared),
+          };
+        }),
+
+      restoreFromHistory: (entryId) => {
+        const state = get();
+        const entry = state.history.find((h) => h.id === entryId);
+        if (!entry) return;
+        state.selectPart(entry.category, entry.partId);
+        set((s) => ({
+          history: s.history.filter((h) => h.id !== entryId),
+        }));
+      },
+
+      clearHistory: () => set({ history: [] }),
     }),
     {
       name: "rig:build:v1",
       version: 1,
-      partialize: (state) => ({ build: state.build }),
+      partialize: (state) => ({ build: state.build, history: state.history }),
       migrate: (persisted: unknown) => {
         if (persisted && typeof persisted === "object" && "build" in persisted) {
-          const parsed = BuildV1Schema.safeParse((persisted as { build: unknown }).build);
+          const obj = persisted as { build: unknown; history?: unknown };
+          const parsed = BuildV1Schema.safeParse(obj.build);
+          const safeHistory = Array.isArray(obj.history)
+            ? (obj.history as BuildHistoryEntry[]).slice(0, MAX_HISTORY_ENTRIES)
+            : [];
           if (parsed.success) {
-            return { build: parsed.data };
+            return { build: parsed.data, history: safeHistory };
           }
         }
-        return { build: createEmptyBuild() };
+        return { build: createEmptyBuild(), history: [] };
       },
       onRehydrateStorage: () => (state) => {
         state?.setHydrated();
