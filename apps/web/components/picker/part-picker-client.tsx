@@ -43,13 +43,14 @@ import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import {
   computeFirstWordLatencyNs,
   computePartRating,
+  computePricePerGbInr,
   formatConstraintChip,
   formatFirstWordLatency,
   formatKeySpec,
   formatPricePerGb,
   partMatchesConstraint,
 } from "@/lib/format-spec";
-import { getCategoryFilterSchema } from "@/lib/picker-filters";
+import { extractStorageInterface, getCategoryFilterSchema } from "@/lib/picker-filters";
 import { hasAnySelectedParts, useBuildStore } from "@/lib/store";
 import { useStickyViewportHeight } from "@/lib/use-sticky-viewport-height";
 
@@ -59,6 +60,7 @@ type PickerSortMode =
   | "rating_desc"
   | "price_asc"
   | "price_desc"
+  | "price_per_gb_asc"
   | "fwl_asc";
 const PAGE_SIZE_OPTIONS = [25, 50, 100] as const;
 type PageSizeOption = (typeof PAGE_SIZE_OPTIONS)[number];
@@ -170,8 +172,14 @@ function getFacetValues(category: PartCategory): {
     case "storage":
       return {
         label: "Interface",
-        options: ["nvme", "sata"],
-        extract: (p) => (p.category === "storage" && p.specs.interface ? [p.specs.interface] : []),
+        options: [
+          "M.2 PCIe 5.0 X4",
+          "M.2 PCIe 4.0 X4",
+          "M.2 PCIe 3.0 X4",
+          "M.2 SATA",
+          "SATA 6.0 Gb/s",
+        ],
+        extract: extractStorageInterface,
       };
     default:
       return null;
@@ -248,6 +256,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const [selectedRetailers, setSelectedRetailers] = useState<string[]>([]);
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [showAllRetailers, setShowAllRetailers] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const [priceRange, setPriceRange] = useState<[number, number] | null>(null);
   const [maxPriceInput, setMaxPriceInput] = useState("");
   const [minStars, setMinStars] = useState<number>(0);
@@ -284,8 +293,15 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     setSearchQuery("");
     setShowAllBrands(false);
     setShowAllRetailers(false);
+    setExpandedGroups({});
     setCurrentPage(1);
-    setSortBy((prev) => (prev === "fwl_asc" && category !== "memory" ? "relevance" : prev));
+    setSortBy((prev) => {
+      if (prev === "fwl_asc" && category !== "memory") return "relevance";
+      if (prev === "price_per_gb_asc" && category !== "memory" && category !== "storage") {
+        return "relevance";
+      }
+      return prev;
+    });
   }, [initialConstraints, category]);
 
   const catalogById = useMemo(() => {
@@ -362,9 +378,19 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           }
         }
       }
-      out[grp.id] = [...counts.entries()]
-        .map(([value, count]) => ({ value, count }))
-        .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+      const entries = [...counts.entries()].map(([value, count]) => ({ value, count }));
+      if (grp.sortOrder && grp.sortOrder.length > 0) {
+        const orderMap = new Map(grp.sortOrder.map((v, idx) => [v, idx]));
+        entries.sort((a, b) => {
+          const ai = orderMap.get(a.value) ?? Number.MAX_SAFE_INTEGER;
+          const bi = orderMap.get(b.value) ?? Number.MAX_SAFE_INTEGER;
+          if (ai !== bi) return ai - bi;
+          return b.count - a.count || a.value.localeCompare(b.value);
+        });
+      } else {
+        entries.sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+      }
+      out[grp.id] = entries;
     }
     return out;
   }, [categoryParts, filterSchema.checkboxGroups]);
@@ -552,6 +578,16 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           const af = computeFirstWordLatencyNs(a.part) ?? Number.POSITIVE_INFINITY;
           const bf = computeFirstWordLatencyNs(b.part) ?? Number.POSITIVE_INFINITY;
           if (af !== bf) return af - bf;
+          const apVal = ap ?? Number.POSITIVE_INFINITY;
+          const bpVal = bp ?? Number.POSITIVE_INFINITY;
+          if (apVal !== bpVal) return apVal - bpVal;
+          return a.part.name.localeCompare(b.part.name);
+        }
+
+        if (sortBy === "price_per_gb_asc") {
+          const ag = computePricePerGbInr(a.part, ap) ?? Number.POSITIVE_INFINITY;
+          const bg = computePricePerGbInr(b.part, bp) ?? Number.POSITIVE_INFINITY;
+          if (ag !== bg) return ag - bg;
           const apVal = ap ?? Number.POSITIVE_INFINITY;
           const bpVal = bp ?? Number.POSITIVE_INFINITY;
           if (apVal !== bpVal) return apVal - bpVal;
@@ -1008,8 +1044,20 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                 const opts = checkboxOptions[grp.id] ?? [];
                 if (opts.length === 0) return null;
                 const activeVals = checkboxFilters[grp.id] ?? [];
+                const isOpen =
+                  expandedGroups[grp.id] ?? (grp.defaultOpen !== false || activeVals.length > 0);
                 return (
-                  <details key={grp.id} open className="group p-4">
+                  <details
+                    key={`${category}-${grp.id}`}
+                    open={isOpen}
+                    onToggle={(e) => {
+                      const nextOpen = (e.currentTarget as HTMLDetailsElement).open;
+                      setExpandedGroups((prev) =>
+                        prev[grp.id] === nextOpen ? prev : { ...prev, [grp.id]: nextOpen },
+                      );
+                    }}
+                    className="group p-4"
+                  >
                     <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                       <span>
                         {grp.label}
@@ -1198,6 +1246,9 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                   <option value="rating_desc">Rating: High to Low</option>
                   <option value="price_asc">Price: Low to High</option>
                   <option value="price_desc">Price: High to Low</option>
+                  {isMemory || category === "storage" ? (
+                    <option value="price_per_gb_asc">Price / GB: Low to High</option>
+                  ) : null}
                   {isMemory ? <option value="fwl_asc">First Word Latency: Fastest</option> : null}
                 </select>
               </label>

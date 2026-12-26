@@ -423,17 +423,27 @@ function parseStorageSpecs(title: string): Record<string, unknown> | null {
       : null;
   if (!capacityGb || capacityGb < 120 || capacityGb > 24000) return null;
 
-  const isNvme =
-    /\b(nvme|pcie|gen\s*[345]|m\.?2)\b/i.test(title) && !/\bm\.?2\s*sata\b/i.test(title);
+  const isM2Sata = /\bm\.?2\s*sata\b/i.test(title) || /\bsata\s*m\.?2\b/i.test(title);
+  const isNvme = /\b(nvme|pcie|gen\s*[345]|m\.?2)\b/i.test(title) && !isM2Sata;
   const isHdd = /\b(hdd|hard\s*drive|hard\s*disk|7200\s*rpm|5400\s*rpm|barracuda|ironwolf)\b/i.test(
     title,
   );
-  const genMatch = title.match(/\bgen\s*([345])\b/i);
+  const genMatch = title.match(/\b(?:gen\s*|pcie\s*)([345])(?:\.0)?(?:\s*x[24])?\b/i);
   const pcieGen = isNvme ? (genMatch?.[1] ? Number(genMatch[1]) : 4) : null;
+  const formFactor =
+    isNvme || isM2Sata
+      ? /\b2230\b/.test(title)
+        ? "m2_2230"
+        : /\b22110\b/.test(title)
+          ? "m2_22110"
+          : "m2_2280"
+      : isHdd
+        ? "3_5"
+        : "2_5";
 
   return {
     interface: isNvme ? "nvme" : "sata",
-    form_factor: isNvme ? "m2_2280" : isHdd ? "3_5" : "2_5",
+    form_factor: formFactor,
     pcie_gen: pcieGen,
     capacity_gb: capacityGb,
     dram_cache: null,

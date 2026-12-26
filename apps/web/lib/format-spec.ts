@@ -47,11 +47,24 @@ export function formatKeySpec(part: CatalogPart): string {
           : part.specs.capacity_gb
             ? `${part.specs.capacity_gb}GB`
             : null;
-      const bits = [
-        cap,
-        part.specs.interface?.toUpperCase(),
-        part.specs.pcie_gen ? `Gen${part.specs.pcie_gen}` : part.specs.form_factor,
-      ].filter(Boolean);
+      const isHdd =
+        part.specs.form_factor === "3_5" ||
+        /\b(hdd|hard\s*drive|hard\s*disk|7200\s*rpm|5400\s*rpm|barracuda|ironwolf|skyhawk)\b/i.test(
+          part.name,
+        );
+      const rpm = part.name.match(/\b(5400|5900|7200)\s*rpm\b/i);
+      const driveType = rpm?.[1] ? `${rpm[1]} RPM` : isHdd ? "HDD" : "SSD";
+      const ifaceLabel = /\bmsata\b/i.test(part.name)
+        ? "mSATA"
+        : /\bm\.?2\s*sata\b/i.test(part.name) ||
+            (part.specs.interface === "sata" && part.specs.form_factor?.startsWith("m2_"))
+          ? "M.2 SATA"
+          : part.specs.interface === "nvme"
+            ? `M.2 PCIe ${part.specs.pcie_gen ?? 4}.0 X4`
+            : part.specs.interface === "sata"
+              ? "SATA 6.0 Gb/s"
+              : null;
+      const bits = [cap, driveType, ifaceLabel].filter(Boolean);
       return bits.join(" · ") || "—";
     }
     case "gpu": {
@@ -169,17 +182,28 @@ export function formatFirstWordLatency(part: CatalogPart): string {
   return `${Number.isInteger(ns) ? ns : ns.toFixed(2).replace(/0$/, "")} ns`;
 }
 
-export function formatPricePerGb(part: CatalogPart, priceInr: number | undefined): string | null {
+export function computePricePerGbInr(
+  part: CatalogPart,
+  priceInr: number | undefined,
+): number | null {
   if (!priceInr || priceInr <= 0) return null;
   if (part.category === "memory" && part.specs.modules && part.specs.module_gb) {
     const gb = part.specs.modules * part.specs.module_gb;
-    if (gb > 0) return `₹${Math.round(priceInr / gb)}/GB`;
+    if (gb > 0) return priceInr / gb;
   }
   if (part.category === "storage" && part.specs.capacity_gb && part.specs.capacity_gb > 0) {
-    const perGb = priceInr / part.specs.capacity_gb;
-    return `₹${perGb >= 10 ? Math.round(perGb) : perGb.toFixed(1)}/GB`;
+    return priceInr / part.specs.capacity_gb;
   }
   return null;
+}
+
+export function formatPricePerGb(part: CatalogPart, priceInr: number | undefined): string | null {
+  const perGb = computePricePerGbInr(part, priceInr);
+  if (perGb === null) return null;
+  if (part.category === "memory") {
+    return `₹${Math.round(perGb)}/GB`;
+  }
+  return `₹${perGb >= 10 ? Math.round(perGb) : perGb.toFixed(1)}/GB`;
 }
 
 export interface PartRatingSummary {
