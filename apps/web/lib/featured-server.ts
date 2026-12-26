@@ -8,6 +8,7 @@ import {
   PART_CATEGORIES,
   type PartCategory,
 } from "@rig/schema";
+import { unstable_cache } from "next/cache";
 import creator50k from "../../../data/featured/creator-50k.json";
 import creator80k from "../../../data/featured/creator-80k.json";
 import creator120k from "../../../data/featured/creator-120k.json";
@@ -18,6 +19,7 @@ import gaming120k from "../../../data/featured/gaming-120k.json";
 import gaming200k from "../../../data/featured/gaming-200k.json";
 import { buildCatalogSnapshot } from "./catalog-server";
 import type { CatalogSnapshotPart } from "./catalog-types";
+import { isDemoMode } from "./now";
 
 const RAW_FEATURED_BUILDS: readonly unknown[] = [
   gaming50k,
@@ -75,7 +77,7 @@ export interface HydratedFeaturedBuild {
   gpuName: string;
 }
 
-export async function getHydratedFeaturedBuilds(): Promise<HydratedFeaturedBuild[]> {
+async function computeHydratedFeaturedBuilds(): Promise<HydratedFeaturedBuild[]> {
   const featuredList = loadFeaturedBuilds();
   const snapshot = await buildCatalogSnapshot();
   const now = new Date(snapshot.generatedAt);
@@ -141,6 +143,37 @@ export async function getHydratedFeaturedBuilds(): Promise<HydratedFeaturedBuild
       gpuName: resolved.gpu?.name ?? "Integrated Graphics",
     };
   });
+}
+
+const FEATURED_MEM_TTL_MS = 5 * 60 * 1000;
+const featuredMemCache = new Map<string, { expiresAt: number; data: HydratedFeaturedBuild[] }>();
+
+export async function getHydratedFeaturedBuilds(): Promise<HydratedFeaturedBuild[]> {
+  const demo = isDemoMode();
+  const clockKey = process.env.APP_NOW ?? "live";
+  const memKey = `${demo}:${clockKey}`;
+
+  if (clockKey === "live") {
+    const hit = featuredMemCache.get(memKey);
+    if (hit && hit.expiresAt > Date.now()) return hit.data;
+  }
+
+  let data: HydratedFeaturedBuild[];
+  try {
+    const cached = unstable_cache(
+      () => computeHydratedFeaturedBuilds(),
+      ["rig-featured-builds", String(demo), clockKey],
+      { tags: ["catalog", "prices"], revalidate: 600 },
+    );
+    data = await cached();
+  } catch {
+    data = await computeHydratedFeaturedBuilds();
+  }
+
+  if (clockKey === "live") {
+    featuredMemCache.set(memKey, { expiresAt: Date.now() + FEATURED_MEM_TTL_MS, data });
+  }
+  return data;
 }
 
 export async function getHydratedFeaturedBuildById(

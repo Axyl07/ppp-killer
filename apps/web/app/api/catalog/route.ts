@@ -12,13 +12,16 @@ export async function GET(request: NextRequest) {
     .slice(0, 30);
 
   const snapshot = await buildCatalogSnapshot(includeIds.length > 0 ? { includeIds } : undefined);
+  const cacheVal =
+    includeIds.length > 0
+      ? "public, max-age=60, s-maxage=300, stale-while-revalidate=3600"
+      : "public, max-age=180, s-maxage=3600, stale-while-revalidate=86400";
   return NextResponse.json(snapshot, {
     status: 200,
     headers: {
-      "Cache-Control":
-        includeIds.length > 0
-          ? "public, s-maxage=300, stale-while-revalidate=3600"
-          : "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": cacheVal,
+      "CDN-Cache-Control": cacheVal,
+      "Vercel-CDN-Cache-Control": cacheVal,
     },
   });
 }

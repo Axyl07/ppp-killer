@@ -1,6 +1,7 @@
 import { getDb, retailers, scrapeRuns } from "@rig/db";
-import { desc } from "drizzle-orm";
+import { asc, desc, sql } from "drizzle-orm";
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { formatISTDateTime, getNow } from "@/lib/now";
 import staticRetailers from "../../../../data/retailers.json";
 
@@ -29,24 +30,29 @@ interface StoreStatusRow {
 
 const FRESH_HOURS = 36;
 
-async function loadRetailerStatus(): Promise<{
+async function queryRetailerStatus(): Promise<{
   rows: StoreStatusRow[];
   source: "db" | "fallback";
 }> {
   try {
     const db = getDb();
     const [dbRows, runRows] = await Promise.all([
-      db.select().from(retailers),
-      db.select().from(scrapeRuns).orderBy(desc(scrapeRuns.startedAt)).limit(100),
+      db.select().from(retailers).orderBy(asc(retailers.id)),
+      db
+        .selectDistinctOn([scrapeRuns.retailerId], {
+          retailerId: scrapeRuns.retailerId,
+          status: scrapeRuns.status,
+          startedAt: scrapeRuns.startedAt,
+          listingsParsed: scrapeRuns.listingsParsed,
+          listingsMatched: scrapeRuns.listingsMatched,
+          error: scrapeRuns.error,
+        })
+        .from(scrapeRuns)
+        .orderBy(scrapeRuns.retailerId, desc(scrapeRuns.startedAt)),
     ]);
 
     if (dbRows.length > 0) {
-      const latestByRetailer = new Map<string, (typeof runRows)[number]>();
-      for (const run of runRows) {
-        if (!latestByRetailer.has(run.retailerId)) {
-          latestByRetailer.set(run.retailerId, run);
-        }
-      }
+      const latestByRetailer = new Map(runRows.map((run) => [run.retailerId, run]));
 
       return {
         source: "db",
@@ -86,6 +92,30 @@ async function loadRetailerStatus(): Promise<{
       lastRun: null,
     })),
   };
+}
+
+async function loadRetailerStatus(): Promise<{
+  rows: StoreStatusRow[];
+  source: "db" | "fallback";
+}> {
+  const clockKey = process.env.APP_NOW ?? "live";
+  void sql;
+  try {
+    const cached = unstable_cache(() => queryRetailerStatus(), ["rig-retailer-status", clockKey], {
+      tags: ["prices", "status"],
+      revalidate: 120,
+    });
+    const res = await cached();
+    return {
+      source: res.source,
+      rows: res.rows.map((r) => ({
+        ...r,
+        lastRun: r.lastRun ? { ...r.lastRun, startedAt: new Date(r.lastRun.startedAt) } : null,
+      })),
+    };
+  } catch {
+    return queryRetailerStatus();
+  }
 }
 
 function statusPillClass(status: string, isStale: boolean): string {
@@ -181,7 +211,7 @@ export default async function StatusPage() {
                   {run
                     ? `${run.listingsParsed} parsed · ${run.listingsMatched} matched (${matchPct}%)`
                     : store.enabled
-                      ? "Scheduled daily (02:47 IST)"
+                      ? "Scheduled every 6 hours (4× daily)"
                       : "Deferred (throttled / v1.1)"}
                 </div>
               </div>

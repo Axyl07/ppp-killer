@@ -462,17 +462,43 @@ function parseCoolerSpecs(title: string): Record<string, unknown> | null {
   const isAio = /\b(aio|liquid|water\s*cooler|240\s*mm|280\s*mm|360\s*mm)\b/i.test(title);
   const radMatch = title.match(/\b(120|240|280|360)\s*(?:mm)?\b/);
   const radVal = isAio && radMatch?.[1] ? (Number(radMatch[1]) as 120 | 240 | 280 | 360) : null;
+  const heightMatch =
+    title.match(/\b(?:height|tall|clearance)[\s:]*(\d{2,3})\s*mm\b/i) ??
+    title.match(/\b(14[5-9]|15[0-9]|16[0-9]|17[0-5])\s*mm\b/i);
+  const heightMm =
+    !isAio && heightMatch?.[1] && Number(heightMatch[1]) >= 25 && Number(heightMatch[1]) <= 190
+      ? Number(heightMatch[1])
+      : null;
+  const fanCountMatch = title.match(/\b([1-4])\s*[x×]\s*(?:92|120|140)\s*mm\b/i);
+  const fans = fanCountMatch?.[1]
+    ? Number(fanCountMatch[1])
+    : /\b(dual[\s-]?fan|duo|twin\s*fan)\b/i.test(title)
+      ? 2
+      : isAio && radVal
+        ? radVal === 360
+          ? 3
+          : radVal >= 240
+            ? 2
+            : 1
+        : /\b(80|90|92|120|135|140)\s*mm\b/i.test(title)
+          ? 1
+          : null;
+  const tdpMatch = title.match(/\b(\d{2,3})\s*w\s*tdp\b/i);
+  const ratedTdpW =
+    tdpMatch?.[1] && Number(tdpMatch[1]) >= 65 && Number(tdpMatch[1]) <= 400
+      ? Number(tdpMatch[1])
+      : null;
 
   return {
     type: isAio ? "aio" : "air",
     sockets: ["AM4", "AM5", "LGA1700", "LGA1851"],
-    height_mm: null,
+    height_mm: heightMm,
     radiator_mm: isAio ? (radVal ?? 240) : null,
     radiator_thickness_mm: null,
     fan_thickness_mm: null,
     max_ram_height_mm: null,
-    rated_tdp_w: null,
-    fans: null,
+    rated_tdp_w: ratedTdpW,
+    fans,
   };
 }
 

@@ -366,6 +366,32 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   }, [categoryParts, filterSchema.rangeSliders]);
 
   const checkboxOptions = useMemo(() => {
+    const parseModulesSortKey = (val: string): [number, number] | null => {
+      const m = val.match(/^(\d+)\s*[×x]\s*(\d+)\s*GB$/i);
+      return m?.[1] && m[2] ? [Number(m[1]), Number(m[2])] : null;
+    };
+    const parseCapacityGb = (val: string): number | null => {
+      if (val === "<500GB") return 250;
+      const tb = val.match(/^(\d+)\s*TB\+?/i);
+      if (tb?.[1]) return Number(tb[1]) * 1000;
+      const gb = val.match(/^(\d+)\s*GB/i);
+      if (gb?.[1]) return Number(gb[1]);
+      return null;
+    };
+    const parseLeadingNumber = (val: string): number | null => {
+      const m = val.match(/^(\d+(?:\.\d+)?)\s*(?:GB|mm|W|Hz)/i);
+      return m?.[1] ? Number(m[1]) : null;
+    };
+    const EFFICIENCY_ORDER = [
+      "80+ White",
+      "80+ Bronze",
+      "80+ Silver",
+      "80+ Gold",
+      "80+ Platinum",
+      "80+ Titanium",
+    ];
+    const FORM_FACTOR_ORDER = ["Mini-ITX", "mATX", "ATX", "E-ATX"];
+
     const out: Record<string, Array<{ value: string; count: number }>> = {};
     for (const grp of filterSchema.checkboxGroups) {
       const counts = new Map<string, number>();
@@ -388,7 +414,50 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           return b.count - a.count || a.value.localeCompare(b.value);
         });
       } else {
-        entries.sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+        entries.sort((a, b) => {
+          if (grp.id === "mem_modules") {
+            const ka = parseModulesSortKey(a.value);
+            const kb = parseModulesSortKey(b.value);
+            if (ka && kb) {
+              if (ka[0] !== kb[0]) return ka[0] - kb[0];
+              if (ka[1] !== kb[1]) return ka[1] - kb[1];
+            }
+          }
+          if (grp.id === "mem_speed_preset") {
+            const ma = a.value.match(/^DDR(\d)-(\d+)$/i);
+            const mb = b.value.match(/^DDR(\d)-(\d+)$/i);
+            if (ma?.[1] && ma[2] && mb?.[1] && mb[2]) {
+              const ga = Number(ma[1]);
+              const gb = Number(mb[1]);
+              if (ga !== gb) return ga - gb;
+              return Number(ma[2]) - Number(mb[2]);
+            }
+          }
+          if (grp.id === "mem_type") {
+            return a.value.localeCompare(b.value);
+          }
+          if (grp.id === "sto_cap") {
+            const ca = parseCapacityGb(a.value);
+            const cb = parseCapacityGb(b.value);
+            if (ca !== null && cb !== null && ca !== cb) return ca - cb;
+          }
+          if (grp.id === "gpu_vram" || grp.id === "cooler_rad") {
+            const na = parseLeadingNumber(a.value);
+            const nb = parseLeadingNumber(b.value);
+            if (na !== null && nb !== null && na !== nb) return na - nb;
+          }
+          if (grp.id === "psu_eff") {
+            const ia = EFFICIENCY_ORDER.indexOf(a.value);
+            const ib = EFFICIENCY_ORDER.indexOf(b.value);
+            if (ia !== -1 && ib !== -1 && ia !== ib) return ia - ib;
+          }
+          if (grp.id === "mobo_ff" || grp.id === "case_ff") {
+            const ia = FORM_FACTOR_ORDER.indexOf(a.value);
+            const ib = FORM_FACTOR_ORDER.indexOf(b.value);
+            if (ia !== -1 && ib !== -1 && ia !== ib) return ia - ib;
+          }
+          return b.count - a.count || a.value.localeCompare(b.value);
+        });
       }
       out[grp.id] = entries;
     }

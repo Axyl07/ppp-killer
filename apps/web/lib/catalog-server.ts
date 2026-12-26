@@ -9,35 +9,57 @@ import type {
   CatalogSnapshot,
   CatalogSnapshotPart,
 } from "./catalog-types";
+import { enrichSpecsFromTitle } from "./enrich-specs";
 import { decodeHtmlEntities } from "./html-entities";
 import { getNow, isDemoMode } from "./now";
 
 const CURATED_SHORT_ID_MAX = 10_000;
+const MEM_TTL_MS = 5 * 60 * 1000;
+const snapshotMemCache = new Map<string, { expiresAt: number; data: CatalogSnapshot }>();
 
 function assembleSnapshotParts(
-  partRows: Array<typeof parts.$inferSelect>,
+  partRows: Array<{
+    id: string;
+    shortId: number;
+    category: string;
+    brandId: string;
+    name: string;
+    series: string | null;
+    mpns: string[];
+    releaseYear: number | null;
+    specVersion: number;
+    specConfidence: string;
+    specSources: unknown;
+    perf: unknown;
+    imageUrl: string | null;
+    status: string;
+    specs: unknown;
+  }>,
   brandNameById: Map<string, string>,
   offersByPart: Map<string, CatalogOffer[]>,
   now: Date,
-  requireOfferForAuto: boolean,
+  opts: { requireOfferForAuto: boolean; leanList: boolean },
 ): CatalogSnapshotPart[] {
   const snapshotParts: CatalogSnapshotPart[] = [];
   for (const row of partRows) {
+    const cleanName = decodeHtmlEntities(row.name);
+    const enrichedSpecs = enrichSpecsFromTitle(row.category as PartCategory, cleanName, row.specs);
+
     const parsedResult = CatalogPartSchema.safeParse({
       id: row.id,
       shortId: row.shortId,
       category: row.category,
       brandId: row.brandId,
-      name: decodeHtmlEntities(row.name),
+      name: cleanName,
       series: row.series,
-      mpns: row.mpns,
+      mpns: opts.leanList ? [] : row.mpns,
       releaseYear: row.releaseYear,
       specVersion: row.specVersion,
       specConfidence: row.specConfidence,
-      specSources: row.specSources,
+      specSources: opts.leanList ? [] : row.specSources,
       perf: row.perf,
       status: row.status,
-      specs: row.specs,
+      specs: enrichedSpecs,
     });
     if (!parsedResult.success) continue;
 
@@ -50,7 +72,7 @@ function assembleSnapshotParts(
     });
 
     const isAutoPart = row.shortId >= CURATED_SHORT_ID_MAX;
-    if (requireOfferForAuto && isAutoPart && visibleOffers.length === 0) {
+    if (opts.requireOfferForAuto && isAutoPart && visibleOffers.length === 0) {
       continue;
     }
 
@@ -82,17 +104,25 @@ async function queryCatalogSnapshot(
         )
       : and(eq(parts.status, "active"), lt(parts.shortId, CURATED_SHORT_ID_MAX));
 
-  const [brandRows, retailerRows, partRows] = await Promise.all([
+  const [brandRows, retailerRows, partRows, offerRows] = await Promise.all([
     db.select().from(brands).orderBy(asc(brands.id)),
     db.select().from(retailers).orderBy(asc(retailers.id)),
     db.select().from(parts).where(partFilter).orderBy(asc(parts.shortId)),
+    db
+      .select({
+        partId: partOffersCurrent.partId,
+        retailerId: partOffersCurrent.retailerId,
+        priceInr: partOffersCurrent.priceInr,
+        mrpInr: partOffersCurrent.mrpInr,
+        stock: partOffersCurrent.stock,
+        lastSeenAt: partOffersCurrent.lastSeenAt,
+        url: partOffersCurrent.url,
+        source: partOffersCurrent.source,
+      })
+      .from(partOffersCurrent)
+      .innerJoin(parts, eq(parts.id, partOffersCurrent.partId))
+      .where(partFilter),
   ]);
-
-  const partIds = partRows.map((p) => p.id);
-  const offerRows =
-    partIds.length > 0
-      ? await db.select().from(partOffersCurrent).where(inArray(partOffersCurrent.partId, partIds))
-      : [];
 
   const brandNameById = new Map(brandRows.map((b) => [b.id, b.name]));
   const retailerMap: Record<string, CatalogRetailerInfo> = {};
@@ -116,7 +146,10 @@ async function queryCatalogSnapshot(
     offersByPart.set(row.partId, list);
   }
 
-  const snapshotParts = assembleSnapshotParts(partRows, brandNameById, offersByPart, now, false);
+  const snapshotParts = assembleSnapshotParts(partRows, brandNameById, offersByPart, now, {
+    requireOfferForAuto: false,
+    leanList: false,
+  });
 
   return {
     generatedAt: now.toISOString(),
@@ -132,22 +165,48 @@ async function queryCategoryCatalogSnapshot(
 ): Promise<CatalogSnapshot> {
   const db = getDb();
   const now = getNow();
+  const catFilter = and(eq(parts.status, "active"), eq(parts.category, category));
 
-  const [brandRows, retailerRows, partRows] = await Promise.all([
+  // Run all 4 queries in parallel — using an SQL INNER JOIN instead of a 2,500-element IN (...) clause!
+  const [brandRows, retailerRows, partRows, offerRows] = await Promise.all([
     db.select().from(brands).orderBy(asc(brands.id)),
     db.select().from(retailers).orderBy(asc(retailers.id)),
     db
-      .select()
+      .select({
+        id: parts.id,
+        shortId: parts.shortId,
+        category: parts.category,
+        brandId: parts.brandId,
+        name: parts.name,
+        series: parts.series,
+        mpns: parts.mpns,
+        releaseYear: parts.releaseYear,
+        specVersion: parts.specVersion,
+        specConfidence: parts.specConfidence,
+        specSources: parts.specSources,
+        perf: parts.perf,
+        imageUrl: parts.imageUrl,
+        status: parts.status,
+        specs: parts.specs,
+      })
       .from(parts)
-      .where(and(eq(parts.status, "active"), eq(parts.category, category)))
+      .where(catFilter)
       .orderBy(asc(parts.shortId)),
+    db
+      .select({
+        partId: partOffersCurrent.partId,
+        retailerId: partOffersCurrent.retailerId,
+        priceInr: partOffersCurrent.priceInr,
+        mrpInr: partOffersCurrent.mrpInr,
+        stock: partOffersCurrent.stock,
+        lastSeenAt: partOffersCurrent.lastSeenAt,
+        url: partOffersCurrent.url,
+        source: partOffersCurrent.source,
+      })
+      .from(partOffersCurrent)
+      .innerJoin(parts, eq(parts.id, partOffersCurrent.partId))
+      .where(catFilter),
   ]);
-
-  const partIds = partRows.map((p) => p.id);
-  const offerRows =
-    partIds.length > 0
-      ? await db.select().from(partOffersCurrent).where(inArray(partOffersCurrent.partId, partIds))
-      : [];
 
   const brandNameById = new Map(brandRows.map((b) => [b.id, b.name]));
   const retailerMap: Record<string, CatalogRetailerInfo> = {};
@@ -171,7 +230,10 @@ async function queryCategoryCatalogSnapshot(
     offersByPart.set(row.partId, list);
   }
 
-  const snapshotParts = assembleSnapshotParts(partRows, brandNameById, offersByPart, now, true);
+  const snapshotParts = assembleSnapshotParts(partRows, brandNameById, offersByPart, now, {
+    requireOfferForAuto: true,
+    leanList: true,
+  });
 
   return {
     generatedAt: now.toISOString(),
@@ -192,16 +254,28 @@ export async function buildCatalogSnapshot(opts?: {
     return queryCatalogSnapshot(demo, extraIds);
   }
 
+  const memKey = `catalog:${demo}:${clockKey}`;
+  if (clockKey === "live") {
+    const hit = snapshotMemCache.get(memKey);
+    if (hit && hit.expiresAt > Date.now()) return hit.data;
+  }
+
+  let data: CatalogSnapshot;
   try {
     const cached = unstable_cache(
       () => queryCatalogSnapshot(demo),
       ["rig-catalog-snapshot", String(demo), clockKey],
       { tags: ["catalog", "prices"], revalidate: 3600 },
     );
-    return await cached();
+    data = await cached();
   } catch {
-    return queryCatalogSnapshot(demo);
+    data = await queryCatalogSnapshot(demo);
   }
+
+  if (clockKey === "live") {
+    snapshotMemCache.set(memKey, { expiresAt: Date.now() + MEM_TTL_MS, data });
+  }
+  return data;
 }
 
 export async function buildCategoryCatalogSnapshot(
@@ -209,14 +283,27 @@ export async function buildCategoryCatalogSnapshot(
 ): Promise<CatalogSnapshot> {
   const demo = isDemoMode();
   const clockKey = process.env.APP_NOW ?? "live";
+  const memKey = `cat:${category}:${demo}:${clockKey}`;
+
+  if (clockKey === "live") {
+    const hit = snapshotMemCache.get(memKey);
+    if (hit && hit.expiresAt > Date.now()) return hit.data;
+  }
+
+  let data: CatalogSnapshot;
   try {
     const cached = unstable_cache(
       () => queryCategoryCatalogSnapshot(demo, category),
       ["rig-category-catalog", category, String(demo), clockKey],
       { tags: ["catalog", "prices"], revalidate: 3600 },
     );
-    return await cached();
+    data = await cached();
   } catch {
-    return queryCategoryCatalogSnapshot(demo, category);
+    data = await queryCategoryCatalogSnapshot(demo, category);
   }
+
+  if (clockKey === "live") {
+    snapshotMemCache.set(memKey, { expiresAt: Date.now() + MEM_TTL_MS, data });
+  }
+  return data;
 }

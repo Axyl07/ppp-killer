@@ -15,9 +15,10 @@ import {
   isOfferUsableForOptimization,
   type PriceHistoryStats,
 } from "@rig/pricing";
-import { type CatalogPart, CatalogPartSchema } from "@rig/schema";
+import { type CatalogPart, CatalogPartSchema, type PartCategory } from "@rig/schema";
 import { asc, eq, inArray } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
+import { enrichSpecsFromTitle } from "./enrich-specs";
 import { decodeHtmlEntities } from "./html-entities";
 import { getNow, isDemoMode } from "./now";
 
@@ -209,12 +210,13 @@ async function queryPartDetail(
   const row = partRows[0];
   if (!row || !history) return null;
 
+  const cleanName = decodeHtmlEntities(row.name);
   const parsed = CatalogPartSchema.parse({
     id: row.id,
     shortId: row.shortId,
     category: row.category,
     brandId: row.brandId,
-    name: decodeHtmlEntities(row.name),
+    name: cleanName,
     series: row.series,
     mpns: row.mpns,
     releaseYear: row.releaseYear,
@@ -223,7 +225,7 @@ async function queryPartDetail(
     specSources: row.specSources,
     perf: row.perf,
     status: row.status,
-    specs: row.specs,
+    specs: enrichSpecsFromTitle(row.category as PartCategory, cleanName, row.specs),
   });
 
   const brandName = brandRows.find((b) => b.id === row.brandId)?.name ?? row.brandId;

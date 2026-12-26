@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PartDetailClient } from "@/components/part/part-detail-client";
 import { ProductThumb } from "@/components/ui/media-badges";
+import { extractCoolerFanMmFromTitle } from "@/lib/enrich-specs";
 import { getPartDetail } from "@/lib/part-history-server";
 
 export const dynamic = "force-dynamic";
@@ -185,7 +186,15 @@ export default async function PartDetailPage({
   }
 
   const conf = CONFIDENCE_META[detail.part.specConfidence];
-  const specEntries = Object.entries(detail.part.specs as Record<string, unknown>);
+  const specEntries: Array<[string, unknown]> = Object.entries(
+    detail.part.specs as Record<string, unknown>,
+  );
+  if (detail.part.category === "cpu_cooler") {
+    const fanMm = extractCoolerFanMmFromTitle(detail.part.name);
+    if (fanMm) {
+      specEntries.push(["fan_size_mm", `${fanMm} mm (from title)`]);
+    }
+  }
 
   return (
     <div className="space-y-6">

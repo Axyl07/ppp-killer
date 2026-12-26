@@ -1,5 +1,10 @@
 import type { Constraint } from "@rig/engine";
 import type { CatalogPart } from "@rig/schema";
+import {
+  extractCoolerFanMmFromTitle,
+  extractCoolerHeightMmFromTitle,
+  extractCoolerRadiatorMmFromTitle,
+} from "./enrich-specs";
 
 export function formatKeySpec(part: CatalogPart): string {
   switch (part.category) {
@@ -13,9 +18,16 @@ export function formatKeySpec(part: CatalogPart): string {
     }
     case "cpu_cooler": {
       if (part.specs.type === "aio") {
-        return `${part.specs.radiator_mm ?? "?"}mm AIO`;
+        const rad = part.specs.radiator_mm ?? extractCoolerRadiatorMmFromTitle(part.name);
+        return rad ? `${rad}mm AIO` : "Liquid AIO";
       }
-      return `Air · ${part.specs.height_mm ?? "?"}mm`;
+      const height = part.specs.height_mm ?? extractCoolerHeightMmFromTitle(part.name);
+      if (height) return `Air · ${height}mm`;
+      const fanMm = extractCoolerFanMmFromTitle(part.name);
+      if (fanMm) return `Air · ${fanMm}mm Fan`;
+      if (/\blow[\s-]?profile\b/i.test(part.name)) return "Air · Low Profile";
+      if (/\bdual[\s-]?tower\b/i.test(part.name)) return "Air · Dual Tower";
+      return "Air Tower";
     }
     case "motherboard": {
       const bits = [
@@ -78,15 +90,29 @@ export function formatKeySpec(part: CatalogPart): string {
     case "case": {
       const bits = [
         part.specs.mobo_form_factors?.[0] ?? null,
-        part.specs.max_gpu_length_mm ? `GPU ${part.specs.max_gpu_length_mm}mm` : "GPU ?",
-        part.specs.max_psu_length_mm ? `PSU ${part.specs.max_psu_length_mm}mm` : "PSU ?",
+        part.specs.max_gpu_length_mm ? `GPU ${part.specs.max_gpu_length_mm}mm` : null,
+        part.specs.max_psu_length_mm ? `PSU ${part.specs.max_psu_length_mm}mm` : null,
+        !part.specs.max_gpu_length_mm && part.specs.included_fans
+          ? `${part.specs.included_fans} Fans`
+          : null,
       ].filter(Boolean);
       return bits.join(" · ") || "—";
     }
     case "psu": {
+      const effLabel =
+        part.specs.efficiency && part.specs.efficiency !== "none"
+          ? `80+ ${part.specs.efficiency[0]?.toUpperCase()}${part.specs.efficiency.slice(1)}`
+          : null;
+      const modLabel =
+        part.specs.modular === "full"
+          ? "Full Modular"
+          : part.specs.modular === "semi"
+            ? "Semi-Modular"
+            : null;
       const bits = [
         part.specs.wattage_w ? `${part.specs.wattage_w}W` : null,
-        part.specs.length_mm ? `${part.specs.length_mm}mm` : "Length ?",
+        effLabel,
+        part.specs.length_mm ? `${part.specs.length_mm}mm` : modLabel,
         part.specs.atx_version ? `ATX ${part.specs.atx_version}` : null,
       ].filter(Boolean);
       return bits.join(" · ") || "—";

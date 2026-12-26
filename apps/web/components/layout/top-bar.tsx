@@ -67,12 +67,7 @@ export function TopBar() {
               <rect x="11" y="11" width="4" height="4" rx="1" fill="currentColor" opacity="0.45" />
             </svg>
           </span>
-          <span className="flex items-baseline gap-1.5">
-            <span>{APP_NAME}</span>
-            <span className="hidden rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] font-medium text-[var(--telemetry)] md:inline">
-              INR
-            </span>
-          </span>
+          <span>{APP_NAME}</span>
         </Link>
 
         <div className="order-3 flex w-full min-w-0 items-center gap-1 border-t border-[var(--border)] pt-2 sm:order-2 sm:w-auto sm:flex-1 sm:justify-center sm:border-t-0 sm:pt-0">
@@ -109,13 +104,6 @@ export function TopBar() {
         </div>
 
         <div className="order-2 flex shrink-0 items-center gap-2 sm:order-3">
-          <Link
-            href="/status"
-            className="hidden items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono-spec text-[11px] text-[var(--text-secondary)] hover:border-[var(--telemetry)] hover:text-[var(--telemetry)] md:inline-flex"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" aria-hidden="true" />
-            <span>15 Stores</span>
-          </Link>
           <ThemeToggle />
         </div>
       </div>

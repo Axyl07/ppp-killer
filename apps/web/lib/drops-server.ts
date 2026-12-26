@@ -1,9 +1,9 @@
 import { getDb, partOffersCurrent, parts, retailers } from "@rig/db";
-import { classifyOfferFreshness } from "@rig/pricing";
 import type { PartCategory } from "@rig/schema";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, gte, isNotNull, sql } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import { decodeHtmlEntities } from "./html-entities";
-import { getNow } from "./now";
+import { getNow, isDemoMode } from "./now";
 
 export interface RealPriceDrop {
   partId: string;
@@ -15,58 +15,99 @@ export interface RealPriceDrop {
   dropPct: number;
 }
 
-/**
- * Returns recent real scraped price drops (strictly source='scrape', never synthetic seed data).
- * Filters out implausible retailer placeholder MRPs (e.g. ₹1,00,000 MRP on a ₹2,000 cooler).
- */
-export async function getRecentRealPriceDrops(limit = 4): Promise<RealPriceDrop[]> {
+const FRESH_WINDOW_MS = 36 * 60 * 60 * 1000;
+const MEM_TTL_MS = 5 * 60 * 1000;
+const dropsMemCache = new Map<string, { expiresAt: number; data: RealPriceDrop[] }>();
+
+async function queryRecentRealPriceDrops(limit: number): Promise<RealPriceDrop[]> {
   try {
     const db = getDb();
     const now = getNow();
-    const [offerRows, partRows, retailerRows] = await Promise.all([
-      db
-        .select()
-        .from(partOffersCurrent)
-        .where(
-          and(eq(partOffersCurrent.source, "scrape"), eq(partOffersCurrent.stock, "in_stock")),
+    const freshCutoff = new Date(now.getTime() - FRESH_WINDOW_MS);
+
+    const dropPctExpr = sql<number>`round(((${partOffersCurrent.mrpInr} - ${partOffersCurrent.priceInr})::numeric / ${partOffersCurrent.mrpInr}::numeric) * 100)::int`;
+
+    const rows = await db
+      .select({
+        partId: parts.id,
+        category: parts.category,
+        name: parts.name,
+        retailerName: retailers.name,
+        priceInr: partOffersCurrent.priceInr,
+        mrpInr: partOffersCurrent.mrpInr,
+        dropPct: dropPctExpr,
+      })
+      .from(partOffersCurrent)
+      .innerJoin(parts, eq(parts.id, partOffersCurrent.partId))
+      .innerJoin(retailers, eq(retailers.id, partOffersCurrent.retailerId))
+      .where(
+        and(
+          eq(partOffersCurrent.source, "scrape"),
+          eq(partOffersCurrent.stock, "in_stock"),
+          eq(parts.status, "active"),
+          gte(partOffersCurrent.lastSeenAt, freshCutoff),
+          isNotNull(partOffersCurrent.mrpInr),
+          sql`${partOffersCurrent.mrpInr} > ${partOffersCurrent.priceInr}`,
+          sql`${partOffersCurrent.mrpInr} <= ${partOffersCurrent.priceInr} * 2.25`,
+          sql`round(((${partOffersCurrent.mrpInr} - ${partOffersCurrent.priceInr})::numeric / ${partOffersCurrent.mrpInr}::numeric) * 100) BETWEEN 5 AND 55`,
         ),
-      db.select().from(parts).where(eq(parts.status, "active")),
-      db.select().from(retailers),
-    ]);
-
-    const partById = new Map(partRows.map((p) => [p.id, p]));
-    const retailerById = new Map(retailerRows.map((r) => [r.id, r.name]));
-
-    const bestByPart = new Map<string, RealPriceDrop>();
-    for (const o of offerRows) {
-      if (classifyOfferFreshness(o.lastSeenAt, now) !== "live") continue;
-      if (!o.mrpInr || o.mrpInr <= o.priceInr) continue;
-      if (o.mrpInr > o.priceInr * 2.25) continue;
-      const part = partById.get(o.partId);
-      if (!part) continue;
-      const dropPct = Math.round(((o.mrpInr - o.priceInr) / o.mrpInr) * 100);
-      if (dropPct < 5 || dropPct > 55) continue;
-
-      const existing = bestByPart.get(o.partId);
-      if (!existing || dropPct > existing.dropPct || o.priceInr < existing.priceInr) {
-        bestByPart.set(o.partId, {
-          partId: part.id,
-          category: part.category as PartCategory,
-          name: decodeHtmlEntities(part.name),
-          retailerName: retailerById.get(o.retailerId) ?? o.retailerId,
-          priceInr: o.priceInr,
-          mrpInr: o.mrpInr,
-          dropPct,
-        });
-      }
-    }
-
-    return [...bestByPart.values()]
-      .sort((a, b) =>
-        b.dropPct !== a.dropPct ? b.dropPct - a.dropPct : a.partId.localeCompare(b.partId),
       )
-      .slice(0, limit);
+      .orderBy(desc(dropPctExpr), parts.id)
+      .limit(limit * 4);
+
+    const seen = new Set<string>();
+    const out: RealPriceDrop[] = [];
+    for (const row of rows) {
+      if (seen.has(row.partId) || row.mrpInr === null) continue;
+      seen.add(row.partId);
+      out.push({
+        partId: row.partId,
+        category: row.category as PartCategory,
+        name: decodeHtmlEntities(row.name),
+        retailerName: row.retailerName,
+        priceInr: row.priceInr,
+        mrpInr: row.mrpInr,
+        dropPct: Number(row.dropPct),
+      });
+      if (out.length >= limit) break;
+    }
+    return out;
   } catch {
     return [];
   }
+}
+
+/**
+ * Returns recent real scraped price drops (strictly source='scrape', never synthetic seed data).
+ * Uses a single indexed SQL JOIN + Next.js unstable_cache + warm Lambda memory cache.
+ */
+export async function getRecentRealPriceDrops(limit = 4): Promise<RealPriceDrop[]> {
+  const clockKey = process.env.APP_NOW ?? "live";
+  const demo = isDemoMode();
+  const memKey = `${limit}:${demo}:${clockKey}`;
+
+  // Skip in-memory cache when clock is frozen (test determinism)
+  if (clockKey === "live") {
+    const hit = dropsMemCache.get(memKey);
+    if (hit && hit.expiresAt > Date.now()) {
+      return hit.data;
+    }
+  }
+
+  let data: RealPriceDrop[];
+  try {
+    const cached = unstable_cache(
+      () => queryRecentRealPriceDrops(limit),
+      ["rig-home-drops", String(limit), String(demo), clockKey],
+      { tags: ["prices", "drops"], revalidate: 900 },
+    );
+    data = await cached();
+  } catch {
+    data = await queryRecentRealPriceDrops(limit);
+  }
+
+  if (clockKey === "live") {
+    dropsMemCache.set(memKey, { expiresAt: Date.now() + MEM_TTL_MS, data });
+  }
+  return data;
 }
