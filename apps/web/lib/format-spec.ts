@@ -184,37 +184,228 @@ export function formatPricePerGb(part: CatalogPart, priceInr: number | undefined
 
 export interface PartRatingSummary {
   stars: number; // integer 1..5
-  score: number; // e.g. 4.6
+  score: number; // 1.0..5.0
   inStockStores: number;
   label: string;
 }
 
+const TIER1_BRANDS = new Set([
+  "amd",
+  "intel",
+  "nvidia",
+  "asus",
+  "msi",
+  "gigabyte",
+  "gskill",
+  "corsair",
+  "crucial",
+  "kingston",
+  "samsung",
+  "wd",
+  "western-digital",
+  "seagate",
+  "seasonic",
+  "super-flower",
+  "noctua",
+  "arctic",
+  "deepcool",
+  "lian-li",
+  "fractal-design",
+  "nzxt",
+  "be-quiet",
+  "cooler-master",
+  "sapphire",
+  "asrock",
+  "lg",
+  "dell",
+  "benq",
+  "apc",
+  "teamgroup",
+  "adata",
+  "xpg",
+  "lexar",
+  "klevv",
+  "sk-hynix",
+]);
+
 /**
- * Deterministic, spec-and-availability rating (1–5 stars) grounded in verifiable
- * catalog data: spec verification confidence, multi-retailer Indian stock depth,
- * and modern release recency (zero synthetic user reviews).
+ * Deterministic RigCraft Hardware & Market Score (1.0–5.0 stars) computed from
+ * verifiable per-part specs, hardware tier/latency metrics, spec completeness,
+ * and Indian multi-retailer stock depth.
  */
 export function computePartRating(
-  part: CatalogPart & { offers: readonly { stock: string }[] },
+  part: CatalogPart & {
+    offers: readonly { stock: string; priceInr: number }[];
+    imageUrl?: string | null;
+  },
 ): PartRatingSummary {
-  let pts = 2.6;
-  if (part.specConfidence === "verified") pts += 1.2;
-  else if (part.specConfidence === "sourced") pts += 0.9;
-  else if (part.specConfidence === "community") pts += 0.4;
+  let pts = 2.75;
+  const reasons: string[] = [];
 
+  // 1. Multi-retailer stock depth
   const inStockStores = part.offers.filter((o) => o.stock === "in_stock").length;
-  if (inStockStores >= 4) pts += 1.0;
-  else if (inStockStores === 3) pts += 0.8;
-  else if (inStockStores === 2) pts += 0.55;
-  else if (inStockStores === 1) pts += 0.25;
-  else pts -= 0.6;
+  if (inStockStores >= 5) {
+    pts += 0.75;
+    reasons.push(`${inStockStores} stores`);
+  } else if (inStockStores >= 3) {
+    pts += 0.55;
+    reasons.push(`${inStockStores} stores`);
+  } else if (inStockStores === 2) {
+    pts += 0.35;
+    reasons.push("2 stores");
+  } else if (inStockStores === 1) {
+    pts += 0.05;
+  } else {
+    pts -= 0.75;
+    reasons.push("out of stock");
+  }
 
-  if (part.releaseYear && part.releaseYear >= 2024) pts += 0.2;
-  else if (part.releaseYear && part.releaseYear >= 2022) pts += 0.1;
+  // 2. Spec verification & datasheet completeness
+  if (part.specConfidence === "verified") {
+    pts += 0.45;
+    reasons.push("verified specs");
+  } else if (part.specConfidence === "sourced") {
+    pts += 0.3;
+    reasons.push("sourced specs");
+  } else if (part.specConfidence === "community") {
+    pts += 0.12;
+  }
 
-  const clamped = Math.max(1, Math.min(5, Math.round(pts * 10) / 10));
+  const specVals = Object.values(part.specs as Record<string, unknown>);
+  const filledRatio =
+    specVals.length > 0
+      ? specVals.filter((v) => v !== null && v !== undefined).length / specVals.length
+      : 0;
+  pts += filledRatio * 0.3;
+
+  // 3. Brand reputation + listing completeness
+  if (TIER1_BRANDS.has(part.brandId.toLowerCase())) {
+    pts += 0.2;
+  }
+  if (part.imageUrl) {
+    pts += 0.05;
+  }
+
+  // 4. Category-specific real hardware merit
+  switch (part.category) {
+    case "memory": {
+      const fwl = computeFirstWordLatencyNs(part);
+      if (fwl !== null) {
+        if (fwl <= 10.2) {
+          pts += 0.65;
+          reasons.push(`${fwl}ns FWL`);
+        } else if (fwl <= 11.5) {
+          pts += 0.45;
+        } else if (fwl <= 13.0) {
+          pts += 0.2;
+        } else if (fwl >= 15.0) {
+          pts -= 0.2;
+        }
+      }
+      if (part.specs.type === "DDR5") pts += 0.25;
+      if ((part.specs.modules ?? 1) >= 2) {
+        pts += 0.3;
+        reasons.push("dual-channel kit");
+      } else {
+        pts -= 0.1;
+      }
+      const totalGb = (part.specs.modules ?? 0) * (part.specs.module_gb ?? 0);
+      if (totalGb >= 32) pts += 0.25;
+      else if (totalGb >= 16) pts += 0.1;
+      else if (totalGb > 0 && totalGb <= 8) pts -= 0.2;
+      if ((part.specs.speed_mt_s ?? 0) >= 6000) pts += 0.2;
+      else if ((part.specs.speed_mt_s ?? 0) >= 5200) pts += 0.1;
+      else if ((part.specs.speed_mt_s ?? 0) > 0 && (part.specs.speed_mt_s ?? 0) <= 2666) {
+        pts -= 0.2;
+      }
+      if (part.specs.profile && part.specs.profile !== "none") pts += 0.1;
+      break;
+    }
+    case "cpu": {
+      if ((part.specs.cores ?? 0) >= 12) pts += 0.55;
+      else if ((part.specs.cores ?? 0) >= 8) pts += 0.4;
+      else if ((part.specs.cores ?? 0) >= 6) pts += 0.2;
+      if (part.specs.socket === "AM5" || part.specs.socket === "LGA1851") pts += 0.25;
+      if ((part.specs.pcie_gen ?? 0) >= 5) pts += 0.15;
+      if (part.specs.igpu) pts += 0.1;
+      break;
+    }
+    case "gpu": {
+      if ((part.specs.vram_gb ?? 0) >= 16) pts += 0.6;
+      else if ((part.specs.vram_gb ?? 0) >= 12) pts += 0.4;
+      else if ((part.specs.vram_gb ?? 0) >= 8) pts += 0.15;
+      else if ((part.specs.vram_gb ?? 0) > 0) pts -= 0.25;
+      if (part.specs.nvenc || part.specs.cuda) pts += 0.15;
+      break;
+    }
+    case "motherboard": {
+      if (part.specs.wifi) pts += 0.3;
+      if (part.specs.memory_type === "DDR5") pts += 0.25;
+      if ((part.specs.m2_slots?.length ?? 0) >= 3) pts += 0.3;
+      else if ((part.specs.m2_slots?.length ?? 0) >= 2) pts += 0.15;
+      if (part.specs.bios_flashback) pts += 0.2;
+      if ((part.specs.dimm_slots ?? 0) >= 4) pts += 0.15;
+      break;
+    }
+    case "storage": {
+      if (part.specs.interface === "nvme") pts += 0.35;
+      if ((part.specs.pcie_gen ?? 0) >= 5) pts += 0.3;
+      else if ((part.specs.pcie_gen ?? 0) >= 4) pts += 0.2;
+      if (part.specs.dram_cache) pts += 0.3;
+      if ((part.specs.capacity_gb ?? 0) >= 2000) pts += 0.25;
+      else if ((part.specs.capacity_gb ?? 0) >= 1000) pts += 0.15;
+      break;
+    }
+    case "psu": {
+      if (part.specs.efficiency === "titanium" || part.specs.efficiency === "platinum") pts += 0.5;
+      else if (part.specs.efficiency === "gold") pts += 0.35;
+      else if (part.specs.efficiency === "bronze") pts += 0.1;
+      if (part.specs.modular === "full") pts += 0.3;
+      else if (part.specs.modular === "semi") pts += 0.15;
+      if (part.specs.atx_version === "3.1") pts += 0.3;
+      else if (part.specs.atx_version === "3.0") pts += 0.2;
+      if ((part.specs.wattage_w ?? 0) >= 750) pts += 0.15;
+      break;
+    }
+    case "cpu_cooler": {
+      if (part.specs.type === "aio" && (part.specs.radiator_mm ?? 0) >= 240) pts += 0.4;
+      else if ((part.specs.rated_tdp_w ?? 0) >= 220) pts += 0.35;
+      else if ((part.specs.rated_tdp_w ?? 0) >= 150) pts += 0.2;
+      if ((part.specs.sockets?.length ?? 0) >= 3) pts += 0.2;
+      break;
+    }
+    case "case": {
+      if ((part.specs.max_gpu_length_mm ?? 0) >= 380) pts += 0.35;
+      else if ((part.specs.max_gpu_length_mm ?? 0) >= 340) pts += 0.2;
+      if ((part.specs.included_fans ?? 0) >= 3) pts += 0.25;
+      if ((part.specs.radiator_support?.top.length ?? 0) > 0) pts += 0.2;
+      break;
+    }
+    case "ups": {
+      if (part.specs.waveform === "pure_sine") pts += 0.6;
+      if (part.specs.avr) pts += 0.2;
+      if ((part.specs.va ?? 0) >= 1500) pts += 0.3;
+      else if ((part.specs.va ?? 0) >= 1000) pts += 0.15;
+      break;
+    }
+    case "monitor": {
+      if (part.specs.panel === "oled") pts += 0.5;
+      else if (part.specs.panel === "ips") pts += 0.25;
+      if ((part.specs.refresh_hz ?? 0) >= 165) pts += 0.35;
+      else if ((part.specs.refresh_hz ?? 0) >= 144) pts += 0.2;
+      if (part.specs.resolution === "4k" || part.specs.resolution === "1440p") pts += 0.3;
+      if (part.specs.adaptive_sync) pts += 0.15;
+      break;
+    }
+  }
+
+  if (part.releaseYear && part.releaseYear >= 2024) pts += 0.15;
+
+  const clamped = Math.max(1.5, Math.min(5.0, Math.round(pts * 10) / 10));
   const stars = Math.max(1, Math.min(5, Math.round(clamped)));
-  const label = `${clamped.toFixed(1)}/5 (${inStockStores} ${inStockStores === 1 ? "store" : "stores"} in stock · ${part.specConfidence} specs)`;
+  const detail =
+    reasons.length > 0 ? reasons.slice(0, 3).join(" · ") : `${part.specConfidence} specs`;
+  const label = `RigCraft Score ${clamped.toFixed(1)}/5 (${detail})`;
   return { stars, score: clamped, inStockStores, label };
 }
 

@@ -332,9 +332,9 @@ export function renderBuildSheetResponse(
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            backgroundColor: "#121722",
-            border: "1px solid #253046",
-            borderTop: "4px solid #38bdf8",
+            backgroundColor: "#15171c",
+            border: "1px solid #2a2e38",
+            borderTop: "4px solid #f59e0b",
             borderRadius: "12px",
             padding: "22px 26px",
           }}
@@ -346,14 +346,14 @@ export function renderBuildSheetResponse(
                   width: "16px",
                   height: "16px",
                   borderRadius: "4px",
-                  backgroundColor: "#38bdf8",
+                  backgroundColor: "#f59e0b",
                 }}
               />
               <span
                 style={{
                   fontSize: "14px",
                   fontWeight: 700,
-                  color: "#38bdf8",
+                  color: "#f59e0b",
                   letterSpacing: "0.08em",
                 }}
               >
@@ -371,14 +371,14 @@ export function renderBuildSheetResponse(
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-end",
-              backgroundColor: "#0c2d42",
-              border: "1px solid #38bdf8",
+              backgroundColor: "#291a06",
+              border: "1px solid #f59e0b",
               borderRadius: "10px",
               padding: "12px 22px",
               gap: "2px",
             }}
           >
-            <span style={{ fontSize: "11px", color: "#7dd3fc", letterSpacing: "0.08em" }}>
+            <span style={{ fontSize: "11px", color: "#fcd34d", letterSpacing: "0.08em" }}>
               ESTIMATED TOTAL (INR)
             </span>
             <span style={{ fontSize: "34px", fontWeight: 700, color: "#ffffff" }}>

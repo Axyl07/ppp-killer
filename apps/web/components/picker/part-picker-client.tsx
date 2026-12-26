@@ -677,36 +677,83 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+      {/* Top Workbench Header + Inline Active Build Dock (Replaces PCPartPicker left-top Part List box) */}
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
             <Link
               href="/build"
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to System Builder</span>
+              <span>Back to Workbench</span>
             </Link>
-            <h1 className="mt-1 text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
-              {isPickMode
-                ? `Choose ${CATEGORY_LABELS[category]}`
-                : `${CATEGORY_LABELS[category]} Catalog`}
-            </h1>
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <h1 className="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
+                {isPickMode
+                  ? `Select ${CATEGORY_LABELS[category]}`
+                  : `${CATEGORY_LABELS[category]} Catalog`}
+              </h1>
+              <span className="font-mono-spec text-xs text-[var(--muted)] tabular-nums">
+                {visibleRows.length.toLocaleString("en-IN")} matching
+                {visibleRows.length !== categoryParts.length
+                  ? ` / ${categoryParts.length.toLocaleString("en-IN")}`
+                  : ""}
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 font-mono-spec text-xs text-[var(--muted)] tabular-nums">
-            <span className="rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[var(--text-secondary)]">
-              {visibleRows.length.toLocaleString("en-IN")} matching
-              {visibleRows.length !== categoryParts.length
-                ? ` / ${categoryParts.length.toLocaleString("en-IN")}`
-                : ""}
-            </span>
+          {/* Inline Active Build Dock + Compatible-Only Toggle */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-medium text-[var(--text)]">
+              <input
+                type="checkbox"
+                checked={compatOnly}
+                onChange={(e) => {
+                  userToggledCompatRef.current = true;
+                  setCompatOnly(e.target.checked);
+                  setCurrentPage(1);
+                }}
+                data-testid="compat-only-toggle"
+                className="h-3.5 w-3.5 accent-[var(--accent)]"
+              />
+              <span>
+                Compatible only
+                {hiddenIncompatibleCount > 0 && compatOnly ? (
+                  <span className="ml-1 font-mono-spec text-[11px] text-[var(--muted)]">
+                    ({hiddenIncompatibleCount} hidden)
+                  </span>
+                ) : null}
+              </span>
+            </label>
+
+            <Link
+              href="/build"
+              className="inline-flex items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-xs transition-colors hover:border-[var(--accent)]"
+            >
+              <span className="inline-flex items-center gap-1 text-[var(--muted)]">
+                <Wrench className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <span className="font-mono-spec font-semibold text-[var(--text)]">
+                  {buildSummary.count}
+                </span>
+              </span>
+              <span
+                data-price
+                className="font-mono-spec font-semibold tabular-nums text-[var(--accent)]"
+              >
+                {formatINR(buildSummary.totalInr)}
+              </span>
+              <span className="hidden items-center gap-1 font-mono-spec text-[11px] text-[var(--telemetry)] sm:inline-flex">
+                <Zap className="h-3 w-3" aria-hidden="true" />
+                <span>{buildSummary.wattageW}W</span>
+              </span>
+            </Link>
           </div>
         </div>
 
         <nav
           aria-label="Component categories"
-          className="mt-3.5 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3"
+          className="mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3"
         >
           {PART_CATEGORIES.map((cat) => {
             const active = cat === category;
@@ -729,81 +776,15 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
         </nav>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
-        <aside data-layout-check aria-label="Part filters" className="space-y-4">
-          {/* PCPartPicker-style Part List Card */}
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
-                <Wrench className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                <span>Part List</span>
-              </span>
-              <Link
-                href="/build"
-                className="text-xs font-medium text-[var(--accent)] hover:underline"
-              >
-                View Build
-              </Link>
-            </div>
-
-            <div className="mt-3">
-              <label className="flex cursor-pointer items-start gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]">
-                <input
-                  type="checkbox"
-                  checked={compatOnly}
-                  onChange={(e) => {
-                    userToggledCompatRef.current = true;
-                    setCompatOnly(e.target.checked);
-                    setCurrentPage(1);
-                  }}
-                  data-testid="compat-only-toggle"
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
-                />
-                <span>
-                  <span className="font-medium">Compatible only</span>
-                  {hiddenIncompatibleCount > 0 && compatOnly ? (
-                    <span className="mt-0.5 block font-mono-spec text-[11px] text-[var(--muted)]">
-                      {hiddenIncompatibleCount} incompatible hidden
-                    </span>
-                  ) : null}
-                </span>
-              </label>
-            </div>
-
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[var(--border)] pt-3">
-              <div>
-                <div className="text-[10px] font-medium uppercase tracking-wider text-[var(--muted)]">
-                  Parts
-                </div>
-                <div className="mt-0.5 font-mono-spec text-sm font-semibold tabular-nums text-[var(--text)]">
-                  {buildSummary.count}
-                </div>
-              </div>
-              <div>
-                <div className="text-[10px] font-medium uppercase tracking-wider text-[var(--muted)]">
-                  Total
-                </div>
-                <div
-                  data-price
-                  className="mt-0.5 tabular-nums text-sm font-semibold text-[var(--accent)]"
-                >
-                  {formatINR(buildSummary.totalInr)}
-                </div>
-              </div>
-              <div className="col-span-2 flex items-center justify-between border-t border-[var(--border)] pt-2">
-                <span className="inline-flex items-center gap-1 text-[11px] text-[var(--muted)]">
-                  <Zap className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-                  <span>Est. Wattage</span>
-                </span>
-                <span className="font-mono-spec text-xs font-semibold tabular-nums text-[var(--text)]">
-                  {buildSummary.wattageW} W
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Rich PCPartPicker-style Filters Card */}
-          <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+      {/* Flipped 2-Column Workbench: Product List on LEFT, Filter Rail on RIGHT */}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
+        <aside
+          data-layout-check
+          aria-label="Part filters"
+          className="order-2 space-y-4 lg:sticky lg:top-5"
+        >
+          {/* Rich Filter Rail */}
+          <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--surface)]">
             <div className="flex items-center justify-between px-4 py-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
                 <SlidersHorizontal
@@ -934,7 +915,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                   </label>
                 ))}
                 <p className="pt-1 text-[10px] leading-snug text-[var(--muted)]">
-                  Score reflects spec verification + multi-store Indian availability.
+                  RigCraft Score reflects hardware specs, latency/tier &amp; Indian store stock.
                 </p>
               </div>
             </details>
@@ -1120,7 +1101,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           </div>
         </aside>
 
-        <div ref={listTopRef} className="space-y-3">
+        <div ref={listTopRef} className="order-1 space-y-3">
           <div
             data-layout-check
             className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3"

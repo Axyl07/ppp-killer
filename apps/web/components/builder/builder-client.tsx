@@ -11,7 +11,6 @@ import {
   type BuildExportRow,
   type BuildV1,
   CATEGORY_LABELS,
-  CORE_CATEGORIES,
   decodeBuildFromUrlParam,
   encodeBuildToUrlParam,
   exportBuildBBCode,
@@ -85,17 +84,20 @@ const SLOT_ICONS: Record<PartCategory, typeof Cpu> = {
   monitor: Monitor,
 };
 
-const CHOOSE_CTA_LABELS: Record<PartCategory, string> = {
-  cpu: "Choose CPU",
-  cpu_cooler: "Choose Cooler",
-  motherboard: "Choose Motherboard",
-  memory: "Choose Memory",
-  storage: "Choose Storage",
-  gpu: "Choose GPU",
-  case: "Choose Case",
-  psu: "Choose Power Supply",
-  ups: "Choose UPS",
-  monitor: "Choose Monitor",
+const PLATFORM_SLOTS: readonly PartCategory[] = ["cpu", "cpu_cooler", "motherboard", "memory"];
+const CHASSIS_SLOTS: readonly PartCategory[] = ["gpu", "storage", "case", "psu"];
+
+const EMPTY_PROMPTS: Record<PartCategory, string> = {
+  cpu: "Pick a processor to anchor socket & memory support",
+  cpu_cooler: "Air tower or liquid AIO matched to your CPU",
+  motherboard: "Chipset, RAM slots, Wi-Fi & M.2 expansion",
+  memory: "DDR4 / DDR5 kits with First Word Latency metrics",
+  gpu: "Checked against case length & PSU power cables",
+  storage: "NVMe Gen4/Gen5 & SATA drives",
+  case: "Verified for GPU length, cooler height & radiator bays",
+  psu: "ATX 3.0/3.1 wattage headroom & connector check",
+  ups: "Active-PFC pure-sine battery backup for Indian power",
+  monitor: "Optional display included in AC UPS power sizing",
 };
 
 export function BuilderClient({
@@ -158,15 +160,13 @@ export function BuilderClient({
     }
   }, []);
 
-  // Reset saved short slug whenever build contents change
   const buildFingerprint = useMemo(() => JSON.stringify(build), [build]);
   useEffect(() => {
     void buildFingerprint;
     setSavedSlug(null);
   }, [buildFingerprint]);
 
-  // Background prefetch all unselected categories in priority order so clicking
-  // "+ Choose Cooler / Motherboard / RAM / GPU" opens instantaneously with 0 ms wait!
+  // Background prefetch unselected categories so every "+ Add" opens instantaneously
   useEffect(() => {
     if (!hydrated) return;
     const it = build.items;
@@ -175,8 +175,8 @@ export function BuilderClient({
     if (!it.cpu_cooler) priorityOrder.push("cpu_cooler");
     if (!it.motherboard) priorityOrder.push("motherboard");
     if (it.memory.length === 0) priorityOrder.push("memory");
-    if (it.storage.length === 0) priorityOrder.push("storage");
     if (!it.gpu) priorityOrder.push("gpu");
+    if (it.storage.length === 0) priorityOrder.push("storage");
     if (!it.case) priorityOrder.push("case");
     if (!it.psu) priorityOrder.push("psu");
     if (!it.ups) priorityOrder.push("ups");
@@ -213,7 +213,6 @@ export function BuilderClient({
     };
   }, [catalog]);
 
-  // Handle `/build?l=...` import cleanly once catalog & store are hydrated
   const linkParam = initialEncodedLink;
   useEffect(() => {
     if (!linkParam || !catalog || !hydrated) return;
@@ -565,13 +564,14 @@ export function BuilderClient({
     router.replace("/build");
   };
 
-  const compatBadge = useMemo(() => {
+  const compatMeta = useMemo(() => {
     if (evaluation.status === "empty") {
       return {
         label: "Empty build",
-        cls: "bg-[var(--status-info-bg)] text-[var(--status-info)]",
-        bannerBg: "bg-[var(--banner-info-bg)] text-[var(--banner-info-fg)]",
-        bannerText: "Add components below to run live physical & electrical compatibility checks.",
+        pillCls: "bg-[var(--telemetry-bg)] text-[var(--telemetry)]",
+        tileBorder: "border-[var(--border)]",
+        tileText: "text-[var(--muted)]",
+        summary: "Ready for parts",
         Icon: Info,
       };
     }
@@ -579,9 +579,10 @@ export function BuilderClient({
       const n = evaluation.issues.filter((i) => i.severity === "error").length;
       return {
         label: `${n} ${n === 1 ? "error" : "errors"}`,
-        cls: "bg-[var(--status-err-bg)] text-[var(--status-err)]",
-        bannerBg: "bg-[var(--banner-err-bg)] text-[var(--banner-err-fg)]",
-        bannerText: `Compatibility: ${n} ${n === 1 ? "incompatibility" : "incompatibilities"} found — review fixes below.`,
+        pillCls: "bg-[var(--status-err-bg)] text-[var(--status-err)]",
+        tileBorder: "border-[var(--status-err)]",
+        tileText: "text-[var(--status-err)]",
+        summary: `${n} conflict${n === 1 ? "" : "s"} found`,
         Icon: AlertCircle,
       };
     }
@@ -589,26 +590,29 @@ export function BuilderClient({
       if (evaluation.unverifiedCount > 0) {
         return {
           label: `${evaluation.unverifiedCount} unverified`,
-          cls: "bg-[var(--surface-elevated)] text-[var(--muted)]",
-          bannerBg: "bg-[var(--banner-warn-bg)] text-[var(--banner-warn-fg)]",
-          bannerText: `Compatibility: ${evaluation.unverifiedCount} unverified clearance check(s) — see notes below.`,
+          pillCls: "bg-[var(--surface-elevated)] text-[var(--muted)]",
+          tileBorder: "border-[var(--status-warn)]",
+          tileText: "text-[var(--status-warn)]",
+          summary: `${evaluation.unverifiedCount} unverified`,
           Icon: AlertTriangle,
         };
       }
       const w = evaluation.issues.filter((i) => i.severity === "warning").length;
       return {
         label: `${w} ${w === 1 ? "warning" : "warnings"}`,
-        cls: "bg-[var(--status-warn-bg)] text-[var(--status-warn)]",
-        bannerBg: "bg-[var(--banner-warn-bg)] text-[var(--banner-warn-fg)]",
-        bannerText: `Compatibility: ${w} ${w === 1 ? "warning" : "warnings"} noted — see details below.`,
+        pillCls: "bg-[var(--status-warn-bg)] text-[var(--status-warn)]",
+        tileBorder: "border-[var(--status-warn)]",
+        tileText: "text-[var(--status-warn)]",
+        summary: `${w} warning${w === 1 ? "" : "s"}`,
         Icon: AlertTriangle,
       };
     }
     return {
       label: "Compatible",
-      cls: "bg-[var(--status-ok-bg)] text-[var(--status-ok)]",
-      bannerBg: "bg-[var(--banner-ok-bg)] text-[var(--banner-ok-fg)]",
-      bannerText: "Compatibility: No issues or incompatibilities found.",
+      pillCls: "bg-[var(--status-ok-bg)] text-[var(--status-ok)]",
+      tileBorder: "border-[var(--status-ok)]",
+      tileText: "text-[var(--status-ok)]",
+      summary: "All checks passed",
       Icon: CheckCircle2,
     };
   }, [evaluation]);
@@ -644,125 +648,132 @@ export function BuilderClient({
           ? (catalog?.retailers[storeId]?.name ?? storeId)
           : "—";
 
+      if (!part) {
+        return (
+          <div
+            key={category}
+            data-testid="build-row"
+            data-slot={category}
+            className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg)] text-[var(--muted)]">
+                <SlotIcon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0" data-clip-check>
+                <div className="text-sm font-medium text-[var(--text)]">
+                  {CATEGORY_LABELS[category]}
+                </div>
+                <div className="truncate text-xs text-[var(--muted)]">
+                  {EMPTY_PROMPTS[category]}
+                </div>
+              </div>
+            </div>
+
+            <Link
+              href={`/parts/${category}?pick=1`}
+              onMouseEnter={() => warmCategory(category)}
+              onFocus={() => warmCategory(category)}
+              data-testid={`choose-${category}`}
+              className="no-print inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)]"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Add {CATEGORY_LABELS[category].split(" ")[0]}</span>
+            </Link>
+          </div>
+        );
+      }
+
       return (
         <div
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] md:gap-2.5"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-l-2 border-l-[var(--accent)] px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.6fr)_124px_92px_94px]"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
-            <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-            <span>{CATEGORY_LABELS[category]}</span>
-          </div>
-
-          {part && isUncovered ? (
-            <div
-              data-testid={`row-price-unavailable-${category}`}
-              className="text-right font-mono-spec text-xs text-[var(--status-warn)] md:order-4"
-            >
-              —
-            </div>
-          ) : part ? (
-            <div
-              data-price
-              className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-4"
-            >
-              {formatINR(displayPrice ?? 0)}
-            </div>
-          ) : (
-            <div className="hidden text-right font-mono-spec text-xs text-[var(--muted)] md:order-4 md:block">
-              —
-            </div>
-          )}
-
-          <div
-            className={`min-w-0 text-xs md:order-2 md:text-sm ${!part ? "md:col-span-2" : ""}`}
-            data-clip-check
-          >
-            {part ? (
-              <div className="flex items-center gap-2.5">
-                <ProductThumb
-                  partId={part.id}
-                  name={part.name}
-                  category={part.category}
-                  imageUrl={part.imageUrl}
-                  size="sm"
-                />
-                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                  <Link
-                    href={`/parts/${category}/${part.id}`}
-                    className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                  >
-                    {part.name}
-                  </Link>
-                  {part.specConfidence === "unverified" ? (
-                    <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
-                      Unverified specs
-                    </span>
-                  ) : null}
-                </div>
+          <div className="flex min-w-0 items-center gap-3" data-clip-check>
+            <ProductThumb
+              partId={part.id}
+              name={part.name}
+              category={part.category}
+              imageUrl={part.imageUrl}
+              size="md"
+            />
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  {CATEGORY_LABELS[category]}
+                </span>
+                {part.specConfidence === "unverified" ? (
+                  <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.2 font-mono-spec text-[10px] text-[var(--muted)]">
+                    Unverified specs
+                  </span>
+                ) : null}
               </div>
-            ) : (
               <Link
-                href={`/parts/${category}?pick=1`}
-                onMouseEnter={() => warmCategory(category)}
-                onFocus={() => warmCategory(category)}
-                data-testid={`choose-${category}`}
-                className="no-print inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+                href={`/parts/${category}/${part.id}`}
+                className="block truncate text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
               >
-                <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{CHOOSE_CTA_LABELS[category]}</span>
+                {part.name}
               </Link>
-            )}
+              <div className="font-mono-spec text-[11px] text-[var(--muted)]">
+                {formatKeySpec(part)}
+              </div>
+            </div>
           </div>
 
-          {part ? (
-            <div className="hidden font-mono-spec text-xs text-[var(--muted)] md:order-3 md:block">
-              {formatKeySpec(part)}
-            </div>
-          ) : null}
-
-          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:order-5 md:block">
+          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:block">
             {storeUrl && storeId ? (
               <a
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--telemetry)]"
               >
-                <RetailerLogo retailerId={storeId} name={storeName} size={18} />
+                <RetailerLogo retailerId={storeId} name={storeName} size={16} />
                 <span className="truncate">{storeName}</span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
             ) : (
-              storeName
+              <span>{storeName}</span>
             )}
           </div>
 
-          <div className="no-print flex items-center justify-end gap-1.5 md:order-6">
-            {part ? (
-              <>
-                <Link
-                  href={`/parts/${category}?pick=1`}
-                  onMouseEnter={() => warmCategory(category)}
-                  onFocus={() => warmCategory(category)}
-                  data-testid={`choose-${category}`}
-                  className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  Change
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => removeSinglePart(category as SingleSlot)}
-                  aria-label={`Remove ${CATEGORY_LABELS[category]}`}
-                  data-testid={`remove-${category}`}
-                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </>
-            ) : null}
+          {isUncovered ? (
+            <div
+              data-testid={`row-price-unavailable-${category}`}
+              className="text-right font-mono-spec text-xs text-[var(--status-warn)]"
+            >
+              —
+            </div>
+          ) : (
+            <div
+              data-price
+              className="tabular-nums text-right text-sm font-semibold text-[var(--text)]"
+            >
+              {formatINR(displayPrice ?? 0)}
+            </div>
+          )}
+
+          <div className="no-print col-span-2 flex items-center justify-end gap-1.5 md:col-span-1">
+            <Link
+              href={`/parts/${category}?pick=1`}
+              onMouseEnter={() => warmCategory(category)}
+              onFocus={() => warmCategory(category)}
+              data-testid={`choose-${category}`}
+              className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              Swap
+            </Link>
+            <button
+              type="button"
+              onClick={() => removeSinglePart(category as SingleSlot)}
+              aria-label={`Remove ${CATEGORY_LABELS[category]}`}
+              data-testid={`remove-${category}`}
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
       );
@@ -778,29 +789,30 @@ export function BuilderClient({
           key={category}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] md:gap-2.5"
+          className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
-            <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-            <span>{CATEGORY_LABELS[category]}</span>
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg)] text-[var(--muted)]">
+              <SlotIcon className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0" data-clip-check>
+              <div className="text-sm font-medium text-[var(--text)]">
+                {CATEGORY_LABELS[category]}
+              </div>
+              <div className="truncate text-xs text-[var(--muted)]">{EMPTY_PROMPTS[category]}</div>
+            </div>
           </div>
-          <div className="hidden text-right font-mono-spec text-xs text-[var(--muted)] md:order-4 md:block">
-            —
-          </div>
-          <div className="text-xs md:order-2 md:col-span-2 md:text-sm" data-clip-check>
-            <Link
-              href={`/parts/${category}?pick=1`}
-              onMouseEnter={() => warmCategory(category)}
-              onFocus={() => warmCategory(category)}
-              data-testid={`choose-${category}`}
-              className="no-print inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
-            >
-              <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{CHOOSE_CTA_LABELS[category]}</span>
-            </Link>
-          </div>
-          <div className="hidden text-xs text-[var(--muted)] md:order-5 md:block">—</div>
-          <div className="hidden md:order-6 md:block" />
+
+          <Link
+            href={`/parts/${category}?pick=1`}
+            onMouseEnter={() => warmCategory(category)}
+            onFocus={() => warmCategory(category)}
+            data-testid={`choose-${category}`}
+            className="no-print inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)]"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Add {CATEGORY_LABELS[category].split(" ")[0]}</span>
+          </Link>
         </div>
       );
     }
@@ -823,56 +835,24 @@ export function BuilderClient({
           key={`${category}-${entry.id}`}
           data-testid="build-row"
           data-slot={category}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] md:gap-2.5"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-l-2 border-l-[var(--accent)] px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.6fr)_124px_92px_94px]"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
-            {idx === 0 ? (
-              <>
-                <SlotIcon className="h-4 w-4 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-                <span>{CATEGORY_LABELS[category]}</span>
-              </>
+          <div className="flex min-w-0 items-center gap-3" data-clip-check>
+            {part ? (
+              <ProductThumb
+                partId={part.id}
+                name={part.name}
+                category={part.category}
+                imageUrl={part.imageUrl}
+                size="md"
+              />
             ) : null}
-          </div>
-
-          {isUncovered ? (
-            <div
-              data-testid={`row-price-unavailable-${category}-${entry.id}`}
-              className="text-right font-mono-spec text-xs text-[var(--status-warn)] md:order-4"
-            >
-              —
-            </div>
-          ) : (
-            <div
-              data-price
-              className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-4"
-            >
-              {formatINR(linePrice ?? 0)}
-            </div>
-          )}
-
-          <div className="min-w-0 text-xs md:order-2 md:text-sm" data-clip-check>
-            <div className="flex items-center gap-2.5">
-              {part ? (
-                <ProductThumb
-                  partId={part.id}
-                  name={part.name}
-                  category={part.category}
-                  imageUrl={part.imageUrl}
-                  size="sm"
-                />
-              ) : null}
-              <div className="flex min-w-0 flex-wrap items-center gap-2">
-                {part ? (
-                  <Link
-                    href={`/parts/${category}/${part.id}`}
-                    className="font-medium text-[var(--text)] hover:text-[var(--accent)]"
-                  >
-                    {part.name}
-                  </Link>
-                ) : (
-                  <span className="font-medium text-[var(--text)]">{entry.id}</span>
-                )}
-                <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--text-secondary)]">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  {CATEGORY_LABELS[category]}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-1.5 py-0.2 font-mono-spec text-[10px] text-[var(--text-secondary)]">
                   <button
                     type="button"
                     aria-label={`Decrease quantity for ${part?.name ?? entry.id}`}
@@ -892,31 +872,58 @@ export function BuilderClient({
                   </button>
                 </span>
               </div>
+              {part ? (
+                <Link
+                  href={`/parts/${category}/${part.id}`}
+                  className="block truncate text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                >
+                  {part.name}
+                </Link>
+              ) : (
+                <span className="block truncate text-sm font-medium text-[var(--text)]">
+                  {entry.id}
+                </span>
+              )}
+              <div className="font-mono-spec text-[11px] text-[var(--muted)]">
+                {part ? formatKeySpec(part) : "—"}
+              </div>
             </div>
           </div>
 
-          <div className="hidden font-mono-spec text-xs text-[var(--muted)] md:order-3 md:block">
-            {part ? formatKeySpec(part) : "—"}
-          </div>
-
-          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:order-5 md:block">
+          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:block">
             {storeUrl && storeId ? (
               <a
                 href={storeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--telemetry)]"
               >
-                <RetailerLogo retailerId={storeId} name={storeName} size={18} />
+                <RetailerLogo retailerId={storeId} name={storeName} size={16} />
                 <span className="truncate">{storeName}</span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
             ) : (
-              storeName
+              <span>{storeName}</span>
             )}
           </div>
 
-          <div className="no-print flex items-center justify-end gap-1.5 md:order-6">
+          {isUncovered ? (
+            <div
+              data-testid={`row-price-unavailable-${category}-${entry.id}`}
+              className="text-right font-mono-spec text-xs text-[var(--status-warn)]"
+            >
+              —
+            </div>
+          ) : (
+            <div
+              data-price
+              className="tabular-nums text-right text-sm font-semibold text-[var(--text)]"
+            >
+              {formatINR(linePrice ?? 0)}
+            </div>
+          )}
+
+          <div className="no-print col-span-2 flex items-center justify-end gap-1.5 md:col-span-1">
             {idx === entries.length - 1 ? (
               <Link
                 href={`/parts/${category}?pick=1`}
@@ -925,7 +932,7 @@ export function BuilderClient({
                 data-testid={`choose-${category}`}
                 className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                <Plus className="h-3 w-3" aria-hidden="true" />
                 <span>Add</span>
               </Link>
             ) : null}
@@ -944,7 +951,7 @@ export function BuilderClient({
     });
   };
 
-  const StatusBannerIcon = compatBadge.Icon;
+  const StatusIcon = compatMeta.Icon;
 
   return (
     <div className="space-y-5">
@@ -968,36 +975,121 @@ export function BuilderClient({
         </div>
       </div>
 
-      {/* Header with inline editable build name */}
-      <div className="no-print flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-semibold tracking-tight text-[var(--text)] sm:text-2xl">
-              System Builder
-            </h1>
-            <span
-              data-testid="core-count-pill"
-              className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono-spec text-xs tabular-nums text-[var(--text-secondary)]"
-            >
-              {coreSelectedCount} / 8 core selected
-            </span>
+      {/* Original RigCraft Workbench Header + Compact Telemetry Tiles (Not a PCPartPicker top bar) */}
+      <section
+        data-layout-check
+        aria-label="Workbench header and telemetry"
+        className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
+      >
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Rig Workbench
+              </span>
+              <span
+                data-testid="core-count-pill"
+                className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono-spec text-[11px] tabular-nums text-[var(--text-secondary)]"
+              >
+                {coreSelectedCount} / 8 core selected
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Pencil className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+              <input
+                type="text"
+                value={build.name ?? ""}
+                onChange={(e) => setBuildName(e.target.value)}
+                maxLength={60}
+                aria-label="Build title"
+                placeholder="Untitled Indian PC Rig (click to rename)..."
+                data-testid="build-name-input"
+                className="w-full max-w-lg rounded border border-transparent bg-transparent px-1 py-0.5 text-lg font-semibold tracking-tight text-[var(--text)] placeholder:text-[var(--muted)] hover:border-[var(--border)] focus:border-[var(--accent)] focus:bg-[var(--bg)] focus:outline-none sm:text-xl"
+              />
+            </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <Pencil className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-            <input
-              type="text"
-              value={build.name ?? ""}
-              onChange={(e) => setBuildName(e.target.value)}
-              maxLength={60}
-              aria-label="Build title"
-              placeholder="Name your build (e.g. ₹1.2L 1440p Gaming Rig)..."
-              data-testid="build-name-input"
-              className="w-full max-w-md rounded border border-transparent bg-transparent px-1.5 py-0.5 text-sm text-[var(--text-secondary)] placeholder:text-[var(--muted)] hover:border-[var(--border)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:text-[var(--text)] focus:outline-none"
-            />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setHistoryModalOpen(true)}
+              data-testid="open-history-btn"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <History className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>History</span>
+              {history.length > 0 ? (
+                <span className="rounded bg-[var(--accent-soft)] px-1.5 font-mono-spec text-[10px] font-semibold text-[var(--accent)] tabular-nums">
+                  {history.length}
+                </span>
+              ) : null}
+            </button>
+
+            {hasParts ? (
+              <button
+                type="button"
+                onClick={clearBuild}
+                data-testid="clear-build-btn"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+            ) : null}
           </div>
         </div>
-      </div>
+
+        {/* 4 Telemetry Stat Tiles */}
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          <div
+            data-testid="compat-status-banner"
+            className={`rounded-lg border bg-[var(--bg)] px-3.5 py-2.5 ${compatMeta.tileBorder}`}
+          >
+            <div className="font-mono-spec text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              Compatibility
+            </div>
+            <div
+              className={`mt-1 flex items-center gap-1.5 text-xs font-semibold ${compatMeta.tileText}`}
+            >
+              <StatusIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{compatMeta.summary}</span>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div className="flex items-center justify-between font-mono-spec text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              <span>Peak Load</span>
+              <Zap className="h-3 w-3 text-[var(--telemetry)]" aria-hidden="true" />
+            </div>
+            <div className="mt-1 font-mono-spec text-xs font-semibold tabular-nums text-[var(--text)]">
+              {evaluation.power.dcPeakW} W
+              {evaluation.power.psuWattageW
+                ? ` / ${evaluation.power.psuWattageW} W PSU`
+                : evaluation.power.dcPeakW > 0
+                  ? ` (Rec ${evaluation.power.recommendedPsuW}W)`
+                  : ""}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+            <div className="font-mono-spec text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              India UPS Sizing
+            </div>
+            <div className="mt-1 truncate font-mono-spec text-xs font-semibold tabular-nums text-[var(--text)]">
+              {recommendedUpsText}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2.5">
+            <div className="font-mono-spec text-[10px] uppercase tracking-wider text-[var(--accent)]">
+              Best Live Total
+            </div>
+            <div data-price className="mt-0.5 tabular-nums text-base font-bold text-[var(--text)]">
+              {formatINR(totalPriceInr)}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {toastMsg ? (
         <div
@@ -1060,22 +1152,237 @@ export function BuilderClient({
           </span>
         </div>
         <div className="font-mono-spec text-xs text-[var(--muted)] tabular-nums">
-          {evaluation.power.dcPeakW} W · {compatBadge.label}
+          {evaluation.power.dcPeakW} W · {compatMeta.label}
         </div>
       </div>
 
-      {/* PCPartPicker-inspired Permalink + Multi-Markup + History Toolbar + Attached Compatibility/Wattage Strip */}
-      <section
-        data-layout-check
-        aria-label="Build actions and compatibility status"
-        className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
-      >
-        {/* Row 1: Permalink Box + Markup Formats + History + PNG/PDF */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5">
-          {/* Permalink URL Box (PCPartPicker style) */}
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:max-w-md">
-            <div className="flex min-w-0 flex-1 items-center rounded-md border border-[var(--border)] bg-[var(--bg)]">
-              <span className="flex shrink-0 items-center pl-2.5 text-[var(--muted)]">
+      {/* Main 2-Column Layout: Grouped Architecture Cards (Left) + Cart & Share/Export Rail (Right) */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_316px] lg:items-start">
+        <div className="space-y-4">
+          {/* Group 1: Compute Platform */}
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+            <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5">
+              <span className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                01 · Compute Platform
+              </span>
+              <span className="font-mono-spec text-[10px] text-[var(--muted)]">
+                CPU · Cooler · Motherboard · RAM
+              </span>
+            </div>
+            <div className="divide-y divide-[var(--border)]">
+              {PLATFORM_SLOTS.map((category) => renderSlotRows(category))}
+            </div>
+          </div>
+
+          {/* Group 2: Graphics, Storage & Power */}
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+            <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5">
+              <span className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                02 · Graphics, Storage &amp; Chassis
+              </span>
+              <span className="font-mono-spec text-[10px] text-[var(--muted)]">
+                GPU · Storage · Case · PSU
+              </span>
+            </div>
+            <div className="divide-y divide-[var(--border)]">
+              {CHASSIS_SLOTS.map((category) => renderSlotRows(category))}
+            </div>
+          </div>
+
+          {/* Group 3: India Power Backup & Display */}
+          <details
+            data-testid="secondary-slots"
+            open={secondarySelectedCount > 0 ? true : undefined}
+            className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]">
+              <span className="flex items-center gap-2">
+                <BatteryCharging className="h-4 w-4 text-[var(--telemetry)]" aria-hidden="true" />
+                <span>03 · Power Backup &amp; Display (UPS, Monitor)</span>
+                {secondarySelectedCount > 0 ? (
+                  <span className="rounded bg-[var(--telemetry-bg)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--telemetry)]">
+                    {secondarySelectedCount} selected
+                  </span>
+                ) : null}
+              </span>
+              <ChevronDown className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
+            </summary>
+            <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+              {SECONDARY_CATEGORIES.map((category) => renderSlotRows(category))}
+            </div>
+          </details>
+
+          <CompatPanel issues={evaluation.issues} />
+        </div>
+
+        {/* Sticky Right Command Rail: Cart Optimizer + Share Link & Multi-Format Export Hub */}
+        <aside
+          data-testid="build-summary"
+          data-layout-check
+          aria-label="Build summary, share and export"
+          className="print-break-avoid space-y-4 lg:sticky lg:top-5"
+        >
+          {/* Card 1: Cart Optimizer & Store Split */}
+          <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
+                Cart Total
+              </span>
+              <span
+                data-testid="summary-total-price"
+                data-price
+                className="tabular-nums text-2xl font-bold text-[var(--text)]"
+              >
+                {formatINR(totalPriceInr)}
+              </span>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[var(--muted)]">Compatibility</span>
+                <span
+                  data-testid="summary-compat-pill"
+                  className={`rounded px-2 py-0.5 font-mono-spec font-semibold ${compatMeta.pillCls}`}
+                >
+                  {compatMeta.label}
+                </span>
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-2.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--muted)]">Peak Load</span>
+                  <span
+                    data-testid="summary-wattage"
+                    className="font-mono-spec font-semibold tabular-nums text-[var(--text)]"
+                  >
+                    {evaluation.power.dcPeakW} W
+                    {evaluation.power.psuWattageW ? ` / ${evaluation.power.psuWattageW} W` : ""}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-elevated)]">
+                  <div
+                    className={`h-full ${
+                      rawWattagePct > 100
+                        ? "bg-[var(--status-err)]"
+                        : rawWattagePct > 80
+                          ? "bg-[var(--status-warn)]"
+                          : "bg-[var(--telemetry)]"
+                    }`}
+                    style={{ width: `${wattageBarWidth}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-start justify-between gap-2">
+                <span className="shrink-0 text-[var(--muted)]">UPS Sizing</span>
+                <span
+                  data-testid="summary-ups"
+                  className="text-right font-mono-spec tabular-nums text-[var(--text)]"
+                >
+                  {recommendedUpsText}
+                </span>
+              </div>
+            </div>
+
+            {cartItems.length > 0 ? (
+              <div className="space-y-3 border-t border-[var(--border)] pt-3">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium text-[var(--muted)]">Store Strategy</span>
+                    <span
+                      data-testid="optimizer-stores-count"
+                      className="font-mono-spec text-[11px] text-[var(--text-secondary)]"
+                    >
+                      {activeOpt.storesUsed.length}{" "}
+                      {activeOpt.storesUsed.length === 1 ? "store" : "stores"}
+                    </span>
+                  </div>
+                  <div className="no-print grid grid-cols-3 gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
+                    {(
+                      [
+                        ["split", "Split"],
+                        ["best_two", "Best 2"],
+                        ["single_store", "Single"],
+                      ] as const
+                    ).map(([modeKey, label]) => (
+                      <button
+                        key={modeKey}
+                        type="button"
+                        onClick={() => setOptMode(modeKey)}
+                        data-testid={`opt-mode-${modeKey}`}
+                        aria-pressed={optMode === modeKey}
+                        className={`rounded px-1.5 py-1 font-medium transition-colors ${
+                          optMode === modeKey
+                            ? "bg-[var(--accent)] text-[var(--accent-fg)]"
+                            : "text-[var(--muted)] hover:text-[var(--text)]"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {storeBreakdown.length > 0 ? (
+                  <ul className="space-y-1.5 border-t border-[var(--border)] pt-2.5 text-xs">
+                    {storeBreakdown.map((st) => (
+                      <li key={st.retailerId} className="flex items-center justify-between gap-2">
+                        <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--text-secondary)]">
+                          <RetailerLogo retailerId={st.retailerId} name={st.name} size={15} />
+                          <span className="truncate">{st.name}</span>
+                          <span className="font-mono-spec text-[10px] text-[var(--muted)]">
+                            ({st.count})
+                          </span>
+                        </span>
+                        <span
+                          data-price
+                          className="shrink-0 font-mono-spec tabular-nums text-[var(--text)]"
+                        >
+                          {formatINR(st.total)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+
+                {activeOpt.uncoveredPartIds.length > 0 ? (
+                  <p
+                    data-testid="optimizer-uncovered"
+                    className="font-mono-spec text-[11px] text-[var(--status-warn)]"
+                  >
+                    {activeOpt.uncoveredPartIds.length} item(s) unavailable in this mode.
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="border-t border-[var(--border)] pt-3 text-xs leading-relaxed text-[var(--muted)]">
+                Add parts to compare split, best-2, or single-store carts across 14 Indian
+                retailers.
+              </p>
+            )}
+          </div>
+
+          {/* Card 2: Share Link & Multi-Format Export Hub (Relocated from top bar into right rail) */}
+          <div className="no-print space-y-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+                <Share2 className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <span>Share &amp; Export</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleShareBuild}
+                disabled={!hasParts || sharing}
+                data-testid="share-build-btn"
+                className="font-mono-spec text-[11px] font-medium text-[var(--accent)] hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {sharing ? "Saving..." : savedSlug ? `/b/${savedSlug}` : "Mint Short URL"}
+              </button>
+            </div>
+
+            {/* Permalink Input + Copy + Open */}
+            <div className="flex items-center rounded-md border border-[var(--border)] bg-[var(--bg)]">
+              <span className="pl-2.5 text-[var(--muted)]">
                 <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <input
@@ -1095,7 +1402,7 @@ export function BuilderClient({
                 data-testid="copy-link-btn"
                 data-encoded-link={encodedParam}
                 title="Copy permalink"
-                className="inline-flex h-7 shrink-0 items-center gap-1 border-l border-[var(--border)] px-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-7 shrink-0 items-center border-l border-[var(--border)] px-2 text-[var(--text-secondary)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {copiedLink ? (
                   <Check className="h-3.5 w-3.5 text-[var(--status-ok)]" aria-hidden="true" />
@@ -1108,7 +1415,7 @@ export function BuilderClient({
                   href={savedSlug ? `/b/${savedSlug}` : `/build?l=${encodedParam}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open build permalink in new tab"
+                  aria-label="Visit build permalink"
                   data-testid="open-permalink-btn"
                   title="Visit permalink"
                   className="inline-flex h-7 shrink-0 items-center border-l border-[var(--border)] px-2 text-[var(--text-secondary)] hover:text-[var(--accent)]"
@@ -1118,339 +1425,61 @@ export function BuilderClient({
               ) : null}
             </div>
 
-            <button
-              type="button"
-              onClick={handleShareBuild}
-              disabled={!hasParts || sharing}
-              data-testid="share-build-btn"
-              title="Create short /b/... link"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">{sharing ? "Saving..." : "Short URL"}</span>
-            </button>
-          </div>
-
-          {/* Right: Multi-Markup strip + PNG + PDF + History + Clear */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
-              <span className="hidden items-center gap-1 px-2 font-medium text-[var(--muted)] xl:inline-flex">
-                <Code2 className="h-3 w-3" aria-hidden="true" />
-                <span>Markup:</span>
-              </span>
-              {(
-                [
-                  ["reddit", "Reddit"],
-                  ["plain", "Text"],
-                  ["bbcode", "BBCode"],
-                  ["html", "HTML"],
-                  ["csv", "CSV"],
-                ] as const
-              ).map(([tabKey, label]) => (
-                <button
-                  key={tabKey}
-                  type="button"
-                  onClick={() => openMarkupWithTab(tabKey)}
-                  disabled={!hasParts}
-                  data-testid={tabKey === "reddit" ? "open-markup-btn" : `open-markup-${tabKey}`}
-                  className="rounded px-2 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleDownloadPng}
-              disabled={!hasParts || downloadingPng}
-              data-testid="download-png-btn"
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{downloadingPng ? "PNG..." : "PNG"}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handlePrintPdf}
-              disabled={!hasParts}
-              data-testid="print-pdf-btn"
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>PDF</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setHistoryModalOpen(true)}
-              data-testid="open-history-btn"
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-            >
-              <History className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>History</span>
-              {history.length > 0 ? (
-                <span className="rounded bg-[var(--accent-soft)] px-1 font-mono-spec text-[10px] font-semibold text-[var(--accent)] tabular-nums">
-                  {history.length}
-                </span>
-              ) : null}
-            </button>
-
-            {hasParts ? (
+            {/* Visual Sheet Export Buttons */}
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={clearBuild}
-                data-testid="clear-build-btn"
-                title="Clear all selected parts"
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--status-err)] hover:text-[var(--status-err)]"
+                onClick={handleDownloadPng}
+                disabled={!hasParts || downloadingPng}
+                data-testid="download-png-btn"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
               >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Clear</span>
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{downloadingPng ? "Rendering..." : "PNG Sheet"}</span>
               </button>
-            ) : null}
-          </div>
-        </div>
 
-        {/* Attached full-width color-coded compatibility & wattage strip */}
-        <div className="flex flex-col sm:flex-row">
-          <div
-            data-testid="compat-status-banner"
-            className={`flex flex-1 items-center gap-2 px-4 py-2.5 text-xs font-medium ${compatBadge.bannerBg}`}
-          >
-            <StatusBannerIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{compatBadge.bannerText}</span>
-          </div>
-
-          <div className="flex shrink-0 items-center justify-between gap-2 bg-[var(--banner-watt-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--banner-watt-fg)] sm:justify-end">
-            <span className="inline-flex items-center gap-1.5">
-              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Estimated Wattage:</span>
-            </span>
-            <span className="font-mono-spec tabular-nums">
-              {evaluation.power.dcPeakW} W
-              {evaluation.power.psuWattageW ? ` / ${evaluation.power.psuWattageW} W` : ""}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
-        <div className="space-y-4">
-          <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-            <div className="hidden grid-cols-[132px_minmax(0,1fr)_110px_82px_114px_100px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
-              <span>Component</span>
-              <span>Selection</span>
-              <span>Key Spec</span>
-              <span className="text-right">Price</span>
-              <span>Retailer</span>
-              <span className="no-print text-right">Action</span>
-            </div>
-
-            <div className="divide-y divide-[var(--border)]">
-              {CORE_CATEGORIES.map((category) => renderSlotRows(category))}
-            </div>
-
-            <div className="flex items-center justify-between border-t border-[var(--border-strong)] bg-[var(--surface-elevated)] px-4 py-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                Estimated Total ({cartItems.reduce((s, x) => s + x.qty, 0)}{" "}
-                {cartItems.reduce((s, x) => s + x.qty, 0) === 1 ? "item" : "items"})
-              </span>
-              <span data-price className="tabular-nums text-base font-bold text-[var(--text)]">
-                {formatINR(totalPriceInr)}
-              </span>
-            </div>
-          </div>
-
-          <details
-            data-testid="secondary-slots"
-            open={secondarySelectedCount > 0 ? true : undefined}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)]"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]">
-              <span className="flex items-center gap-2">
-                <BatteryCharging className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span>Power backup &amp; display (UPS, Monitor)</span>
-                {secondarySelectedCount > 0 ? (
-                  <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono-spec text-[11px] text-[var(--accent)]">
-                    {secondarySelectedCount} selected
-                  </span>
-                ) : null}
-              </span>
-              <ChevronDown className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
-            </summary>
-            <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-              {SECONDARY_CATEGORIES.map((category) => renderSlotRows(category))}
-            </div>
-          </details>
-
-          <CompatPanel issues={evaluation.issues} />
-        </div>
-
-        <aside
-          data-testid="build-summary"
-          data-layout-check
-          aria-label="Build summary"
-          className="print-break-avoid space-y-4 overflow-hidden rounded-lg border border-[var(--border)] border-t-2 border-t-[var(--accent)] bg-[var(--surface)] p-4 lg:sticky lg:top-5"
-        >
-          <div className="flex items-baseline justify-between border-b border-[var(--border)] pb-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-              Estimated Total
-            </span>
-            <span
-              data-testid="summary-total-price"
-              data-price
-              className="tabular-nums text-2xl font-bold text-[var(--text)]"
-            >
-              {formatINR(totalPriceInr)}
-            </span>
-          </div>
-
-          <div className="space-y-3 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[var(--muted)]">Compatibility</span>
-              <span
-                data-testid="summary-compat-pill"
-                className={`rounded px-2 py-0.5 font-mono-spec font-semibold ${compatBadge.cls}`}
+              <button
+                type="button"
+                onClick={handlePrintPdf}
+                disabled={!hasParts}
+                data-testid="print-pdf-btn"
+                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45"
               >
-                {compatBadge.label}
-              </span>
+                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Print / PDF</span>
+              </button>
             </div>
 
-            <div className="space-y-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] p-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-[var(--muted)]">Peak Load</span>
-                <span
-                  data-testid="summary-wattage"
-                  className="font-mono-spec font-semibold tabular-nums text-[var(--text)]"
-                >
-                  {evaluation.power.dcPeakW} W
-                  {evaluation.power.psuWattageW ? ` / ${evaluation.power.psuWattageW} W` : ""}
-                </span>
+            {/* Markup Format Matrix */}
+            <div className="space-y-1.5 border-t border-[var(--border)] pt-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--muted)]">
+                <Code2 className="h-3 w-3" aria-hidden="true" />
+                <span>Copy Formatted Markup</span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-elevated)]">
-                <div
-                  className={`h-full ${
-                    rawWattagePct > 100
-                      ? "bg-[var(--status-err)]"
-                      : rawWattagePct > 80
-                        ? "bg-[var(--status-warn)]"
-                        : "bg-[var(--accent)]"
-                  }`}
-                  style={{ width: `${wattageBarWidth}%` }}
-                />
-              </div>
-              {evaluation.power.dcPeakW > 0 && !evaluation.power.psuWattageW ? (
-                <div className="font-mono-spec text-[11px] text-[var(--muted)]">
-                  Recommended PSU: {evaluation.power.recommendedPsuW} W
-                </div>
-              ) : null}
-            </div>
-
-            <div className="flex items-start justify-between gap-2">
-              <span className="shrink-0 text-[var(--muted)]">UPS Sizing</span>
-              <span
-                data-testid="summary-ups"
-                className="text-right font-mono-spec tabular-nums text-[var(--text)]"
-              >
-                {recommendedUpsText}
-              </span>
-            </div>
-
-            {evaluation.radiatorPlacement ? (
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[var(--muted)]">AIO Placement</span>
-                <span className="font-mono-spec capitalize text-[var(--text)]">
-                  {evaluation.radiatorPlacement} mount
-                </span>
-              </div>
-            ) : null}
-          </div>
-
-          {cartItems.length > 0 ? (
-            <div className="space-y-3 border-t border-[var(--border)] pt-3">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[var(--muted)]">Cart Optimizer</span>
-                  <span
-                    data-testid="optimizer-stores-count"
-                    className="font-mono-spec text-[11px] text-[var(--text-secondary)]"
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    ["reddit", "Reddit"],
+                    ["plain", "WhatsApp"],
+                    ["bbcode", "BBCode"],
+                    ["html", "HTML"],
+                    ["csv", "CSV"],
+                  ] as const
+                ).map(([tabKey, label]) => (
+                  <button
+                    key={tabKey}
+                    type="button"
+                    onClick={() => openMarkupWithTab(tabKey)}
+                    disabled={!hasParts}
+                    data-testid={tabKey === "reddit" ? "open-markup-btn" : `open-markup-${tabKey}`}
+                    className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    {activeOpt.storesUsed.length}{" "}
-                    {activeOpt.storesUsed.length === 1 ? "store" : "stores"}
-                  </span>
-                </div>
-                <div className="no-print grid grid-cols-3 gap-1 rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-[11px]">
-                  {(
-                    [
-                      ["split", "Split"],
-                      ["best_two", "Best 2"],
-                      ["single_store", "Single"],
-                    ] as const
-                  ).map(([modeKey, label]) => (
-                    <button
-                      key={modeKey}
-                      type="button"
-                      onClick={() => setOptMode(modeKey)}
-                      data-testid={`opt-mode-${modeKey}`}
-                      aria-pressed={optMode === modeKey}
-                      className={`rounded px-1.5 py-1 font-medium transition-colors ${
-                        optMode === modeKey
-                          ? "bg-[var(--accent)] text-[var(--accent-fg)]"
-                          : "text-[var(--muted)] hover:text-[var(--text)]"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+                    {label}
+                  </button>
+                ))}
               </div>
-
-              {storeBreakdown.length > 0 ? (
-                <div className="space-y-1.5 border-t border-[var(--border)] pt-2.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--muted)]">
-                    Store Split
-                  </div>
-                  <ul className="space-y-1.5 text-xs">
-                    {storeBreakdown.map((st) => (
-                      <li key={st.retailerId} className="flex items-center justify-between gap-2">
-                        <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--text-secondary)]">
-                          <RetailerLogo retailerId={st.retailerId} name={st.name} size={16} />
-                          <span className="truncate">{st.name}</span>
-                          <span className="font-mono-spec text-[10px] text-[var(--muted)]">
-                            ({st.count})
-                          </span>
-                        </span>
-                        <span
-                          data-price
-                          className="shrink-0 font-mono-spec tabular-nums text-[var(--text)]"
-                        >
-                          {formatINR(st.total)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {activeOpt.uncoveredPartIds.length > 0 ? (
-                <p
-                  data-testid="optimizer-uncovered"
-                  className="font-mono-spec text-[11px] text-[var(--status-warn)]"
-                >
-                  {activeOpt.uncoveredPartIds.length} item(s) unavailable in this mode.
-                </p>
-              ) : null}
-              <p className="text-[11px] text-[var(--muted)]">
-                Shipping not included · live in-stock Indian offers only.
-              </p>
             </div>
-          ) : (
-            <p className="border-t border-[var(--border)] pt-3 text-xs leading-relaxed text-[var(--muted)]">
-              Live prices across 14 Indian PC retailers with split, best-2, or single-store cart
-              optimization.
-            </p>
-          )}
+          </div>
         </aside>
       </div>
 
