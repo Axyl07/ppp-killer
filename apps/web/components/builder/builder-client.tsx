@@ -656,15 +656,15 @@ export function BuilderClient({
             data-slot={category}
             className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
           >
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg)] text-[var(--muted)]">
                 <SlotIcon className="h-4 w-4" aria-hidden="true" />
               </span>
-              <div className="min-w-0" data-clip-check>
+              <div className="min-w-0 flex-1" data-clip-check>
                 <div className="text-sm font-medium text-[var(--text)]">
                   {CATEGORY_LABELS[category]}
                 </div>
-                <div className="truncate text-xs text-[var(--muted)]">
+                <div className="break-words text-xs text-[var(--muted)]">
                   {EMPTY_PROMPTS[category]}
                 </div>
               </div>
@@ -691,7 +691,7 @@ export function BuilderClient({
           data-slot={category}
           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-l-2 border-l-[var(--accent)] px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.6fr)_124px_92px_94px]"
         >
-          <div className="flex min-w-0 items-center gap-3" data-clip-check>
+          <div className="flex min-w-0 items-center gap-3 overflow-hidden" data-clip-check>
             <ProductThumb
               partId={part.id}
               name={part.name}
@@ -699,7 +699,7 @@ export function BuilderClient({
               imageUrl={part.imageUrl}
               size="md"
             />
-            <div className="min-w-0 space-y-0.5">
+            <div className="min-w-0 flex-1 space-y-0.5 overflow-hidden">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {CATEGORY_LABELS[category]}
@@ -712,17 +712,17 @@ export function BuilderClient({
               </div>
               <Link
                 href={`/parts/${category}/${part.id}`}
-                className="block truncate text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                className="block break-words [overflow-wrap:anywhere] text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
               >
                 {part.name}
               </Link>
-              <div className="font-mono-spec text-[11px] text-[var(--muted)]">
+              <div className="break-words font-mono-spec text-[11px] text-[var(--muted)]">
                 {formatKeySpec(part)}
               </div>
             </div>
           </div>
 
-          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:block">
+          <div className="hidden min-w-0 overflow-hidden text-xs text-[var(--muted)] md:block">
             {storeUrl && storeId ? (
               <a
                 href={storeUrl}
@@ -791,15 +791,17 @@ export function BuilderClient({
           data-slot={category}
           className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)]"
         >
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg)] text-[var(--muted)]">
               <SlotIcon className="h-4 w-4" aria-hidden="true" />
             </span>
-            <div className="min-w-0" data-clip-check>
+            <div className="min-w-0 flex-1" data-clip-check>
               <div className="text-sm font-medium text-[var(--text)]">
                 {CATEGORY_LABELS[category]}
               </div>
-              <div className="truncate text-xs text-[var(--muted)]">{EMPTY_PROMPTS[category]}</div>
+              <div className="break-words text-xs text-[var(--muted)]">
+                {EMPTY_PROMPTS[category]}
+              </div>
             </div>
           </div>
 
@@ -837,7 +839,7 @@ export function BuilderClient({
           data-slot={category}
           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-l-2 border-l-[var(--accent)] px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.6fr)_124px_92px_94px]"
         >
-          <div className="flex min-w-0 items-center gap-3" data-clip-check>
+          <div className="flex min-w-0 items-center gap-3 overflow-hidden" data-clip-check>
             {part ? (
               <ProductThumb
                 partId={part.id}
@@ -847,7 +849,7 @@ export function BuilderClient({
                 size="md"
               />
             ) : null}
-            <div className="min-w-0 space-y-0.5">
+            <div className="min-w-0 flex-1 space-y-0.5 overflow-hidden">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                   {CATEGORY_LABELS[category]}
@@ -875,22 +877,22 @@ export function BuilderClient({
               {part ? (
                 <Link
                   href={`/parts/${category}/${part.id}`}
-                  className="block truncate text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                  className="block break-words [overflow-wrap:anywhere] text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
                 >
                   {part.name}
                 </Link>
               ) : (
-                <span className="block truncate text-sm font-medium text-[var(--text)]">
+                <span className="block break-words [overflow-wrap:anywhere] text-sm font-medium leading-snug text-[var(--text)]">
                   {entry.id}
                 </span>
               )}
-              <div className="font-mono-spec text-[11px] text-[var(--muted)]">
+              <div className="break-words font-mono-spec text-[11px] text-[var(--muted)]">
                 {part ? formatKeySpec(part) : "—"}
               </div>
             </div>
           </div>
 
-          <div className="hidden min-w-0 text-xs text-[var(--muted)] md:block">
+          <div className="hidden min-w-0 overflow-hidden text-xs text-[var(--muted)] md:block">
             {storeUrl && storeId ? (
               <a
                 href={storeUrl}
@@ -1220,7 +1222,7 @@ export function BuilderClient({
           data-testid="build-summary"
           data-layout-check
           aria-label="Build summary, share and export"
-          className="print-break-avoid space-y-4 lg:sticky lg:top-5"
+          className="print-break-avoid rig-scroll space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1"
         >
           {/* Card 1: Cart Optimizer & Store Split */}
           <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">

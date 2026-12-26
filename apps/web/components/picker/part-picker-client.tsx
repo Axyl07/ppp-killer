@@ -170,24 +170,19 @@ function getFacetValues(category: PartCategory): {
   }
 }
 
-function StarRow({ stars, score, title }: { stars: number; score: number; title: string }) {
+function CompactRating({ score, title }: { score: number; title: string }) {
   return (
     <span
       role="img"
       title={title}
-      className="inline-flex items-center gap-0.5 text-[var(--status-warn)]"
+      className="inline-flex items-center gap-1 whitespace-nowrap font-mono-spec text-xs font-medium tabular-nums text-[var(--text)]"
       aria-label={`Rated ${score.toFixed(1)} out of 5`}
     >
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star
-          key={i}
-          className={`h-3 w-3 ${i <= stars ? "fill-current" : "text-[var(--border-strong)]"}`}
-          aria-hidden="true"
-        />
-      ))}
-      <span className="ml-1 font-mono-spec text-[10px] text-[var(--muted)] tabular-nums">
-        {score.toFixed(1)}
-      </span>
+      <Star
+        className="h-3.5 w-3.5 shrink-0 fill-current text-[var(--status-warn)]"
+        aria-hidden="true"
+      />
+      <span>{score.toFixed(1)}</span>
     </span>
   );
 }
@@ -273,10 +268,8 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     setShowAllBrands(false);
     setShowAllRetailers(false);
     setCurrentPage(1);
-    if (sortBy === "fwl_asc" && category !== "memory") {
-      setSortBy("relevance");
-    }
-  }, [initialConstraints, category, sortBy]);
+    setSortBy((prev) => (prev === "fwl_asc" && category !== "memory" ? "relevance" : prev));
+  }, [initialConstraints, category]);
 
   const catalogById = useMemo(() => {
     const map = new Map<string, CatalogSnapshotPart>();
@@ -776,16 +769,16 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
         </nav>
       </div>
 
-      {/* Flipped 2-Column Workbench: Product List on LEFT, Filter Rail on RIGHT */}
+      {/* Flipped 2-Column Workbench: Product List on LEFT, Scrollable Filter Rail on RIGHT */}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
         <aside
           data-layout-check
           aria-label="Part filters"
-          className="order-2 space-y-4 lg:sticky lg:top-5"
+          className="order-2 lg:sticky lg:top-4 lg:flex lg:max-h-[calc(100vh-2rem)] lg:flex-col"
         >
-          {/* Rich Filter Rail */}
-          <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--surface)]">
-            <div className="flex items-center justify-between px-4 py-3">
+          {/* Rich Scrollable Filter Rail */}
+          <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] lg:min-h-0">
+            <div className="flex shrink-0 items-center justify-between border-b border-[var(--border)] px-4 py-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
                 <SlidersHorizontal
                   className="h-3.5 w-3.5 text-[var(--accent)]"
@@ -811,297 +804,306 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
               ) : null}
             </div>
 
-            {/* Price Range Slider + Max Price Input + In Stock */}
-            <div className="space-y-3 p-4">
-              <DualRangeSlider
-                label="Price Range (INR)"
-                min={priceBounds[0]}
-                max={priceBounds[1]}
-                step={500}
-                value={effectivePriceRange}
-                onChange={(next) => {
-                  setPriceRange(next);
-                  setCurrentPage(1);
-                }}
-                formatValue={(v) => formatINR(v)}
-                testIdPrefix="picker-price-slider"
-              />
-
-              <label className="block space-y-1">
-                <span className="text-[11px] font-medium text-[var(--muted)]">
-                  Exact Max Price (INR)
-                </span>
-                <input
-                  type="number"
-                  min={0}
-                  step={1000}
-                  value={maxPriceInput}
-                  onChange={(e) => {
-                    setMaxPriceInput(e.target.value);
+            <div
+              data-testid="filter-rail-scroll"
+              className="rig-scroll divide-y divide-[var(--border)] lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
+            >
+              {/* Price Range Slider + Max Price Input + In Stock */}
+              <div className="space-y-3 p-4">
+                <DualRangeSlider
+                  label="Price Range (INR)"
+                  min={priceBounds[0]}
+                  max={priceBounds[1]}
+                  step={500}
+                  value={effectivePriceRange}
+                  onChange={(next) => {
+                    setPriceRange(next);
                     setCurrentPage(1);
                   }}
-                  placeholder="e.g. 50000"
-                  data-testid="picker-max-price"
-                  className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs tabular-nums text-[var(--text)] placeholder:text-[var(--muted)]"
+                  formatValue={(v) => formatINR(v)}
+                  testIdPrefix="picker-price-slider"
                 />
-              </label>
 
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--text)]">
-                <input
-                  type="checkbox"
-                  checked={inStockOnly}
-                  onChange={(e) => {
-                    setInStockOnly(e.target.checked);
-                    setCurrentPage(1);
-                  }}
-                  data-testid="in-stock-toggle"
-                  className="h-4 w-4 accent-[var(--accent)]"
-                />
-                <span>In stock only</span>
-              </label>
-            </div>
-
-            {/* Star Rating Filter */}
-            <details open className="group p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                <span>Rating</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="mt-2.5 space-y-1.5 text-xs">
-                {[
-                  { min: 0, label: "All ratings", count: categoryParts.length },
-                  { min: 5, label: "5 stars", count: ratingCounts[5] },
-                  { min: 4, label: "4+ stars", count: ratingCounts[4] },
-                  { min: 3, label: "3+ stars", count: ratingCounts[3] },
-                ].map((opt) => (
-                  <label
-                    key={opt.min}
-                    className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="picker-rating-filter"
-                        checked={minStars === opt.min}
-                        onChange={() => {
-                          setMinStars(opt.min);
-                          setCurrentPage(1);
-                        }}
-                        data-testid={`picker-rating-${opt.min}`}
-                        className="h-3.5 w-3.5 accent-[var(--accent)]"
-                      />
-                      {opt.min === 0 ? (
-                        <span>All</span>
-                      ) : (
-                        <span className="inline-flex items-center gap-0.5 text-[var(--status-warn)]">
-                          {[1, 2, 3, 4, 5].map((i) => (
-                            <Star
-                              key={i}
-                              className={`h-3 w-3 ${
-                                i <= opt.min ? "fill-current" : "text-[var(--border-strong)]"
-                              }`}
-                              aria-hidden="true"
-                            />
-                          ))}
-                          {opt.min < 5 ? (
-                            <span className="ml-0.5 text-[11px] text-[var(--muted)]">&amp; up</span>
-                          ) : null}
-                        </span>
-                      )}
-                    </span>
-                    <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
-                      {opt.count}
-                    </span>
-                  </label>
-                ))}
-                <p className="pt-1 text-[10px] leading-snug text-[var(--muted)]">
-                  RigCraft Score reflects hardware specs, latency/tier &amp; Indian store stock.
-                </p>
-              </div>
-            </details>
-
-            {/* Quick Facet (kept for keyboard & E2E compatibility) */}
-            {facetConfig ? (
-              <div className="p-4">
-                <label className="block space-y-1.5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                    Quick {facetConfig.label}
+                <label className="block space-y-1">
+                  <span className="text-[11px] font-medium text-[var(--muted)]">
+                    Exact Max Price (INR)
                   </span>
-                  <select
-                    value={facetValue}
+                  <input
+                    type="number"
+                    min={0}
+                    step={1000}
+                    value={maxPriceInput}
                     onChange={(e) => {
-                      setFacetValue(e.target.value);
+                      setMaxPriceInput(e.target.value);
                       setCurrentPage(1);
                     }}
-                    data-testid="picker-category-facet"
-                    className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
-                  >
-                    <option value="">Any</option>
-                    {facetConfig.options.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                    placeholder="e.g. 50000"
+                    data-testid="picker-max-price"
+                    className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs tabular-nums text-[var(--text)] placeholder:text-[var(--muted)]"
+                  />
+                </label>
+
+                <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--text)]">
+                  <input
+                    type="checkbox"
+                    checked={inStockOnly}
+                    onChange={(e) => {
+                      setInStockOnly(e.target.checked);
+                      setCurrentPage(1);
+                    }}
+                    data-testid="in-stock-toggle"
+                    className="h-4 w-4 accent-[var(--accent)]"
+                  />
+                  <span>In stock only</span>
                 </label>
               </div>
-            ) : null}
 
-            {/* Dynamic Category Range Sliders (Speed, FWL, CAS Latency, Core Count, Wattage, etc.) */}
-            {filterSchema.rangeSliders.map((def) => {
-              const bounds = sliderBounds[def.id];
-              if (!bounds) return null;
-              const currentVal = rangeFilters[def.id] ?? bounds;
-              return (
-                <div key={def.id} className="p-4">
-                  <DualRangeSlider
-                    label={def.label}
-                    min={bounds[0]}
-                    max={bounds[1]}
-                    step={def.step}
-                    value={currentVal}
-                    onChange={(next) => {
-                      setRangeFilters((prev) => ({ ...prev, [def.id]: next }));
-                      setCurrentPage(1);
-                    }}
-                    formatValue={def.format}
-                    testIdPrefix={`slider-${def.id}`}
-                  />
+              {/* Star Rating Filter */}
+              <details open className="group p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                  <span>Rating</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-2.5 space-y-1.5 text-xs">
+                  {[
+                    { min: 0, label: "All ratings", count: categoryParts.length },
+                    { min: 5, label: "5 stars", count: ratingCounts[5] },
+                    { min: 4, label: "4+ stars", count: ratingCounts[4] },
+                    { min: 3, label: "3+ stars", count: ratingCounts[3] },
+                  ].map((opt) => (
+                    <label
+                      key={opt.min}
+                      className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="picker-rating-filter"
+                          checked={minStars === opt.min}
+                          onChange={() => {
+                            setMinStars(opt.min);
+                            setCurrentPage(1);
+                          }}
+                          data-testid={`picker-rating-${opt.min}`}
+                          className="h-3.5 w-3.5 accent-[var(--accent)]"
+                        />
+                        {opt.min === 0 ? (
+                          <span>All</span>
+                        ) : (
+                          <span className="inline-flex items-center gap-0.5 text-[var(--status-warn)]">
+                            {[1, 2, 3, 4, 5].map((i) => (
+                              <Star
+                                key={i}
+                                className={`h-3 w-3 ${
+                                  i <= opt.min ? "fill-current" : "text-[var(--border-strong)]"
+                                }`}
+                                aria-hidden="true"
+                              />
+                            ))}
+                            {opt.min < 5 ? (
+                              <span className="ml-0.5 text-[11px] text-[var(--muted)]">
+                                &amp; up
+                              </span>
+                            ) : null}
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                        {opt.count}
+                      </span>
+                    </label>
+                  ))}
+                  <p className="pt-1 text-[10px] leading-snug text-[var(--muted)]">
+                    RigCraft Score reflects hardware specs, latency/tier &amp; Indian store stock.
+                  </p>
                 </div>
-              );
-            })}
+              </details>
 
-            {/* Dynamic Category Multi-Select Checkbox Groups (Type, Modules, Form Factor, Socket, etc.) */}
-            {filterSchema.checkboxGroups.map((grp) => {
-              const opts = checkboxOptions[grp.id] ?? [];
-              if (opts.length === 0) return null;
-              const activeVals = checkboxFilters[grp.id] ?? [];
-              return (
-                <details key={grp.id} open className="group p-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                    <span>
-                      {grp.label}
-                      {activeVals.length > 0 ? ` (${activeVals.length})` : ""}
+              {/* Quick Facet (kept for keyboard & E2E compatibility) */}
+              {facetConfig ? (
+                <div className="p-4">
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                      Quick {facetConfig.label}
                     </span>
-                    <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="mt-2.5 max-h-44 space-y-1.5 overflow-y-auto pr-1 text-xs">
-                    {opts.map((opt) => (
-                      <label
-                        key={opt.value}
-                        className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
-                      >
-                        <span className="inline-flex min-w-0 items-center gap-2">
-                          <input
-                            type="checkbox"
-                            checked={activeVals.includes(opt.value)}
-                            onChange={() => toggleGroupCheckbox(grp.id, opt.value)}
-                            data-testid={`filter-${grp.id}-${opt.value}`}
-                            className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
-                          />
-                          <span className="truncate">{opt.value}</span>
-                        </span>
-                        <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
-                          {opt.count}
-                        </span>
-                      </label>
-                    ))}
+                    <select
+                      value={facetValue}
+                      onChange={(e) => {
+                        setFacetValue(e.target.value);
+                        setCurrentPage(1);
+                      }}
+                      data-testid="picker-category-facet"
+                      className="w-full rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+                    >
+                      <option value="">Any</option>
+                      {facetConfig.options.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              ) : null}
+
+              {/* Dynamic Category Range Sliders (Speed, FWL, CAS Latency, Core Count, Wattage, etc.) */}
+              {filterSchema.rangeSliders.map((def) => {
+                const bounds = sliderBounds[def.id];
+                if (!bounds) return null;
+                const currentVal = rangeFilters[def.id] ?? bounds;
+                return (
+                  <div key={def.id} className="p-4">
+                    <DualRangeSlider
+                      label={def.label}
+                      min={bounds[0]}
+                      max={bounds[1]}
+                      step={def.step}
+                      value={currentVal}
+                      onChange={(next) => {
+                        setRangeFilters((prev) => ({ ...prev, [def.id]: next }));
+                        setCurrentPage(1);
+                      }}
+                      formatValue={def.format}
+                      testIdPrefix={`slider-${def.id}`}
+                    />
                   </div>
-                </details>
-              );
-            })}
+                );
+              })}
 
-            {/* Manufacturer (Brand) Multi-Select */}
-            <details open className="group p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                <span>
-                  Manufacturer
-                  {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ""}
-                </span>
-                <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="mt-2.5 space-y-1.5 text-xs">
-                {displayedBrands.map((b) => (
-                  <label
-                    key={b.id}
-                    className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
-                  >
-                    <span className="inline-flex min-w-0 items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={selectedBrands.includes(b.id)}
-                        onChange={() => toggleMulti(setSelectedBrands, b.id)}
-                        data-testid={`brand-checkbox-${b.id}`}
-                        className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
-                      />
-                      <span className="truncate">{b.name}</span>
-                    </span>
-                    <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
-                      {b.count}
-                    </span>
-                  </label>
-                ))}
-                {brandsInCat.length > 7 ? (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllBrands((v) => !v)}
-                    className="pt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
-                  >
-                    {showAllBrands ? "Show fewer" : `Show all ${brandsInCat.length} manufacturers`}
-                  </button>
-                ) : null}
-              </div>
-            </details>
+              {/* Dynamic Category Multi-Select Checkbox Groups (Type, Modules, Form Factor, Socket, etc.) */}
+              {filterSchema.checkboxGroups.map((grp) => {
+                const opts = checkboxOptions[grp.id] ?? [];
+                if (opts.length === 0) return null;
+                const activeVals = checkboxFilters[grp.id] ?? [];
+                return (
+                  <details key={grp.id} open className="group p-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                      <span>
+                        {grp.label}
+                        {activeVals.length > 0 ? ` (${activeVals.length})` : ""}
+                      </span>
+                      <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div className="mt-2.5 max-h-44 space-y-1.5 overflow-y-auto pr-1 text-xs">
+                      {opts.map((opt) => (
+                        <label
+                          key={opt.value}
+                          className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                        >
+                          <span className="inline-flex min-w-0 items-center gap-2">
+                            <input
+                              type="checkbox"
+                              checked={activeVals.includes(opt.value)}
+                              onChange={() => toggleGroupCheckbox(grp.id, opt.value)}
+                              data-testid={`filter-${grp.id}-${opt.value}`}
+                              className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
+                            />
+                            <span className="truncate">{opt.value}</span>
+                          </span>
+                          <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                            {opt.count}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </details>
+                );
+              })}
 
-            {/* Indian Retailers Multi-Select */}
-            <details open className="group p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                <span className="inline-flex items-center gap-1">
-                  <Store className="h-3 w-3" aria-hidden="true" />
+              {/* Manufacturer (Brand) Multi-Select */}
+              <details open className="group p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                   <span>
-                    Merchants
-                    {selectedRetailers.length > 0 ? ` (${selectedRetailers.length})` : ""}
+                    Manufacturer
+                    {selectedBrands.length > 0 ? ` (${selectedBrands.length})` : ""}
                   </span>
-                </span>
-                <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="mt-2.5 space-y-1.5 text-xs">
-                {displayedRetailers.map((r) => (
-                  <label
-                    key={r.id}
-                    className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
-                  >
-                    <span className="inline-flex min-w-0 items-center gap-1.5">
-                      <input
-                        type="checkbox"
-                        checked={selectedRetailers.includes(r.id)}
-                        onChange={() => toggleMulti(setSelectedRetailers, r.id)}
-                        data-testid={`retailer-checkbox-${r.id}`}
-                        className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
-                      />
-                      <RetailerLogo retailerId={r.id} name={r.name} size={14} />
-                      <span className="truncate">{r.name}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-2.5 space-y-1.5 text-xs">
+                  {displayedBrands.map((b) => (
+                    <label
+                      key={b.id}
+                      className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                    >
+                      <span className="inline-flex min-w-0 items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={selectedBrands.includes(b.id)}
+                          onChange={() => toggleMulti(setSelectedBrands, b.id)}
+                          data-testid={`brand-checkbox-${b.id}`}
+                          className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
+                        />
+                        <span className="truncate">{b.name}</span>
+                      </span>
+                      <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                        {b.count}
+                      </span>
+                    </label>
+                  ))}
+                  {brandsInCat.length > 7 ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllBrands((v) => !v)}
+                      className="pt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                    >
+                      {showAllBrands
+                        ? "Show fewer"
+                        : `Show all ${brandsInCat.length} manufacturers`}
+                    </button>
+                  ) : null}
+                </div>
+              </details>
+
+              {/* Indian Retailers Multi-Select */}
+              <details open className="group p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                  <span className="inline-flex items-center gap-1">
+                    <Store className="h-3 w-3" aria-hidden="true" />
+                    <span>
+                      Merchants
+                      {selectedRetailers.length > 0 ? ` (${selectedRetailers.length})` : ""}
                     </span>
-                    <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
-                      {r.count}
-                    </span>
-                  </label>
-                ))}
-                {retailersInCat.length > 6 ? (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllRetailers((v) => !v)}
-                    className="pt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
-                  >
-                    {showAllRetailers ? "Show fewer" : `Show all ${retailersInCat.length} stores`}
-                  </button>
-                ) : null}
-              </div>
-            </details>
+                  </span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)] transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-2.5 space-y-1.5 text-xs">
+                  {displayedRetailers.map((r) => (
+                    <label
+                      key={r.id}
+                      className="flex cursor-pointer items-center justify-between gap-2 text-[var(--text)]"
+                    >
+                      <span className="inline-flex min-w-0 items-center gap-1.5">
+                        <input
+                          type="checkbox"
+                          checked={selectedRetailers.includes(r.id)}
+                          onChange={() => toggleMulti(setSelectedRetailers, r.id)}
+                          data-testid={`retailer-checkbox-${r.id}`}
+                          className="h-3.5 w-3.5 shrink-0 accent-[var(--accent)]"
+                        />
+                        <RetailerLogo retailerId={r.id} name={r.name} size={14} />
+                        <span className="truncate">{r.name}</span>
+                      </span>
+                      <span className="font-mono-spec text-[11px] text-[var(--muted)] tabular-nums">
+                        {r.count}
+                      </span>
+                    </label>
+                  ))}
+                  {retailersInCat.length > 6 ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllRetailers((v) => !v)}
+                      className="pt-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                    >
+                      {showAllRetailers ? "Show fewer" : `Show all ${retailersInCat.length} stores`}
+                    </button>
+                  ) : null}
+                </div>
+              </details>
+            </div>
           </div>
         </aside>
 
-        <div ref={listTopRef} className="order-1 space-y-3">
+        <div ref={listTopRef} className="order-1 min-w-0 space-y-3">
           <div
             data-layout-check
             className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
@@ -1197,10 +1199,9 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
             className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
           >
             {isMemory ? (
-              <div className="hidden grid-cols-[minmax(0,1.65fr)_92px_76px_66px_54px_86px_126px_74px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)] xl:grid">
+              <div className="hidden grid-cols-[minmax(0,1fr)_116px_64px_50px_54px_126px_70px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)] xl:grid">
                 <span>Product</span>
-                <span>Speed</span>
-                <span>Modules</span>
+                <span>Speed / Kit</span>
                 <span title="First Word Latency = (CAS Latency × 2000) / Speed">FWL</span>
                 <span>CAS</span>
                 <span>Rating</span>
@@ -1208,12 +1209,11 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                 <span className="text-right">Action</span>
               </div>
             ) : (
-              <div className="hidden grid-cols-[minmax(0,1.55fr)_140px_92px_94px_126px_76px] gap-2.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
+              <div className="hidden grid-cols-[minmax(0,1fr)_168px_54px_128px_70px] gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] md:grid">
                 <span>Product</span>
                 <span>Key Specs</span>
                 <span>Rating</span>
-                <span className="text-right">Price</span>
-                <span>Retailer</span>
+                <span className="text-right">Price / Store</span>
                 <span className="text-right">Action</span>
               </div>
             )}
@@ -1280,11 +1280,11 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                           key={part.id}
                           data-testid={`picker-row-${part.id}`}
                           data-verdict={verdict}
-                          className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] xl:grid-cols-[minmax(0,1.65fr)_92px_76px_66px_54px_86px_126px_74px] xl:gap-2.5 ${
+                          className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] xl:grid-cols-[minmax(0,1fr)_116px_64px_50px_54px_126px_70px] xl:gap-3 ${
                             isIncompatible ? "opacity-60" : ""
                           }`}
                         >
-                          <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex min-w-0 items-center gap-3 overflow-hidden">
                             <ProductThumb
                               partId={part.id}
                               name={part.name}
@@ -1292,23 +1292,26 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                               imageUrl={part.imageUrl}
                               size="md"
                             />
-                            <div className="min-w-0 space-y-0.5">
+                            <div className="min-w-0 flex-1 space-y-0.5 overflow-hidden">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <Link
                                   href={`/parts/${category}/${part.id}`}
-                                  className="text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
+                                  className="break-words [overflow-wrap:anywhere] text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
                                 >
                                   {part.name}
                                 </Link>
                                 {isIncompatible ? (
-                                  <span className="rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] font-semibold text-[var(--status-err)]">
+                                  <span className="shrink-0 rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] font-semibold text-[var(--status-err)]">
                                     Incompatible
                                   </span>
                                 ) : null}
                               </div>
-                              <div className="flex flex-wrap items-center gap-2 font-mono-spec text-[10px] text-[var(--muted)]">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
                                 <span className="xl:hidden">
                                   {speedText} · {modText} · FWL {fwlText} · {clText}
+                                </span>
+                                <span className="xl:hidden">
+                                  <CompactRating score={rating.score} title={rating.label} />
                                 </span>
                                 {verdict === "unverified" ||
                                 part.specConfidence === "unverified" ? (
@@ -1334,8 +1337,8 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                             </div>
                           </div>
 
-                          {/* Mobile price */}
-                          <div className="text-right xl:hidden">
+                          {/* Mobile / Tablet price */}
+                          <div className="shrink-0 text-right xl:hidden">
                             {activeOffer ? (
                               <div
                                 data-price
@@ -1354,20 +1357,22 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                                   size={13}
                                 />
                               ) : null}
-                              <span>{storeName}</span>
+                              <span className="max-w-[110px] truncate">{storeName}</span>
                             </div>
                           </div>
 
                           {/* Desktop dedicated RAM columns */}
-                          <div className="hidden font-mono-spec text-xs text-[var(--text-secondary)] xl:block">
-                            {speedText}
-                          </div>
-                          <div className="hidden font-mono-spec text-xs text-[var(--muted)] xl:block">
-                            {modText}
+                          <div className="hidden min-w-0 overflow-hidden font-mono-spec leading-snug xl:block">
+                            <div className="truncate text-xs font-medium text-[var(--text-secondary)]">
+                              {speedText}
+                            </div>
+                            <div className="truncate text-[11px] text-[var(--muted)]">
+                              {modText}
+                            </div>
                           </div>
                           <div
                             data-testid={`fwl-${part.id}`}
-                            className={`hidden font-mono-spec text-xs tabular-nums xl:block ${
+                            className={`hidden min-w-0 overflow-hidden whitespace-nowrap font-mono-spec text-xs tabular-nums xl:block ${
                               fwlNs !== null && fwlNs <= 10.5
                                 ? "font-semibold text-[var(--status-ok)]"
                                 : "text-[var(--text)]"
@@ -1377,18 +1382,14 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                           </div>
                           <div
                             data-testid={`cl-${part.id}`}
-                            className="hidden font-mono-spec text-xs tabular-nums text-[var(--text-secondary)] xl:block"
+                            className="hidden min-w-0 overflow-hidden whitespace-nowrap font-mono-spec text-xs tabular-nums text-[var(--text-secondary)] xl:block"
                           >
                             {clText}
                           </div>
-                          <div className="hidden xl:block">
-                            <StarRow
-                              stars={rating.stars}
-                              score={rating.score}
-                              title={rating.label}
-                            />
+                          <div className="hidden min-w-0 overflow-hidden xl:block">
+                            <CompactRating score={rating.score} title={rating.label} />
                           </div>
-                          <div className="hidden min-w-0 text-right xl:block">
+                          <div className="hidden min-w-0 overflow-hidden text-right xl:block">
                             {activeOffer ? (
                               <div
                                 data-price
@@ -1432,11 +1433,11 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                         key={part.id}
                         data-testid={`picker-row-${part.id}`}
                         data-verdict={verdict}
-                        className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1.55fr)_140px_92px_94px_126px_76px] md:gap-2.5 ${
+                        className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors hover:bg-[var(--surface-hover)] md:grid-cols-[minmax(0,1fr)_168px_54px_128px_70px] md:gap-3 ${
                           isIncompatible ? "opacity-60" : ""
                         }`}
                       >
-                        <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-3 overflow-hidden">
                           <ProductThumb
                             partId={part.id}
                             name={part.name}
@@ -1444,22 +1445,22 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                             imageUrl={part.imageUrl}
                             size="md"
                           />
-                          <div className="min-w-0 space-y-0.5">
+                          <div className="min-w-0 flex-1 space-y-0.5 overflow-hidden">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <Link
                                 href={`/parts/${category}/${part.id}`}
-                                className="text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
+                                className="break-words [overflow-wrap:anywhere] text-sm font-medium leading-snug text-[var(--text)] hover:text-[var(--accent)]"
                               >
                                 {part.name}
                               </Link>
                               {isIncompatible ? (
-                                <span className="rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] font-semibold text-[var(--status-err)]">
+                                <span className="shrink-0 rounded bg-[var(--status-err-bg)] px-1.5 py-0.5 font-mono-spec text-[10px] font-semibold text-[var(--status-err)]">
                                   Incompatible
                                 </span>
                               ) : null}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-2 font-mono-spec text-[11px] text-[var(--muted)]">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-spec text-[11px] text-[var(--muted)]">
                               <span className="md:hidden">{formatKeySpec(part)}</span>
                               {verdict === "unverified" || part.specConfidence === "unverified" ? (
                                 <span className="text-[10px] text-[var(--muted)]">Unverified</span>
@@ -1477,20 +1478,16 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                             </div>
 
                             <div className="flex items-center gap-2 text-xs text-[var(--muted)] md:hidden">
-                              <StarRow
-                                stars={rating.stars}
-                                score={rating.score}
-                                title={rating.label}
-                              />
+                              <CompactRating score={rating.score} title={rating.label} />
                               <span>·</span>
                               {activeOffer ? (
-                                <span className="inline-flex items-center gap-1 text-[var(--text-secondary)]">
+                                <span className="inline-flex min-w-0 items-center gap-1 text-[var(--text-secondary)]">
                                   <RetailerLogo
                                     retailerId={activeOffer.retailerId}
                                     name={storeName}
                                     size={14}
                                   />
-                                  <span>{storeName}</span>
+                                  <span className="truncate">{storeName}</span>
                                 </span>
                               ) : (
                                 <span>{storeName}</span>
@@ -1508,45 +1505,61 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                           </div>
                         </div>
 
-                        {activeOffer ? (
-                          <div
-                            data-price
-                            className="tabular-nums text-right text-sm font-semibold text-[var(--text)] md:order-4"
-                          >
-                            {formatINR(activeOffer.priceInr)}
-                          </div>
-                        ) : (
-                          <div className="text-right font-mono-spec text-xs text-[var(--muted)] md:order-4">
-                            —
-                          </div>
-                        )}
-
-                        <div className="hidden font-mono-spec text-xs leading-snug text-[var(--muted)] md:order-2 md:block">
-                          {formatKeySpec(part)}
-                        </div>
-
-                        <div className="hidden md:order-3 md:block">
-                          <StarRow stars={rating.stars} score={rating.score} title={rating.label} />
-                        </div>
-
-                        <div className="hidden min-w-0 text-xs md:order-5 md:block">
+                        {/* Mobile price */}
+                        <div className="shrink-0 text-right md:hidden">
                           {activeOffer ? (
-                            <span className="inline-flex max-w-full items-center gap-1.5 text-[var(--text-secondary)]">
-                              <RetailerLogo
-                                retailerId={activeOffer.retailerId}
-                                name={storeName}
-                                size={16}
-                              />
-                              <span className="truncate">{storeName}</span>
-                            </span>
+                            <div
+                              data-price
+                              className="tabular-nums text-sm font-semibold text-[var(--text)]"
+                            >
+                              {formatINR(activeOffer.priceInr)}
+                            </div>
                           ) : (
-                            <span className="rounded bg-[var(--surface-elevated)] px-2 py-0.5 font-mono-spec text-[11px] text-[var(--muted)]">
-                              Out of stock
-                            </span>
+                            <div className="font-mono-spec text-xs text-[var(--muted)]">—</div>
                           )}
                         </div>
 
-                        <div className="col-span-2 flex justify-end md:col-span-1 md:order-6">
+                        {/* Desktop Key Specs */}
+                        <div className="hidden min-w-0 overflow-hidden break-words font-mono-spec text-xs leading-snug text-[var(--muted)] md:block">
+                          {formatKeySpec(part)}
+                        </div>
+
+                        {/* Desktop Rating */}
+                        <div className="hidden min-w-0 overflow-hidden md:block">
+                          <CompactRating score={rating.score} title={rating.label} />
+                        </div>
+
+                        {/* Desktop Price / Store */}
+                        <div className="hidden min-w-0 overflow-hidden text-right md:block">
+                          {activeOffer ? (
+                            <div
+                              data-price
+                              className="tabular-nums text-sm font-semibold text-[var(--text)]"
+                            >
+                              {formatINR(activeOffer.priceInr)}
+                            </div>
+                          ) : (
+                            <div className="font-mono-spec text-xs text-[var(--muted)]">—</div>
+                          )}
+                          <div className="mt-0.5 inline-flex max-w-full items-center justify-end gap-1 text-[11px] text-[var(--muted)]">
+                            {activeOffer ? (
+                              <>
+                                <RetailerLogo
+                                  retailerId={activeOffer.retailerId}
+                                  name={storeName}
+                                  size={13}
+                                />
+                                <span className="truncate">{storeName}</span>
+                              </>
+                            ) : (
+                              <span className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.2 font-mono-spec text-[10px] text-[var(--muted)]">
+                                Out of stock
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="col-span-2 flex justify-end md:col-span-1">
                           <button
                             type="button"
                             onClick={() => handleSelect(part.id)}

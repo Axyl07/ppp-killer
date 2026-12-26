@@ -99,6 +99,24 @@ body {
   cursor: pointer;
 }
 
+.rig-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.rig-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rig-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rig-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,

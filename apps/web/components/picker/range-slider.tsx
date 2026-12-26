@@ -69,7 +69,9 @@ export function DualRangeSlider({
             const nextLow = Math.min(Number(e.target.value), high);
             onChange([nextLow, high]);
           }}
-          className="rig-range-thumb pointer-events-none absolute inset-0 h-5 w-full appearance-none bg-transparent"
+          className={`rig-range-thumb pointer-events-none absolute inset-0 h-5 w-full appearance-none bg-transparent ${
+            leftPct > 85 ? "z-20" : "z-10"
+          }`}
         />
         <input
           type="range"
@@ -83,7 +85,7 @@ export function DualRangeSlider({
             const nextHigh = Math.max(Number(e.target.value), low);
             onChange([low, nextHigh]);
           }}
-          className="rig-range-thumb pointer-events-none absolute inset-0 h-5 w-full appearance-none bg-transparent"
+          className="rig-range-thumb pointer-events-none absolute inset-0 z-10 h-5 w-full appearance-none bg-transparent"
         />
       </div>
     </div>

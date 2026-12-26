@@ -57,9 +57,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               scraped Indian store pricing.
             </div>
           ) : null}
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-8">{children}</main>
+          <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:py-8">{children}</main>
           <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-[var(--muted)]">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-[var(--muted)]">
               <span>{APP_NAME} · Spec-backed Indian PC builder</span>
               <div className="flex items-center gap-4">
                 <Link href="/about/methodology" className="hover:text-[var(--text)]">
