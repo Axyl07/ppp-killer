@@ -98,6 +98,9 @@ async function loadRetailerStatus(): Promise<{
   rows: StoreStatusRow[];
   source: "db" | "fallback";
 }> {
+  if (process.env.APP_NOW) {
+    return queryRetailerStatus();
+  }
   const clockKey = process.env.APP_NOW ?? "live";
   void sql;
   try {
