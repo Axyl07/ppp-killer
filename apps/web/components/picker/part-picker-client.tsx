@@ -35,10 +35,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { DualRangeSlider } from "@/components/picker/range-slider";
 import { ProductThumb, RetailerLogo } from "@/components/ui/media-badges";
-import { prefetchCategoryCatalog, useCatalog, useCategoryCatalog } from "@/lib/catalog-client";
+import {
+  prefetchBuildCategories,
+  prefetchCategoryCatalog,
+  useCatalog,
+  useCategoryCatalog,
+} from "@/lib/catalog-client";
 import type { CatalogSnapshotPart } from "@/lib/catalog-types";
 import {
   computeFirstWordLatencyNs,
@@ -540,170 +545,234 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
     };
   }, [build.items, resolvedBuild, catalogById, catalog]);
 
+  // Silently warm remaining categories into RAM + IndexedDB while idle so switching tabs is instant
+  useEffect(() => {
+    if (loading) return;
+    const others = PART_CATEGORIES.filter((c) => c !== category);
+    prefetchBuildCategories(others);
+  }, [category, loading]);
+
   const evaluatedCandidates = useMemo(() => {
-    return filterCompatibleParts(resolvedBuild, category, categoryParts).map((item) => ({
-      ...item,
-      rating: computePartRating(item.part),
-    }));
-  }, [resolvedBuild, category, categoryParts]);
+    return filterCompatibleParts(resolvedBuild, category, categoryParts).map((item) => {
+      const part = item.part;
+      const rating = computePartRating(part);
+      const priceByRetailer = new Map<string, number>();
+      let inStockCount = 0;
+      for (const o of part.offers) {
+        if (o.stock === "in_stock") {
+          inStockCount += 1;
+          const prev = priceByRetailer.get(o.retailerId);
+          if (prev === undefined || o.priceInr < prev) {
+            priceByRetailer.set(o.retailerId, o.priceInr);
+          }
+        }
+      }
+      const groupVals: Record<string, string[]> = {};
+      for (const grp of filterSchema.checkboxGroups) {
+        groupVals[grp.id] = grp.extract(part);
+      }
+      const rangeVals: Record<string, number | null> = {};
+      for (const def of filterSchema.rangeSliders) {
+        rangeVals[def.id] = def.extract(part);
+      }
+      const facetVals = facetConfig ? facetConfig.extract(part) : [];
+      const fwlNs = computeFirstWordLatencyNs(part) ?? Number.POSITIVE_INFINITY;
+      return {
+        ...item,
+        rating,
+        searchLower: `${part.brand} ${part.name} ${part.series ?? ""}`.toLowerCase(),
+        bestPrice: part.best?.priceInr,
+        inStockCount,
+        offerCount: part.offers.length,
+        releaseYear: part.releaseYear ?? 0,
+        priceByRetailer,
+        facetVals,
+        groupVals,
+        rangeVals,
+        fwlNs,
+      };
+    });
+  }, [resolvedBuild, category, categoryParts, filterSchema, facetConfig]);
 
   const effectivePriceRange: [number, number] = priceRange ?? priceBounds;
+  const deferredSearch = useDeferredValue(searchQuery);
+  const deferredPriceRange = useDeferredValue(priceRange);
+  const deferredMaxPriceInput = useDeferredValue(maxPriceInput);
+  const deferredRangeFilters = useDeferredValue(rangeFilters);
 
   const visibleRows = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const maxPInput = maxPriceInput ? Number(maxPriceInput) : null;
+    const q = deferredSearch.trim().toLowerCase();
+    const maxPInput = deferredMaxPriceInput ? Number(deferredMaxPriceInput) : null;
     const isPriceSliderFiltered =
-      priceRange !== null && (priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]);
+      deferredPriceRange !== null &&
+      (deferredPriceRange[0] > priceBounds[0] || deferredPriceRange[1] < priceBounds[1]);
+    const brandSet = selectedBrands.length > 0 ? new Set(selectedBrands) : null;
+    const hasRetailerFilter = selectedRetailers.length > 0;
+    const activeCheckboxEntries: Array<[string, Set<string>]> = [];
+    for (const grp of filterSchema.checkboxGroups) {
+      const chosen = checkboxFilters[grp.id];
+      if (chosen && chosen.length > 0) {
+        activeCheckboxEntries.push([grp.id, new Set(chosen)]);
+      }
+    }
+    const activeRangeEntries: Array<[string, number, number]> = [];
+    for (const def of filterSchema.rangeSliders) {
+      const activeRange = deferredRangeFilters[def.id];
+      const bounds = sliderBounds[def.id];
+      if (activeRange && bounds && (activeRange[0] > bounds[0] || activeRange[1] < bounds[1])) {
+        activeRangeEntries.push([def.id, activeRange[0], activeRange[1]]);
+      }
+    }
 
-    return evaluatedCandidates
-      .filter(({ part, verdict, rating }) => {
-        if (compatOnly && verdict === "incompatible") return false;
-        if (inStockOnly && !part.best) return false;
-        if (selectedBrands.length > 0 && !selectedBrands.includes(part.brandId)) return false;
+    const matched: Array<{
+      item: (typeof evaluatedCandidates)[number];
+      price: number | undefined;
+      pricePerGb: number;
+    }> = [];
 
-        if (selectedRetailers.length > 0) {
-          const hasStore = part.offers.some(
-            (o) => selectedRetailers.includes(o.retailerId) && o.stock === "in_stock",
-          );
-          if (!hasStore) return false;
-        }
+    for (const item of evaluatedCandidates) {
+      if (compatOnly && item.verdict === "incompatible") continue;
+      if (inStockOnly && item.bestPrice === undefined) continue;
+      if (brandSet && !brandSet.has(item.part.brandId)) continue;
 
-        const price =
-          selectedRetailers.length > 0
-            ? part.offers
-                .filter((o) => selectedRetailers.includes(o.retailerId) && o.stock === "in_stock")
-                .sort((a, b) => a.priceInr - b.priceInr)[0]?.priceInr
-            : part.best?.priceInr;
-
-        if (isPriceSliderFiltered && priceRange) {
-          if (price === undefined || price < priceRange[0]) {
-            return false;
-          }
-          if (priceRange[1] < priceBounds[1] && price > priceRange[1]) {
-            return false;
-          }
-        }
-
-        if (maxPInput !== null && Number.isFinite(maxPInput)) {
-          if ((price ?? Number.POSITIVE_INFINITY) > maxPInput) return false;
-        }
-
-        if (minStars > 0 && rating.stars < minStars) return false;
-
-        if (q && !`${part.brand} ${part.name} ${part.series ?? ""}`.toLowerCase().includes(q)) {
-          return false;
-        }
-
-        if (facetConfig && facetValue) {
-          if (!facetConfig.extract(part).includes(facetValue)) return false;
-        }
-
-        for (const grp of filterSchema.checkboxGroups) {
-          const chosen = checkboxFilters[grp.id];
-          if (chosen && chosen.length > 0) {
-            const vals = grp.extract(part);
-            if (!vals.some((v) => chosen.includes(v))) return false;
+      let price = item.bestPrice;
+      if (hasRetailerFilter) {
+        let minStorePrice = Number.POSITIVE_INFINITY;
+        for (const rId of selectedRetailers) {
+          const rp = item.priceByRetailer.get(rId);
+          if (rp !== undefined && rp < minStorePrice) {
+            minStorePrice = rp;
           }
         }
+        if (minStorePrice === Number.POSITIVE_INFINITY) continue;
+        price = minStorePrice;
+      }
 
-        for (const def of filterSchema.rangeSliders) {
-          const activeRange = rangeFilters[def.id];
-          const bounds = sliderBounds[def.id];
-          if (activeRange && bounds && (activeRange[0] > bounds[0] || activeRange[1] < bounds[1])) {
-            const val = def.extract(part);
-            if (val === null || val < activeRange[0] || val > activeRange[1]) return false;
-          }
+      if (isPriceSliderFiltered && deferredPriceRange) {
+        if (price === undefined || price < deferredPriceRange[0]) continue;
+        if (deferredPriceRange[1] < priceBounds[1] && price > deferredPriceRange[1]) continue;
+      }
+
+      if (maxPInput !== null && Number.isFinite(maxPInput)) {
+        if ((price ?? Number.POSITIVE_INFINITY) > maxPInput) continue;
+      }
+
+      if (minStars > 0 && item.rating.stars < minStars) continue;
+      if (q && !item.searchLower.includes(q)) continue;
+      if (facetValue && !item.facetVals.includes(facetValue)) continue;
+
+      let ok = true;
+      for (const [grpId, chosenSet] of activeCheckboxEntries) {
+        const vals = item.groupVals[grpId];
+        if (!vals?.some((v) => chosenSet.has(v))) {
+          ok = false;
+          break;
         }
+      }
+      if (!ok) continue;
 
+      for (const [defId, lo, hi] of activeRangeEntries) {
+        const val = item.rangeVals[defId];
+        if (val === null || val === undefined || val < lo || val > hi) {
+          ok = false;
+          break;
+        }
+      }
+      if (!ok) continue;
+
+      if (constraints.length > 0) {
         for (const c of constraints) {
-          if (!partMatchesConstraint(part, c)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => {
-        const aRank = a.verdict === "incompatible" ? 1 : 0;
-        const bRank = b.verdict === "incompatible" ? 1 : 0;
-        if (aRank !== bRank) return aRank - bRank;
-
-        const getPrice = (p: CatalogSnapshotPart) =>
-          selectedRetailers.length > 0
-            ? p.offers
-                .filter((o) => selectedRetailers.includes(o.retailerId) && o.stock === "in_stock")
-                .sort((x, y) => x.priceInr - y.priceInr)[0]?.priceInr
-            : p.best?.priceInr;
-
-        const ap = getPrice(a.part);
-        const bp = getPrice(b.part);
-
-        if (sortBy === "rating_desc") {
-          if (a.rating.score !== b.rating.score) return b.rating.score - a.rating.score;
-          const apVal = ap ?? Number.POSITIVE_INFINITY;
-          const bpVal = bp ?? Number.POSITIVE_INFINITY;
-          if (apVal !== bpVal) return apVal - bpVal;
-          return a.part.name.localeCompare(b.part.name);
-        }
-
-        if (sortBy === "fwl_asc") {
-          const af = computeFirstWordLatencyNs(a.part) ?? Number.POSITIVE_INFINITY;
-          const bf = computeFirstWordLatencyNs(b.part) ?? Number.POSITIVE_INFINITY;
-          if (af !== bf) return af - bf;
-          const apVal = ap ?? Number.POSITIVE_INFINITY;
-          const bpVal = bp ?? Number.POSITIVE_INFINITY;
-          if (apVal !== bpVal) return apVal - bpVal;
-          return a.part.name.localeCompare(b.part.name);
-        }
-
-        if (sortBy === "price_per_gb_asc") {
-          const ag = computePricePerGbInr(a.part, ap) ?? Number.POSITIVE_INFINITY;
-          const bg = computePricePerGbInr(b.part, bp) ?? Number.POSITIVE_INFINITY;
-          if (ag !== bg) return ag - bg;
-          const apVal = ap ?? Number.POSITIVE_INFINITY;
-          const bpVal = bp ?? Number.POSITIVE_INFINITY;
-          if (apVal !== bpVal) return apVal - bpVal;
-          return a.part.name.localeCompare(b.part.name);
-        }
-
-        if (sortBy === "popularity") {
-          const aInStock = a.part.offers.filter((o) => o.stock === "in_stock").length;
-          const bInStock = b.part.offers.filter((o) => o.stock === "in_stock").length;
-          if (aInStock !== bInStock) return bInStock - aInStock;
-          if (a.part.offers.length !== b.part.offers.length) {
-            return b.part.offers.length - a.part.offers.length;
+          if (!partMatchesConstraint(item.part, c)) {
+            ok = false;
+            break;
           }
-          const aYear = a.part.releaseYear ?? 0;
-          const bYear = b.part.releaseYear ?? 0;
-          if (aYear !== bYear) return bYear - aYear;
-          return a.part.name.localeCompare(b.part.name);
         }
+        if (!ok) continue;
+      }
 
-        if (sortBy === "price_desc") {
-          if (ap !== undefined && bp === undefined) return -1;
-          if (ap === undefined && bp !== undefined) return 1;
-          if (ap !== undefined && bp !== undefined && ap !== bp) return bp - ap;
-          return a.part.name.localeCompare(b.part.name);
+      const pricePerGb =
+        sortBy === "price_per_gb_asc"
+          ? (computePricePerGbInr(item.part, price) ?? Number.POSITIVE_INFINITY)
+          : 0;
+      matched.push({ item, price, pricePerGb });
+    }
+
+    matched.sort((a, b) => {
+      const aRank = a.item.verdict === "incompatible" ? 1 : 0;
+      const bRank = b.item.verdict === "incompatible" ? 1 : 0;
+      if (aRank !== bRank) return aRank - bRank;
+
+      const ap = a.price;
+      const bp = b.price;
+
+      if (sortBy === "rating_desc") {
+        if (a.item.rating.score !== b.item.rating.score) {
+          return b.item.rating.score - a.item.rating.score;
         }
-
         const apVal = ap ?? Number.POSITIVE_INFINITY;
         const bpVal = bp ?? Number.POSITIVE_INFINITY;
         if (apVal !== bpVal) return apVal - bpVal;
-        return a.part.name.localeCompare(b.part.name);
-      });
+        return a.item.part.name.localeCompare(b.item.part.name);
+      }
+
+      if (sortBy === "fwl_asc") {
+        if (a.item.fwlNs !== b.item.fwlNs) return a.item.fwlNs - b.item.fwlNs;
+        const apVal = ap ?? Number.POSITIVE_INFINITY;
+        const bpVal = bp ?? Number.POSITIVE_INFINITY;
+        if (apVal !== bpVal) return apVal - bpVal;
+        return a.item.part.name.localeCompare(b.item.part.name);
+      }
+
+      if (sortBy === "price_per_gb_asc") {
+        if (a.pricePerGb !== b.pricePerGb) return a.pricePerGb - b.pricePerGb;
+        const apVal = ap ?? Number.POSITIVE_INFINITY;
+        const bpVal = bp ?? Number.POSITIVE_INFINITY;
+        if (apVal !== bpVal) return apVal - bpVal;
+        return a.item.part.name.localeCompare(b.item.part.name);
+      }
+
+      if (sortBy === "popularity") {
+        if (a.item.inStockCount !== b.item.inStockCount) {
+          return b.item.inStockCount - a.item.inStockCount;
+        }
+        if (a.item.offerCount !== b.item.offerCount) {
+          return b.item.offerCount - a.item.offerCount;
+        }
+        if (a.item.releaseYear !== b.item.releaseYear) {
+          return b.item.releaseYear - a.item.releaseYear;
+        }
+        return a.item.part.name.localeCompare(b.item.part.name);
+      }
+
+      if (sortBy === "price_desc") {
+        if (ap !== undefined && bp === undefined) return -1;
+        if (ap === undefined && bp !== undefined) return 1;
+        if (ap !== undefined && bp !== undefined && ap !== bp) return bp - ap;
+        return a.item.part.name.localeCompare(b.item.part.name);
+      }
+
+      const apVal = ap ?? Number.POSITIVE_INFINITY;
+      const bpVal = bp ?? Number.POSITIVE_INFINITY;
+      if (apVal !== bpVal) return apVal - bpVal;
+      return a.item.part.name.localeCompare(b.item.part.name);
+    });
+
+    return matched.map((m) => m.item);
   }, [
     evaluatedCandidates,
     compatOnly,
     inStockOnly,
     selectedBrands,
     selectedRetailers,
-    priceRange,
+    deferredPriceRange,
     priceBounds,
-    maxPriceInput,
+    deferredMaxPriceInput,
     minStars,
-    searchQuery,
-    facetConfig,
+    deferredSearch,
     facetValue,
     filterSchema,
     checkboxFilters,
-    rangeFilters,
+    deferredRangeFilters,
     sliderBounds,
     constraints,
     sortBy,
@@ -813,6 +882,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
           <div className="space-y-1">
             <Link
               href="/build"
+              prefetch={true}
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -891,6 +961,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
               <Link
                 key={cat}
                 href={`/parts/${cat}${isPickMode ? "?pick=1" : ""}`}
+                prefetch={true}
                 onMouseEnter={() => prefetchCategoryCatalog(cat)}
                 onFocus={() => prefetchCategoryCatalog(cat)}
                 className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${

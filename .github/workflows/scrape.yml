@@ -76,15 +76,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Revalidate Vercel catalog & prices cache
+      - name: Revalidate & warm Vercel edge caches
         env:
           APP_URL: ${{ secrets.APP_URL }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
         run: |
           if [ -n "$APP_URL" ] && [ -n "$REVALIDATE_SECRET" ]; then
-            curl -fsS -X POST "${APP_URL%/}/api/revalidate" \
+            BASE="${APP_URL%/}"
+            curl -fsS -X POST "${BASE}/api/revalidate" \
               -H "Authorization: Bearer ${REVALIDATE_SECRET}" \
               -H "Content-Type: application/json" \
-              -d '{"tags":["catalog","prices"]}'
+              -d '{"tags":["catalog","prices","drops","status"]}'
             echo ""
+            # Pre-warm Edge CDN caches so visitors never wait on Neon cold starts
+            for route in "/" "/build" "/recommend" "/builds" "/status" "/api/catalog" \
+              "/api/parts?category=cpu&compact=1" \
+              "/api/parts?category=cpu_cooler&compact=1" \
+              "/api/parts?category=motherboard&compact=1" \
+              "/api/parts?category=memory&compact=1" \
+              "/api/parts?category=storage&compact=1" \
+              "/api/parts?category=gpu&compact=1" \
+              "/api/parts?category=case&compact=1" \
+              "/api/parts?category=psu&compact=1" \
+              "/api/parts?category=ups&compact=1" \
+              "/api/parts?category=monitor&compact=1"; do
+              curl -fsS -o /dev/null "${BASE}${route}" || true
+            done
           fi

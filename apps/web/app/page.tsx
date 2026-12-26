@@ -59,6 +59,7 @@ export default async function HomePage() {
             <Link
               key={card.href}
               href={card.href}
+              prefetch={true}
               data-layout-check
               className="group flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 hover:border-[var(--accent)]"
             >

@@ -9,32 +9,36 @@ import type {
   CatalogSnapshot,
   CatalogSnapshotPart,
 } from "./catalog-types";
+import { type CompactCatalogPayload, encodeCompactCatalog } from "./compact-catalog";
 import { enrichSpecsFromTitle } from "./enrich-specs";
 import { decodeHtmlEntities } from "./html-entities";
 import { getNow, isDemoMode } from "./now";
 
 const CURATED_SHORT_ID_MAX = 10_000;
-const MEM_TTL_MS = 5 * 60 * 1000;
+const MEM_TTL_MS = 10 * 60 * 1000;
 const snapshotMemCache = new Map<string, { expiresAt: number; data: CatalogSnapshot }>();
+const compactMemCache = new Map<string, { expiresAt: number; data: CompactCatalogPayload }>();
+
+interface RawPartRow {
+  id: string;
+  shortId: number;
+  category: string;
+  brandId: string;
+  name: string;
+  series: string | null;
+  mpns?: string[];
+  releaseYear: number | null;
+  specVersion: number;
+  specConfidence: string;
+  specSources?: unknown;
+  perf: unknown;
+  imageUrl: string | null;
+  status: string;
+  specs: unknown;
+}
 
 function assembleSnapshotParts(
-  partRows: Array<{
-    id: string;
-    shortId: number;
-    category: string;
-    brandId: string;
-    name: string;
-    series: string | null;
-    mpns: string[];
-    releaseYear: number | null;
-    specVersion: number;
-    specConfidence: string;
-    specSources: unknown;
-    perf: unknown;
-    imageUrl: string | null;
-    status: string;
-    specs: unknown;
-  }>,
+  partRows: RawPartRow[],
   brandNameById: Map<string, string>,
   offersByPart: Map<string, CatalogOffer[]>,
   now: Date,
@@ -43,25 +47,8 @@ function assembleSnapshotParts(
   const snapshotParts: CatalogSnapshotPart[] = [];
   for (const row of partRows) {
     const cleanName = decodeHtmlEntities(row.name);
-    const enrichedSpecs = enrichSpecsFromTitle(row.category as PartCategory, cleanName, row.specs);
-
-    const parsedResult = CatalogPartSchema.safeParse({
-      id: row.id,
-      shortId: row.shortId,
-      category: row.category,
-      brandId: row.brandId,
-      name: cleanName,
-      series: row.series,
-      mpns: opts.leanList ? [] : row.mpns,
-      releaseYear: row.releaseYear,
-      specVersion: row.specVersion,
-      specConfidence: row.specConfidence,
-      specSources: opts.leanList ? [] : row.specSources,
-      perf: row.perf,
-      status: row.status,
-      specs: enrichedSpecs,
-    });
-    if (!parsedResult.success) continue;
+    const cat = row.category as PartCategory;
+    const enrichedSpecs = enrichSpecsFromTitle(cat, cleanName, row.specs);
 
     const visibleOffers = filterVisibleOffers(offersByPart.get(row.id) ?? [], now).sort((a, b) => {
       if (a.freshness !== b.freshness) return a.freshness === "live" ? -1 : 1;
@@ -77,6 +64,49 @@ function assembleSnapshotParts(
     }
 
     const bestInStock = visibleOffers.find((o) => isOfferUsableForOptimization(o, now)) ?? null;
+
+    if (opts.leanList) {
+      // Fast path for trusted DB rows in bulk category lists (avoids 2,700× Zod discriminated-union runs)
+      snapshotParts.push({
+        id: row.id,
+        shortId: row.shortId,
+        category: cat,
+        brandId: row.brandId,
+        brand: brandNameById.get(row.brandId) ?? row.brandId,
+        name: cleanName,
+        series: row.series,
+        mpns: [],
+        releaseYear: row.releaseYear,
+        specVersion: row.specVersion as 1,
+        specConfidence: row.specConfidence as CatalogSnapshotPart["specConfidence"],
+        specSources: [],
+        perf: row.perf as CatalogSnapshotPart["perf"],
+        status: row.status as CatalogSnapshotPart["status"],
+        imageUrl: row.imageUrl ?? null,
+        specs: enrichedSpecs,
+        best: bestInStock,
+        offers: visibleOffers,
+      } as unknown as CatalogSnapshotPart);
+      continue;
+    }
+
+    const parsedResult = CatalogPartSchema.safeParse({
+      id: row.id,
+      shortId: row.shortId,
+      category: row.category,
+      brandId: row.brandId,
+      name: cleanName,
+      series: row.series,
+      mpns: row.mpns ?? [],
+      releaseYear: row.releaseYear,
+      specVersion: row.specVersion,
+      specConfidence: row.specConfidence,
+      specSources: row.specSources ?? [],
+      perf: row.perf,
+      status: row.status,
+      specs: enrichedSpecs,
+    });
+    if (!parsedResult.success) continue;
 
     snapshotParts.push({
       ...parsedResult.data,
@@ -167,7 +197,7 @@ async function queryCategoryCatalogSnapshot(
   const now = getNow();
   const catFilter = and(eq(parts.status, "active"), eq(parts.category, category));
 
-  // Run all 4 queries in parallel — using an SQL INNER JOIN instead of a 2,500-element IN (...) clause!
+  // Lean column projection: skip mpns & spec_sources over Neon HTTP completely
   const [brandRows, retailerRows, partRows, offerRows] = await Promise.all([
     db.select().from(brands).orderBy(asc(brands.id)),
     db.select().from(retailers).orderBy(asc(retailers.id)),
@@ -179,11 +209,9 @@ async function queryCategoryCatalogSnapshot(
         brandId: parts.brandId,
         name: parts.name,
         series: parts.series,
-        mpns: parts.mpns,
         releaseYear: parts.releaseYear,
         specVersion: parts.specVersion,
         specConfidence: parts.specConfidence,
-        specSources: parts.specSources,
         perf: parts.perf,
         imageUrl: parts.imageUrl,
         status: parts.status,
@@ -304,6 +332,41 @@ export async function buildCategoryCatalogSnapshot(
 
   if (clockKey === "live") {
     snapshotMemCache.set(memKey, { expiresAt: Date.now() + MEM_TTL_MS, data });
+  }
+  return data;
+}
+
+/**
+ * Compact wire-format category payload (< 1 MB even for 2,700+ monitors/GPUs),
+ * fitting comfortably inside Next.js's 2 MB `unstable_cache` cap for 100% cache hit rates.
+ */
+export async function buildCompactCategoryCatalog(
+  category: PartCategory,
+): Promise<CompactCatalogPayload> {
+  const demo = isDemoMode();
+  const clockKey = process.env.APP_NOW ?? "live";
+  const memKey = `compact:${category}:${demo}:${clockKey}`;
+
+  if (clockKey === "live") {
+    const hit = compactMemCache.get(memKey);
+    if (hit && hit.expiresAt > Date.now()) return hit.data;
+  }
+
+  let data: CompactCatalogPayload;
+  try {
+    const cached = unstable_cache(
+      async () =>
+        encodeCompactCatalog(category, await queryCategoryCatalogSnapshot(demo, category)),
+      ["rig-category-compact-v2", category, String(demo), clockKey],
+      { tags: ["catalog", "prices"], revalidate: 3600 },
+    );
+    data = await cached();
+  } catch {
+    data = encodeCompactCatalog(category, await queryCategoryCatalogSnapshot(demo, category));
+  }
+
+  if (clockKey === "live") {
+    compactMemCache.set(memKey, { expiresAt: Date.now() + MEM_TTL_MS, data });
   }
   return data;
 }

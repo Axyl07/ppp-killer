@@ -42,6 +42,7 @@ export function TopBar() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:h-14 sm:flex-nowrap sm:py-0">
         <Link
           href="/"
+          prefetch={true}
           className="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text)]"
         >
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-[var(--accent-fg)]">
@@ -84,6 +85,7 @@ export function TopBar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   className={`inline-flex min-w-0 items-center justify-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                     active
                       ? "bg-[var(--surface)] text-[var(--accent)] shadow-2xs"

@@ -12,6 +12,16 @@ export const metadata: Metadata = {
 };
 
 export default async function RecommendPage() {
-  const snapshot = await buildCatalogSnapshot();
-  return <RecommendClient snapshot={snapshot} />;
+  const raw = await buildCatalogSnapshot();
+  // Strip unused mpns/specSources & non-live offers from RSC payload to slash SSR HTML weight
+  const leanSnapshot = {
+    ...raw,
+    parts: raw.parts.map((p) => ({
+      ...p,
+      mpns: [],
+      specSources: [],
+      offers: p.best ? [p.best] : [],
+    })),
+  };
+  return <RecommendClient snapshot={leanSnapshot} />;
 }
