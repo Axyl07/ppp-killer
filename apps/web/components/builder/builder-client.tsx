@@ -70,6 +70,20 @@ import {
   type SingleSlot,
   useBuildStore,
 } from "@/lib/store";
+import { useStickyViewportHeight } from "@/lib/use-sticky-viewport-height";
+
+const ADD_SLOT_LABELS: Record<PartCategory, string> = {
+  cpu: "Add CPU",
+  cpu_cooler: "Add Cooler",
+  motherboard: "Add Motherboard",
+  memory: "Add RAM",
+  storage: "Add Storage",
+  gpu: "Add GPU",
+  case: "Add Case",
+  psu: "Add PSU",
+  ups: "Add UPS",
+  monitor: "Add Monitor",
+};
 
 const SLOT_ICONS: Record<PartCategory, typeof Cpu> = {
   cpu: Cpu,
@@ -153,6 +167,8 @@ export function BuilderClient({
     droppedCount: number;
   } | null>(null);
   const processedParamRef = useRef<string | null>(null);
+  const commandRailRef = useRef<HTMLElement>(null);
+  useStickyViewportHeight(commandRailRef);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -678,7 +694,7 @@ export function BuilderClient({
               className="no-print inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Add {CATEGORY_LABELS[category].split(" ")[0]}</span>
+              <span>{ADD_SLOT_LABELS[category]}</span>
             </Link>
           </div>
         );
@@ -986,12 +1002,12 @@ export function BuilderClient({
         <div className="no-print flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <h1 className="font-mono-spec text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
                 Rig Workbench
-              </span>
+              </h1>
               <span
                 data-testid="core-count-pill"
-                className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono-spec text-[11px] tabular-nums text-[var(--text-secondary)]"
+                className="whitespace-nowrap rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono-spec text-[11px] tabular-nums text-[var(--text-secondary)]"
               >
                 {coreSelectedCount} / 8 core selected
               </span>
@@ -1077,7 +1093,7 @@ export function BuilderClient({
             <div className="font-mono-spec text-[10px] uppercase tracking-wider text-[var(--muted)]">
               India UPS Sizing
             </div>
-            <div className="mt-1 truncate font-mono-spec text-xs font-semibold tabular-nums text-[var(--text)]">
+            <div className="mt-1 break-words font-mono-spec text-xs font-semibold leading-snug tabular-nums text-[var(--text)]">
               {recommendedUpsText}
             </div>
           </div>
@@ -1219,6 +1235,7 @@ export function BuilderClient({
 
         {/* Sticky Right Command Rail: Cart Optimizer + Share Link & Multi-Format Export Hub */}
         <aside
+          ref={commandRailRef}
           data-testid="build-summary"
           data-layout-check
           aria-label="Build summary, share and export"
@@ -1284,6 +1301,15 @@ export function BuilderClient({
                   {recommendedUpsText}
                 </span>
               </div>
+
+              {evaluation.radiatorPlacement ? (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--muted)]">AIO Placement</span>
+                  <span className="font-mono-spec capitalize text-[var(--text)]">
+                    {evaluation.radiatorPlacement} mount
+                  </span>
+                </div>
+              ) : null}
             </div>
 
             {cartItems.length > 0 ? (
@@ -1358,7 +1384,7 @@ export function BuilderClient({
               </div>
             ) : (
               <p className="border-t border-[var(--border)] pt-3 text-xs leading-relaxed text-[var(--muted)]">
-                Add parts to compare split, best-2, or single-store carts across 14 Indian
+                Add parts to compare split, best-2, or single-store carts across 15 Indian
                 retailers.
               </p>
             )}

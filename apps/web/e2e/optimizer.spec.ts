@@ -109,11 +109,22 @@ test.describe("M5 Builder cart optimizer (Split / Best 2 / Single)", () => {
       }),
     };
 
-    await page.route("**/api/catalog", async (route) => {
+    await page.route("**/api/catalog*", async (route) => {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify(patched),
+      });
+    });
+
+    await page.route("**/api/parts*", async (route) => {
+      const url = new URL(route.request().url());
+      const cat = url.searchParams.get("category");
+      const filtered = cat ? patched.parts.filter((p) => p.category === cat) : patched.parts;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ ...patched, parts: filtered }),
       });
     });
 

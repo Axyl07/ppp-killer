@@ -9,6 +9,7 @@ import type {
   CatalogSnapshot,
   CatalogSnapshotPart,
 } from "./catalog-types";
+import { decodeHtmlEntities } from "./html-entities";
 import { getNow, isDemoMode } from "./now";
 
 const CURATED_SHORT_ID_MAX = 10_000;
@@ -27,7 +28,7 @@ function assembleSnapshotParts(
       shortId: row.shortId,
       category: row.category,
       brandId: row.brandId,
-      name: row.name,
+      name: decodeHtmlEntities(row.name),
       series: row.series,
       mpns: row.mpns,
       releaseYear: row.releaseYear,

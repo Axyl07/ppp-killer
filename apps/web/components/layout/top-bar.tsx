@@ -68,10 +68,10 @@ export function TopBar() {
           </span>
         </Link>
 
-        <div className="order-3 flex w-full items-center gap-1 border-t border-[var(--border)] pt-2 sm:order-2 sm:w-auto sm:flex-1 sm:justify-center sm:border-t-0 sm:pt-0">
+        <div className="order-3 flex w-full min-w-0 items-center gap-1 border-t border-[var(--border)] pt-2 sm:order-2 sm:w-auto sm:flex-1 sm:justify-center sm:border-t-0 sm:pt-0">
           <nav
             aria-label="Primary"
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-1"
+            className="flex w-full max-w-full items-center justify-between gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-1 sm:inline-flex sm:w-auto sm:gap-1"
           >
             {NAV_LINKS.map((item) => {
               const active =
@@ -82,16 +82,16 @@ export function TopBar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors sm:text-xs ${
+                  className={`inline-flex min-w-0 items-center justify-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-colors sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                     active
                       ? "bg-[var(--surface)] text-[var(--accent)] shadow-2xs"
                       : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{item.label}</span>
+                  <span className="truncate">{item.label}</span>
                   {item.href === "/build" && selectedCount > 0 ? (
-                    <span className="rounded bg-[var(--accent)] px-1.5 py-0.2 font-mono-spec text-[10px] font-bold tabular-nums text-[var(--accent-fg)]">
+                    <span className="shrink-0 rounded bg-[var(--accent)] px-1 py-0.2 font-mono-spec text-[10px] font-bold tabular-nums text-[var(--accent-fg)] sm:px-1.5">
                       {selectedCount}
                     </span>
                   ) : null}
@@ -107,7 +107,7 @@ export function TopBar() {
             className="hidden items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono-spec text-[11px] text-[var(--text-secondary)] hover:border-[var(--telemetry)] hover:text-[var(--telemetry)] md:inline-flex"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" aria-hidden="true" />
-            <span>14 Stores</span>
+            <span>15 Stores</span>
           </Link>
           <ThemeToggle />
         </div>

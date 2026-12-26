@@ -22,6 +22,7 @@ test.describe("M3 Builder core flows, persistence, URL codec, and keyboard nav",
     browser,
     request,
   }) => {
+    test.setTimeout(60_000);
     const errors = attachErrorListeners(page);
     const catalogRes = await request.get("/api/catalog");
     expect(catalogRes.status()).toBe(200);

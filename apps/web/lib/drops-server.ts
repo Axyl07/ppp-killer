@@ -2,6 +2,7 @@ import { getDb, partOffersCurrent, parts, retailers } from "@rig/db";
 import { classifyOfferFreshness } from "@rig/pricing";
 import type { PartCategory } from "@rig/schema";
 import { and, eq } from "drizzle-orm";
+import { decodeHtmlEntities } from "./html-entities";
 import { getNow } from "./now";
 
 export interface RealPriceDrop {
@@ -16,6 +17,7 @@ export interface RealPriceDrop {
 
 /**
  * Returns recent real scraped price drops (strictly source='scrape', never synthetic seed data).
+ * Filters out implausible retailer placeholder MRPs (e.g. ₹1,00,000 MRP on a ₹2,000 cooler).
  */
 export async function getRecentRealPriceDrops(limit = 4): Promise<RealPriceDrop[]> {
   try {
@@ -39,17 +41,18 @@ export async function getRecentRealPriceDrops(limit = 4): Promise<RealPriceDrop[
     for (const o of offerRows) {
       if (classifyOfferFreshness(o.lastSeenAt, now) !== "live") continue;
       if (!o.mrpInr || o.mrpInr <= o.priceInr) continue;
+      if (o.mrpInr > o.priceInr * 2.25) continue;
       const part = partById.get(o.partId);
       if (!part) continue;
       const dropPct = Math.round(((o.mrpInr - o.priceInr) / o.mrpInr) * 100);
-      if (dropPct < 5) continue;
+      if (dropPct < 5 || dropPct > 55) continue;
 
       const existing = bestByPart.get(o.partId);
       if (!existing || dropPct > existing.dropPct || o.priceInr < existing.priceInr) {
         bestByPart.set(o.partId, {
           partId: part.id,
           category: part.category as PartCategory,
-          name: part.name,
+          name: decodeHtmlEntities(part.name),
           retailerName: retailerById.get(o.retailerId) ?? o.retailerId,
           priceInr: o.priceInr,
           mrpInr: o.mrpInr,

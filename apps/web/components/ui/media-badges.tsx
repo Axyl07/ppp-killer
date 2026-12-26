@@ -28,6 +28,21 @@ const CATEGORY_ICON_MAP = {
   monitor: Monitor,
 } as const;
 
+const ORB_BLOCKED_IMAGE_HOSTS = new Set(["mdcomputers.in", "www.mdcomputers.in"]);
+
+function isSafeRemoteImageUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (ORB_BLOCKED_IMAGE_HOSTS.has(parsed.hostname.toLowerCase())) {
+      return null;
+    }
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 export function ProductThumb({
   partId,
   name,
@@ -42,6 +57,7 @@ export function ProductThumb({
   size?: "sm" | "md" | "lg";
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const dim = size === "sm" ? 32 : size === "lg" ? 56 : 40;
   const boxCls =
     size === "sm"
@@ -51,10 +67,13 @@ export function ProductThumb({
         : "h-10 w-10 rounded-md";
   const iconCls = size === "sm" ? "h-4 w-4" : size === "lg" ? "h-6 w-6" : "h-5 w-5";
 
-  const src = partId.startsWith("auto-") ? (imageUrl ?? null) : `/images/parts/${partId}.webp`;
+  const src = partId.startsWith("auto-")
+    ? isSafeRemoteImageUrl(imageUrl)
+    : `/images/parts/${partId}.webp`;
+
+  const Icon = CATEGORY_ICON_MAP[category] ?? Cpu;
 
   if (failed || !src) {
-    const Icon = CATEGORY_ICON_MAP[category] ?? Cpu;
     return (
       <span
         aria-hidden="true"
@@ -67,8 +86,11 @@ export function ProductThumb({
 
   return (
     <span
-      className={`inline-flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-[var(--border)] bg-white p-0.5`}
+      className={`relative inline-flex ${boxCls} shrink-0 items-center justify-center overflow-hidden border border-[var(--border)] p-0.5 transition-colors ${
+        loaded ? "bg-white" : "bg-[var(--surface-elevated)] text-[var(--muted)]"
+      }`}
     >
+      {!loaded ? <Icon aria-hidden="true" className={iconCls} /> : null}
       <img
         src={src}
         alt={name}
@@ -77,8 +99,17 @@ export function ProductThumb({
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
+        onLoad={(e) => {
+          if (e.currentTarget.naturalWidth > 0) {
+            setLoaded(true);
+          } else {
+            setFailed(true);
+          }
+        }}
         onError={() => setFailed(true)}
-        className="h-full w-full object-contain"
+        className={`absolute inset-0.5 h-[calc(100%-4px)] w-[calc(100%-4px)] object-contain transition-opacity ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
       />
     </span>
   );

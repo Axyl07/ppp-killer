@@ -99,10 +99,10 @@ export default async function HomePage() {
               <Link
                 key={drop.partId}
                 href={`/parts/${drop.category}/${drop.partId}`}
-                className="flex items-center justify-between gap-3 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 hover:border-[var(--accent)]"
+                className="flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 hover:border-[var(--accent)]"
               >
-                <div className="min-w-0">
-                  <div className="font-mono-spec text-[10px] uppercase text-[var(--muted)]">
+                <div className="min-w-0 flex-1 overflow-hidden">
+                  <div className="truncate font-mono-spec text-[10px] uppercase text-[var(--muted)]">
                     {CATEGORY_LABELS[drop.category]} · {drop.retailerName}
                   </div>
                   <div className="truncate text-xs font-medium text-[var(--text)]">{drop.name}</div>

@@ -277,7 +277,8 @@ export function PartDetailClient({ data }: { data: PartDetailData }) {
             <h2 className="text-sm font-semibold text-[var(--text)]">Price History (IST Daily)</h2>
             <p className="font-mono-spec text-xs text-[var(--muted)]">
               {history.days.length} day{history.days.length === 1 ? "" : "s"} in view ·{" "}
-              {history.stats.historyDays} total recorded days
+              {history.stats.historyDays} in-stock day
+              {history.stats.historyDays === 1 ? "" : "s"} recorded
             </p>
           </div>
           <div className="inline-flex rounded-md border border-[var(--border)] bg-[var(--bg)] p-0.5 text-xs">

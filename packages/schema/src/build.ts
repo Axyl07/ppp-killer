@@ -4,8 +4,8 @@ import { CATEGORY_SLOT_CODES, type PartCategory, SLOT_CODE_TO_CATEGORY } from ".
 export const PartIdSchema = z
   .string()
   .min(1)
-  .max(120)
-  .regex(/^[a-z0-9-]+$/);
+  .max(160)
+  .regex(/^[a-z0-9_-]+$/);
 
 export const MemoryItemSchema = z.object({
   id: PartIdSchema,

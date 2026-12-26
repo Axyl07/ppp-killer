@@ -359,6 +359,12 @@ const GPU_TBP_ESTIMATE: Array<[RegExp, number]> = [
   [/rtx\s*4060/i, 115],
   [/rtx\s*3060/i, 170],
   [/rtx\s*3050/i, 115],
+  [/gtx\s*1660/i, 120],
+  [/gtx\s*1650/i, 75],
+  [/gtx\s*1050/i, 75],
+  [/gt\s*1030/i, 30],
+  [/gt\s*730/i, 38],
+  [/gt\s*710/i, 19],
   [/rx\s*9070\s*xt/i, 304],
   [/rx\s*9070/i, 220],
   [/rx\s*9060\s*xt/i, 160],
@@ -368,8 +374,15 @@ const GPU_TBP_ESTIMATE: Array<[RegExp, number]> = [
   [/rx\s*7700\s*xt/i, 245],
   [/rx\s*7600/i, 165],
   [/rx\s*6600/i, 132],
+  [/rx\s*6500\s*xt/i, 107],
+  [/rx\s*6400/i, 53],
   [/arc\s*b580/i, 190],
   [/arc\s*b570/i, 150],
+  [/arc\s*a770/i, 225],
+  [/arc\s*a750/i, 225],
+  [/arc\s*a580/i, 185],
+  [/arc\s*a380/i, 75],
+  [/arc\s*a310/i, 50],
 ];
 
 function parseGpuSpecs(title: string): Record<string, unknown> | null {

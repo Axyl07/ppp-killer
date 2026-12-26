@@ -44,6 +44,7 @@ import {
 } from "@/lib/format-spec";
 import { getCategoryFilterSchema } from "@/lib/picker-filters";
 import { hasAnySelectedParts, useBuildStore } from "@/lib/store";
+import { useStickyViewportHeight } from "@/lib/use-sticky-viewport-height";
 
 type PickerSortMode =
   | "relevance"
@@ -245,6 +246,8 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const [pageSize, setPageSize] = useState<PageSizeOption>(50);
   const userToggledCompatRef = useRef(false);
   const listTopRef = useRef<HTMLDivElement>(null);
+  const filterRailRef = useRef<HTMLElement>(null);
+  useStickyViewportHeight(filterRailRef);
   const [compatOnly, setCompatOnly] = useState<boolean>(isPickMode || hasAnySelectedParts(build));
 
   useEffect(() => {
@@ -298,10 +301,22 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
   const priceBounds = useMemo<[number, number]>(() => {
     const prices = categoryParts
       .map((p) => p.best?.priceInr)
-      .filter((v): v is number => typeof v === "number" && v > 0);
+      .filter((v): v is number => typeof v === "number" && v > 0)
+      .sort((a, b) => a - b);
     if (prices.length === 0) return [0, 100_000];
-    const min = Math.floor(Math.min(...prices) / 500) * 500;
-    const max = Math.ceil(Math.max(...prices) / 500) * 500;
+    const rawMin = prices[0] ?? 0;
+    const rawMax = prices[prices.length - 1] ?? 100_000;
+    const min = Math.floor(rawMin / 500) * 500;
+    // Cap absurd retailer placeholder prices (e.g. ₹10,00,000) so the slider stays usable
+    const cappedMax =
+      prices.length >= 20
+        ? Math.min(
+            rawMax,
+            (prices[Math.min(prices.length - 1, Math.floor(prices.length * 0.99))] ?? rawMax) *
+              1.15,
+          )
+        : rawMax;
+    const max = Math.ceil(cappedMax / 500) * 500;
     return [min, Math.max(min + 500, max)];
   }, [categoryParts]);
 
@@ -452,7 +467,10 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
             : part.best?.priceInr;
 
         if (isPriceSliderFiltered && priceRange) {
-          if (price === undefined || price < priceRange[0] || price > priceRange[1]) {
+          if (price === undefined || price < priceRange[0]) {
+            return false;
+          }
+          if (priceRange[1] < priceBounds[1] && price > priceRange[1]) {
             return false;
           }
         }
@@ -772,6 +790,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
       {/* Flipped 2-Column Workbench: Product List on LEFT, Scrollable Filter Rail on RIGHT */}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
         <aside
+          ref={filterRailRef}
           data-layout-check
           aria-label="Part filters"
           className="order-2 lg:sticky lg:top-4 lg:flex lg:max-h-[calc(100vh-2rem)] lg:flex-col"
@@ -1308,7 +1327,14 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                               </div>
                               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-spec text-[10px] text-[var(--muted)]">
                                 <span className="xl:hidden">
-                                  {speedText} · {modText} · FWL {fwlText} · {clText}
+                                  {[
+                                    speedText !== "—" ? speedText : null,
+                                    modText !== "—" ? modText : null,
+                                    fwlText !== "—" ? `FWL ${fwlText}` : null,
+                                    clText !== "—" ? clText : null,
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" · ")}
                                 </span>
                                 <span className="xl:hidden">
                                   <CompactRating score={rating.score} title={rating.label} />
@@ -1610,7 +1636,7 @@ export function PartPickerClient({ category }: { category: PartCategory }) {
                         type="button"
                         onClick={() => goToPage(safePage - 1)}
                         disabled={safePage === 1}
-                        aria-label="Previous page"
+                        aria-label="Prev page"
                         data-testid="pagination-prev"
                         className="inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
                       >

@@ -18,6 +18,7 @@ import {
 import { type CatalogPart, CatalogPartSchema } from "@rig/schema";
 import { asc, eq, inArray } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
+import { decodeHtmlEntities } from "./html-entities";
 import { getNow, isDemoMode } from "./now";
 
 export type HistoryRange = "30d" | "90d" | "all";
@@ -213,7 +214,7 @@ async function queryPartDetail(
     shortId: row.shortId,
     category: row.category,
     brandId: row.brandId,
-    name: row.name,
+    name: decodeHtmlEntities(row.name),
     series: row.series,
     mpns: row.mpns,
     releaseYear: row.releaseYear,
